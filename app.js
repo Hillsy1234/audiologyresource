@@ -348,13 +348,13 @@ function home() {
       [
         "cards",
         "Flashcards",
-        "Revise key terms and check your understanding.",
+        "325 cards with definitions and applied questions.",
         "card",
       ],
       [
         "cases",
         "Case discussions",
-        "Explore fictional scenarios for supervision.",
+        "50 fictional scenarios for reflection and supervision.",
         "case",
       ],
       [
@@ -369,6 +369,19 @@ function home() {
     "</div>" +
     heading("Core modules", '<a href="#modules">View all 20 →</a>') +
     [1, 2, 3].map(mod).join("") +
+    heading("Professional learning") +
+    item(
+      "standards",
+      "Standards and guidance",
+      "9 topics · HCPC, BSA, NICE, NHS and professional practice",
+      icon("case"),
+    ) +
+    item(
+      "glossary",
+      "Audiology glossary",
+      "300 terms · Search by keyword or module",
+      icon("book"),
+    ) +
     heading("Guidance watch") +
     item(
       "p0",
@@ -383,7 +396,10 @@ function home() {
   );
 }
 function moduleView(n) {
-  const [t, term, definition, lesson, q, a, c, task, keys] = topics[n - 1];
+  const [aim, explanation, exercise] = lessons[n - 1];
+  const words = terms.filter((r) => r[2] === n);
+
+  const [t, term, definition, lesson, q, a, c, task] = topics[n - 1];
   state.last = n;
   save();
   const relevant = procedureNotes
@@ -396,12 +412,25 @@ function moduleView(n) {
     bookmark("m" + n) +
     '<button id="print">Print</button></div>' +
     panel("Key ideas", "<p>" + lesson + "</p>") +
+    panel(aim, "<p>" + explanation + "</p>") +
+    '<div class="notice"><strong>Recording exercise</strong><br>' +
+    exercise +
+    "</div>" +
+    fold(
+      "Study the 15 key terms",
+      words
+        .map(
+          ([term, def]) =>
+            "<p><strong>" + esc(term) + "</strong><br>" + esc(def) + "</p>",
+        )
+        .join(""),
+    ) +
     fold("Knowledge check · " + q, "<p>" + a + "</p>") +
     panel("In supervision", "<p>" + c + "</p><strong>" + task + "</strong>") +
     tools(n) +
     (relevant ? heading("Related BSA procedures") + relevant : "") +
     heading("Further reading") +
-    refs(keys) +
+    refs(sourceKeys(n - 1)) +
     '<div class="row heading actions"><button class="primary" data-read="' +
     n +
     '">' +
@@ -415,6 +444,7 @@ function moduleView(n) {
   );
 }
 function procedure(i) {
+  const [aim, context, read, example] = companions[i];
   const [t, y, url] = procedures[i],
     [n, note] = procedureNotes[i];
   return (
@@ -433,7 +463,15 @@ function procedure(i) {
     ) +
     bookmark("p" + i) +
     '</div><div class="notice">This study companion does not reproduce the procedure. Check the current BSA version and local protocol before practical work.</div>' +
-    panel("Read with a question", "<p>" + note + "</p>") +
+    panel(aim, "<p>" + context + "</p>") +
+    panel(
+      "Work through the document",
+      "<p>" + read + "</p><strong>" + note + "</strong>",
+    ) +
+    panel("Practice example", "<p>" + example + "</p>") +
+    btn("cards-" + n, "Related flashcards") +
+    " " +
+    btn("cases-" + n, "Case discussions") +
     heading("Discuss with your supervisor") +
     "<ol>" +
     prompts.map((t) => "<li>" + t + "</li>").join("") +
@@ -449,11 +487,24 @@ function finder(q = "") {
   const match = (s) =>
     text.split(/\s+/).every((w) => s.toLowerCase().includes(w));
   const matches = topics
-    .map((r, i) => (match(r.join(" ")) ? mod(i + 1) : ""))
+    .map((r, i) =>
+      match([r, lessons[i], vocabulary[i]].flat(3).join(" ")) ? mod(i + 1) : "",
+    )
     .join("");
   const docs = procedures
     .map(([t, y], i) =>
-      match("BSA " + t + " " + y + " " + procedureNotes[i][1]) ? proc(i) : "",
+      match(
+        "BSA " +
+          t +
+          " " +
+          y +
+          " " +
+          procedureNotes[i][1] +
+          " " +
+          companions[i].join(" "),
+      )
+        ? proc(i)
+        : "",
     )
     .join("");
   const links = Object.keys(sources)
@@ -461,7 +512,17 @@ function finder(q = "") {
     .map(refs)
     .join("");
   return (
-    (matches ? heading("Learning modules") + matches : "") +
+    (text ? termMatches(text, 8) : "") +
+      (text
+        ? cases
+            .map(([id, body], i) =>
+              match(body)
+                ? item("cases-" + id + "-" + (i + 1), "Case " + (i + 1), body)
+                : "",
+            )
+            .join("")
+        : "") +
+      (matches ? heading("Learning modules") + matches : "") +
       (docs ? heading("Recommended procedures") + docs : "") +
       (links ? heading("Official sources") + links : "") ||
     "<p>No matches. Try a shorter term such as ABR, consent or tinnitus.</p>"
@@ -469,15 +530,56 @@ function finder(q = "") {
 }
 let card = 0,
   side = 0;
-function practice(mode, n) {
-  const list = topics.flatMap(([t, term, d, l, q, a], i) =>
-    !n || n === i + 1
-      ? [
-          [term, d, i + 1],
-          [q, a, i + 1],
-        ]
-      : [],
+function termMatches(text, max = 300, module = 0) {
+  const norm = (x) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const matches = terms.filter(
+    ([t, d, n]) =>
+      (!module || module === n) &&
+      (!text || norm(t + " " + d).includes(norm(text))),
   );
+  matches.sort(
+    ([a], [b]) =>
+      Number(norm(b).includes(norm(text))) -
+      Number(norm(a).includes(norm(text))),
+  );
+  if (max === 8 && !matches.length) return "";
+  return (
+    heading(
+      matches.length + " matching terms",
+      max === 8 ? btn("glossary", "Glossary") : "",
+    ) +
+    matches
+      .slice(0, max)
+      .map(([t, d, n]) => item("m" + n, esc(t), esc(d), num(n)))
+      .join("")
+  );
+}
+function glossary() {
+  return (
+    title(
+      "Glossary",
+      terms.length + " terms. Select a definition to open its learning module.",
+    ) +
+    '<div class="flex"><input class="field" id="termQuery" type="search" placeholder="Search terms and definitions" aria-label="Filter glossary"><select id="termModule" aria-label="Filter by module"><option value="0">All modules</option>' +
+    topics
+      .map(
+        ([t], i) =>
+          '<option value="' +
+          (i + 1) +
+          '">' +
+          num(i + 1) +
+          " · " +
+          t +
+          "</option>",
+      )
+      .join("") +
+    '</select></div><div id="termResults">' +
+    termMatches("") +
+    "</div>"
+  );
+}
+function practice(mode, n) {
+  const list = deckFor(n);
   const select =
     '<select id="filter" aria-label="Select a module">' +
     (mode === "cards" ? '<option value="0">All modules</option>' : "") +
@@ -497,31 +599,65 @@ function practice(mode, n) {
       .join("") +
     "</select>";
   if (mode === "cases") {
-    const r = topics[n - 1];
+    const requested = Number(route().split("-")[2]) - 1;
+    const idx =
+      cases[requested]?.[0] === n
+        ? requested
+        : cases.findIndex(([m]) => m === n);
+    const [, body, question, discussion] = cases[idx];
+    const link = (i) => "cases-" + cases[i][0] + "-" + (i + 1);
     return (
+      '<div class="reader">' +
       title(
         "Case discussions",
-        "Fictional cases for reflection. Discuss the questions before opening the prompt.",
+        "50 fictional scenarios for independent study or supervision. Use the discussion to compare reasoning, not as a clinical decision rule.",
       ) +
       select +
+      '<div class="flex heading">' +
+      cases
+        .map(([m], i) =>
+          m === n
+            ? '<a class="pill ' +
+              (i === idx ? "active" : "") +
+              '" href="#' +
+              link(i) +
+              '">Case ' +
+              (i + 1) +
+              "</a>"
+            : "",
+        )
+        .join("") +
+      "</div>" +
       panel(
-        r[0],
+        topics[n - 1][0],
         "<p>" +
-          r[6] +
-          "</p><ul>" +
+          body +
+          "</p><strong>" +
+          question +
+          "</strong><ul>" +
           prompts.map((t) => "<li>" + t + "</li>").join("") +
           "</ul>",
       ) +
-      fold("Discussion prompt", r[7] + "<p>" + r[3] + "</p>") +
+      fold("Reveal discussion", "<p>" + discussion + "</p>") +
+      '<div class="row">' +
+      btn(link((idx + 49) % 50), "← Previous case") +
+      "<small>" +
+      (idx + 1) +
+      " of " +
+      cases.length +
+      "</small>" +
+      btn(link((idx + 1) % 50), "Next case →") +
+      "</div>" +
       mod(n) +
-      btn("cases-" + ((n % 20) + 1), "Next case →")
+      refs(sourceKeys(n - 1)) +
+      "</div>"
     );
   }
   const [front, back, id] = list[card];
   return (
     title(
       "Flashcards",
-      "Recall the answer, then turn the card to check your reasoning.",
+      "325 cards covering 300 key terms and 25 applied questions. Choose a module or revise the full deck.",
     ) +
     select +
     '<div class="row heading"><strong>' +
@@ -533,7 +669,9 @@ function practice(mode, n) {
     '</span></div><button id="flip" class="card ' +
     (side ? "answer" : "") +
     '">' +
-    tag(side ? "Answer" : "Question") +
+    tag(
+      side ? "Answer" : front.endsWith("?") ? "Question" : "Define this term",
+    ) +
     "<span>" +
     esc(side ? back : front) +
     '</span><small>Turn card ↻</small></button><div class="row heading"><button data-step="-1">← Previous</button>' +
@@ -662,9 +800,16 @@ function view(id) {
       return (
         title(
           "Source library",
-          "21 official and professional links plus 18 BSA procedures. Follow the original links for current versions.",
+          "31 professional and background links plus 18 BSA procedures. Follow the original links for current versions.",
         ) +
-        '<div class="notice">16 December 2026 · 39 links responded. Link access does not establish clinical accuracy. Independent clinical review is pending.</div>' +
+        '<div class="notice">16 December 2026 · 49 links responded. Eleven web pages changed at file level and await comparison. Link access does not establish clinical accuracy. Independent clinical review is pending.</div>' +
+        fold(
+          "11 pages awaiting comparison",
+          "<p>These pages returned different file contents. This can happen when a site updates its layout or tracking. No change to guidance is inferred.</p>" +
+            refs(
+              "ahcs had screen cs scope capacity cpd devices conduct yellow ear",
+            ),
+        ) +
         item(
           "bsa",
           "BSA recommended procedures",
@@ -680,15 +825,22 @@ function view(id) {
       return (
         title(
           "Professional standards",
-          "Check the role, activity and setting before selecting a professional standard.",
+          "Nine guided topics for UK practice. England service examples are labelled in the linked sources. Check the original standards and local procedures.",
         ) +
-        heading("Regulation and registration") +
-        refs("scope had cs ahcs cpd") +
-        heading("Clinical and professional guidance") +
-        refs("guide baa ng98 ng155 ng233") +
-        heading("England pathways and governance") +
-        refs("child screen access devices work capacity") +
-        mod(1)
+        guidance
+          .map(([t, d, q, keys, n]) =>
+            fold(
+              t,
+              "<p>" +
+                d +
+                "</p><strong>Supervision exercise</strong><p>" +
+                q +
+                "</p>" +
+                refs(keys) +
+                btn("m" + n, "Read module " + num(n)),
+            ),
+          )
+          .join("")
       );
     case "quick":
       return (
@@ -703,14 +855,7 @@ function view(id) {
           .join("")
       );
     case "glossary":
-      return (
-        title("Glossary", "Key terms from the 20 introductory lessons.") +
-        topics
-          .slice()
-          .sort((a, b) => a[1].localeCompare(b[1]))
-          .map((r) => item("m" + (topics.indexOf(r) + 1), r[1], r[2]))
-          .join("")
-      );
+      return glossary();
     case "cpd":
       return cpd();
     case "templates":
@@ -879,7 +1024,7 @@ document.addEventListener("click", (e) => {
     side = 1 - side;
     focus = "#flip";
   } else if (d.step) {
-    const size = Number($("#filter").value) ? 2 : topics.length * 2;
+    const size = deckFor(Number($("#filter").value)).length;
     card = (card + Number(d.step) + size) % size;
     side = 0;
     focus = '[data-step="' + d.step + '"]';
@@ -914,6 +1059,14 @@ document.addEventListener("click", (e) => {
   } else return;
   render();
   if (focus) $(focus).focus({ preventScroll: true });
+});
+main.addEventListener("input", (e) => {
+  if (["termQuery", "termModule"].includes(e.target.id))
+    $("#termResults").innerHTML = termMatches(
+      $("#termQuery").value,
+      300,
+      Number($("#termModule").value),
+    );
 });
 main.onchange = (e) => {
   if (e.target.id === "filter")

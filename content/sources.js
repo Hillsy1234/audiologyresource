@@ -171,3 +171,55 @@ const procedureNotes = [
     "Find the safety checks and limitations in the current document. Check the BSA index before using an older edition.",
   ],
 ];
+Object.assign(sources, {
+  conduct: [
+    "HCPC",
+    "Conduct, performance and ethics",
+    "https://www.hcpc-uk.org/standards/standards-of-conduct-performance-and-ethics/",
+  ],
+  safeguarding: [
+    "NHS England",
+    "Safeguarding children, young people and adults at risk",
+    "https://www.england.nhs.uk/long-read/safeguarding-children-young-people-and-adults-at-risk-in-the-nhs/",
+  ],
+  sin: [
+    "BSA",
+    "Speech in noise • 2019 edition",
+    "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-80-BSA-Practice-Guidance-Speech-in-Noise-FINAL.Feb-2019.pdf",
+  ],
+  yellow: [
+    "MHRA",
+    "Yellow Card reporting guidance",
+    "https://www.gov.uk/guidance/the-yellow-card-scheme-guidance-for-healthcare-professionals-patients-and-the-public",
+  ],
+  sound: [
+    "NHS",
+    "Noise sensitivity (hyperacusis)",
+    "https://www.nhs.uk/conditions/hyperacusis/",
+  ],
+  adultScience: [
+    "ASHA",
+    "Adult hearing assessment • US background",
+    "https://www.asha.org/practice-portal/clinical-topics/hearing-loss/",
+  ],
+  childScience: [
+    "ASHA",
+    "Child hearing assessment • US background",
+    "https://www.asha.org/practice-portal/clinical-topics/hearing-loss-in-children/",
+  ],
+  vestibular: [
+    "ASHA",
+    "Balance system disorders • US background",
+    "https://www.asha.org/practice-portal/clinical-topics/balance-system-disorders/",
+  ],
+  technology: [
+    "ASHA",
+    "Adult amplification • US background",
+    "https://www.asha.org/Practice-Portal/Professional-Issues/Hearing-Aids-For-Adults/",
+  ],
+});
+sources.privacy = [
+  "ICO",
+  "Data minimisation",
+  "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/",
+];

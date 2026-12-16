@@ -48,6 +48,50 @@ async (page) => {
         );
     }
   }
+  await go("glossary");
+  assert(
+    (await page.locator("#termResults .item").count()) === 300,
+    "term list",
+  );
+  await page.locator("#termModule").selectOption("7");
+  assert(
+    (await page.locator("#termResults .item").count()) === 15,
+    "term filter",
+  );
+  await page.locator("#termQuery").fill("air bone gap");
+  assert(
+    (await page.locator("#termResults .item").count()) === 1,
+    "term query",
+  );
+  await go("standards");
+  assert((await page.locator("main details").count()) === 9, "standards");
+  await go("cases-1");
+  const seen = new Set();
+  for (let i = 1; i <= 50; i++) {
+    await page.locator("main details summary").click();
+    seen.add(await page.locator("main .panel p").innerText());
+    await page.getByText("Next case →", { exact: true }).click();
+    await page.waitForFunction(
+      (i) =>
+        document.querySelector("main .row small")?.textContent === i + " of 50",
+      (i % 50) + 1,
+    );
+  }
+  assert(seen.size === 50, "case loop");
+  await go("cards");
+  const count = await page.evaluate(() => {
+    const items = new Set();
+    for (let i = 0; i < 325; i++) {
+      const front = document.querySelector("#flip").textContent;
+      items.add(front);
+      document.querySelector("#flip").click();
+      if (document.querySelector("#flip").textContent === front)
+        throw Error("flip");
+      document.querySelector('[data-step="1"]').click();
+    }
+    return items.size;
+  });
+  assert(count === 325, "full deck");
   await go("m7");
   await page.locator("[data-save]").click();
   await page.locator("[data-read]").click();
