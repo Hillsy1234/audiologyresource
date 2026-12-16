@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="assets/mark.svg" />
+    <title>Ultimate Audiology Resource</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="#home"
+        ><svg viewBox="0 0 42 42" aria-hidden="true">
+          <rect width="42" height="42" rx="12" fill="#006f70" />
+          <path
+            d="M7 19v4m5-10v16m6-22v28m6-23v18m6-14v10m5-7v4"
+            stroke="white"
+            stroke-width="2.7"
+            stroke-linecap="round"
+          /></svg
+        ><span>Ultimate Audiology<small>RESOURCE</small></span></a
+      >
+      <button id="menu" aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+      </button>
+      <label class="search"
+        ><span id="magnify"></span
+        ><input
+          id="search"
+          type="search"
+          aria-label="Search resources"
+          placeholder="Search modules, procedures, terms…"
+          autocomplete="off"
+        /><kbd>/</kbd></label
+      >
+      <span class="country">UK guidance · England pathways</span>
+      <button id="theme" aria-label="Toggle dark mode"></button>
+    </header>
+    <div class="shell">
+      <aside><nav id="nav" aria-label="Learning resources"></nav></aside>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <script src="content/bsa.js"></script>
+    <script src="content/sources.js"></script>
+    <script src="content/modules.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

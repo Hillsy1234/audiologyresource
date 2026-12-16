@@ -1,0 +1,5 @@
+reports/
+.playwright-cli/
+output/
+.DS_Store
+dist/
