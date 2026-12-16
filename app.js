@@ -37,12 +37,15 @@ const groups = {
   ],
   "Clinical learning": [
     ["modules", "Core modules", "book"],
+    ["anatomy", "Anatomy atlas", "wave"],
+    ["law", "Legislation", "book"],
     ["bsa", "BSA procedures", "list"],
     ["standards", "Professional standards", "case"],
     ["quick", "Quick reference", "wave"],
     ["glossary", "Glossary", "book"],
   ],
   "Study tools": [
+    ["osce", "OSCE preparation", "list"],
     ["student", "Student pathway", "path"],
     ["cards", "Flashcards", "card"],
     ["cases", "Case discussions", "case"],
@@ -369,11 +372,32 @@ function home() {
     "</div>" +
     heading("Core modules", '<a href="#modules">View all 20 →</a>') +
     [1, 2, 3].map(mod).join("") +
+    heading("Anatomy and clinical practice") +
+    '<div class="grid">' +
+    tile(
+      "anatomy",
+      "Anatomy atlas",
+      "3 labelled diagrams with study questions.",
+      "wave",
+    ) +
+    tile(
+      "law",
+      "Legislation",
+      "7 legal topics with clinical examples.",
+      "book",
+    ) +
+    tile(
+      "osce",
+      "OSCE preparation",
+      "12 stations with marking checklists.",
+      "list",
+    ) +
+    "</div>" +
     heading("Professional learning") +
     item(
       "standards",
       "Standards and guidance",
-      "9 topics · HCPC, BSA, NICE, NHS and professional practice",
+      "16 topics · HCPC, BSA, NICE, NHS and professional practice",
       icon("case"),
     ) +
     item(
@@ -413,6 +437,7 @@ function moduleView(n) {
     '<button id="print">Print</button></div>' +
     panel("Key ideas", "<p>" + lesson + "</p>") +
     panel(aim, "<p>" + explanation + "</p>") +
+    clinical(n) +
     '<div class="notice"><strong>Recording exercise</strong><br>' +
     exercise +
     "</div>" +
@@ -430,7 +455,11 @@ function moduleView(n) {
     tools(n) +
     (relevant ? heading("Related BSA procedures") + relevant : "") +
     heading("Further reading") +
-    refs(sourceKeys(n - 1)) +
+    refs(
+      [
+        ...new Set((sourceKeys(n - 1) + " " + deepDive[n - 1][3]).split(" ")),
+      ].join(" "),
+    ) +
     '<div class="row heading actions"><button class="primary" data-read="' +
     n +
     '">' +
@@ -488,7 +517,9 @@ function finder(q = "") {
     text.split(/\s+/).every((w) => s.toLowerCase().includes(w));
   const matches = topics
     .map((r, i) =>
-      match([r, lessons[i], vocabulary[i]].flat(3).join(" ")) ? mod(i + 1) : "",
+      match([r, lessons[i], vocabulary[i], deepDive[i]].flat(3).join(" "))
+        ? mod(i + 1)
+        : "",
     )
     .join("");
   const docs = procedures
@@ -512,7 +543,7 @@ function finder(q = "") {
     .map(refs)
     .join("");
   return (
-    (text ? termMatches(text, 8) : "") +
+    (text ? learningMatches(match) + termMatches(text, 8) : "") +
       (text
         ? cases
             .map(([id, body], i) =>
@@ -649,7 +680,11 @@ function practice(mode, n) {
       btn(link((idx + 1) % 50), "Next case →") +
       "</div>" +
       mod(n) +
-      refs(sourceKeys(n - 1)) +
+      refs(
+        [
+          ...new Set((sourceKeys(n - 1) + " " + deepDive[n - 1][3]).split(" ")),
+        ].join(" "),
+      ) +
       "</div>"
     );
   }
@@ -732,6 +767,7 @@ function view(id) {
     n = +v;
   if (mode === "cards" || mode === "cases")
     return practice(mode, topics[n - 1] ? n : mode === "cases" ? 1 : 0);
+  if (["anatomy", "osce", "law"].includes(mode)) return study(mode, n);
   switch (id) {
     case "modules":
       return (
@@ -800,16 +836,9 @@ function view(id) {
       return (
         title(
           "Source library",
-          "31 professional and background links plus 18 BSA procedures. Follow the original links for current versions.",
+          "43 professional and background links plus 18 BSA procedures. Follow the original links for current versions.",
         ) +
-        '<div class="notice">16 December 2026 · 49 links responded. Eleven web pages changed at file level and await comparison. Link access does not establish clinical accuracy. Independent clinical review is pending.</div>' +
-        fold(
-          "11 pages awaiting comparison",
-          "<p>These pages returned different file contents. This can happen when a site updates its layout or tracking. No change to guidance is inferred.</p>" +
-            refs(
-              "ahcs had screen cs scope capacity cpd devices conduct yellow ear",
-            ),
-        ) +
+        reviewNotes() +
         item(
           "bsa",
           "BSA recommended procedures",
@@ -825,9 +854,10 @@ function view(id) {
       return (
         title(
           "Professional standards",
-          "Nine guided topics for UK practice. England service examples are labelled in the linked sources. Check the original standards and local procedures.",
+          "Sixteen guided topics for UK practice. England service examples are labelled in the linked sources. Check the original standards and local procedures.",
         ) +
-        guidance
+        btn("law", "Explore legislation") +
+        [...professional, ...guidance]
           .map(([t, d, q, keys, n]) =>
             fold(
               t,
@@ -1069,6 +1099,10 @@ main.addEventListener("input", (e) => {
     );
 });
 main.onchange = (e) => {
+  if (e.target.matches("[data-point]"))
+    $("#score").textContent =
+      main.querySelectorAll("[data-point]:checked").length +
+      " of 4 points observed";
   if (e.target.id === "filter")
     location.hash = route().split("-")[0] + "-" + e.target.value;
 };
@@ -1088,3 +1122,18 @@ main.onsubmit = (e) => {
   $("#export").focus();
 };
 render();
+
+window.addEventListener("beforeprint", () => {
+  const d = main.querySelector(".station details");
+  if (d && !d.open) {
+    d.dataset.printOnly = "yes";
+    d.open = true;
+  }
+});
+window.addEventListener("afterprint", () => {
+  const d = main.querySelector("[data-print-only]");
+  if (d) {
+    d.open = false;
+    delete d.dataset.printOnly;
+  }
+});

@@ -10,6 +10,8 @@ const data = [
   "content/terms.js",
   "content/depth.js",
   "content/catalogue.js",
+  "content/review.js",
+  "content/osce.js",
 ];
 const {
   topics,
@@ -22,9 +24,15 @@ const {
   companions,
   guidance,
   sourceKeys,
+  review,
+  professional,
+  law,
+  anatomy,
+  stations,
+  deepDive,
 } = vm.runInNewContext(
   data.map((p) => readFileSync(p, "utf8")).join("\n") +
-    ";({topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys})",
+    ";({topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
 );
 assert.equal(topics.length, 20);
 assert.equal(procedures.length, 18);
@@ -57,6 +65,27 @@ for (let n = 1; n <= 20; n++) {
   );
 }
 for (const row of [...terms, ...deck, ...cases]) assert(row.every(Boolean));
+assert.equal(law.length, 7);
+assert.equal(stations.length, 12);
+assert.equal(deepDive.length, 20);
+assert.equal(anatomy.length, 3);
+assert.equal(professional.length, 7);
+assert.equal(Object.keys(review).length, 16);
+for (const key of Object.keys(review)) assert(sources[key]);
+for (const [items, k, m] of [
+  [law, 4, 5],
+  [stations, 7, 0],
+  [professional, 3, 4],
+  [anatomy, 5],
+  [deepDive, 3],
+]) {
+  for (const row of items) {
+    assert(row.every(Boolean));
+    assert(row[k].split(" ").every((key) => sources[key]));
+    if (m !== undefined) assert(topics[row[m] - 1]);
+  }
+}
+for (const row of stations) assert.equal(row[4].length, 4);
 const urls = [...Object.values(sources), ...procedures].map((row) => row[2]);
 assert(urls.every((u) => new URL(u).protocol === "https:"));
 assert.equal(new Set(urls).size, urls.length);
@@ -68,6 +97,8 @@ for (const path of [
   "index.html",
   "styles.css",
   "assets/mark.svg",
+  "learning.js",
+  ...anatomy.map(([name]) => "assets/" + name + ".svg"),
 ]) {
   assert(
     !/social[_ -]?work|social-work-resource.netlify|simulator/i.test(

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" role="img" aria-labelledby="title desc">
+<title id="title">From pinna to auditory nerve</title><desc id="desc">The canal ends at the eardrum. The ossicles span the middle ear from the drum to the oval window. The cochlea connects to the auditory nerve.</desc>
+<defs>
+<linearGradient id="bone" x2="0" y2="1"><stop stop-color="#fff3ce"/><stop offset="1" stop-color="#e4ac71"/></linearGradient>
+<linearGradient id="blue" x2=".5" y2="1"><stop stop-color="#cff7ee"/><stop offset="1" stop-color="#63bbb8"/></linearGradient>
+<linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#ffe4c9"/><stop offset="1" stop-color="#f6a790"/></linearGradient>
+</defs>
+<rect width="820" height="460" rx="18" fill="#f4fafb"/>
+<g stroke="#23455c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path fill="#fae7ce" d="M330 160Q410 93 486 171L502 261L594 354L571 377L457 288Q411 304 356 280Z"/>
+<path fill="url(#skin)" d="M185 190Q195 75 100 92Q17 102 48 202Q78 280 92 325Q116 379 152 343Q174 325 159 275Q161 236 206 239L358 268L373 178L210 190Z"/>
+<path d="M82 199C45 99 160 93 160 162Q165 189 131 202Q95 219 125 250Q155 273 125 307M102 151Q133 146 126 176L105 188"/>
+<path d="M146 226Q209 196 261 211L350 198L357 244L257 229Q206 220 158 243" fill="#fffdf5"/>
+<path d="M337 183L362 261" stroke="#467ca0" stroke-width="10"/>
+<path d="M354 228L366 174Q348 144 376 142Q403 147 382 174L365 231Z" fill="url(#bone)"/>
+<path d="M388 157Q404 134 429 153L438 197L453 202L445 213L419 205L410 175L388 179Z" fill="url(#bone)"/>
+<path d="M446 205Q457 187 480 192L480 218Q455 220 446 205Z M457 205L474 199V212Z" fill="url(#bone)" fill-rule="evenodd"/>
+<path d="M482 190V219" stroke="#126a7b" stroke-width="6"/>
+<path d="M623 209Q682 180 791 175L789 205Q704 202 628 252" fill="#f3bc5b"/>
+<path d="M652 219Q723 188 782 190" stroke="#915828"/>
+<path d="M486 177Q517 155 543 202C568 136 688 146 699 232C711 326 572 363 532 274Q520 246 489 233Z" fill="url(#blue)"/>
+<path d="M531 212C545 337 683 311 676 228C670 166 575 167 567 232C563 290 651 287 650 237C649 201 601 197 595 233Q590 259 623 246" stroke="#137678" stroke-width="9"/>
+<path d="M423 275Q456 252 482 280L579 366" stroke="#a76a4e" stroke-width="7"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="19" font-weight="600" fill="#15354c">
+<path d="M90 62 V80.5 L90 108" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="90" cy="108" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="90" y="53" text-anchor="middle">Pinna</text><path d="M319 65 V107 L372 158" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="372" cy="158" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="319" y="56" text-anchor="middle">Malleus</text><path d="M413 65 V108.5 L412 161" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="412" cy="161" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="413" y="56" text-anchor="middle">Incus</text><path d="M490 100 V143.5 L462 196" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="462" cy="196" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="490" y="91" text-anchor="middle">Stapes</text><path d="M716 82 V133 L735 193" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="735" cy="193" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="716" y="73" text-anchor="middle">Auditory nerve</text><path d="M217 385 V312 L246 218" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="246" cy="218" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="217" y="406" text-anchor="middle">Ear canal</text><path d="M340 385 V321.5 L353 237" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="353" cy="237" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="340" y="406" text-anchor="middle">Eardrum</text><path d="M454 385 V325 L420 244" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="420" cy="244" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="454" y="406" text-anchor="middle">Middle ear</text><path d="M677 385 V346 L635 286" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="635" cy="286" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="677" y="406" text-anchor="middle">Cochlea</text>
+</g></svg>

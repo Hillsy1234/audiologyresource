@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" role="img" aria-labelledby="title desc">
+<title id="title">A section through one cochlear turn</title><desc id="desc">The cochlear duct lies between the scala vestibuli and scala tympani. The organ of Corti sits on the basilar membrane.</desc>
+<defs>
+<linearGradient id="bone" x2="0" y2="1"><stop stop-color="#fff3ce"/><stop offset="1" stop-color="#e4ac71"/></linearGradient>
+<linearGradient id="blue" x2=".5" y2="1"><stop stop-color="#cff7ee"/><stop offset="1" stop-color="#63bbb8"/></linearGradient>
+<linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#ffe4c9"/><stop offset="1" stop-color="#f6a790"/></linearGradient>
+</defs>
+<rect width="820" height="460" rx="18" fill="#f4fafb"/>
+<g stroke="#23455c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M210 236C134 149 255 83 435 85C619 85 696 170 636 263Q556 396 318 361Q164 335 210 236Z" fill="url(#bone)"/>
+<path d="M234 228C178 143 289 109 436 109Q638 108 617 227L545 265L309 261Z" fill="#bde4f6"/>
+<path d="M313 261L522 119Q617 136 613 248L559 273Z" fill="url(#blue)"/>
+<path d="M230 252L315 261L566 273Q487 374 300 329Q210 319 230 252Z" fill="#bde4f6"/>
+<path d="M310 260L523 118" stroke="#116f76" stroke-width="4"/>
+<path d="M304 261L566 273" stroke="#684185" stroke-width="8"/>
+<path d="M363 261L386 218L416 259L440 221L470 269Z" fill="#ed9d7b"/>
+<path d="M344 203Q410 191 490 217L478 230L384 214Z" fill="#f9da97"/>
+<path d="M389 225L386 211M440 224L441 217M453 241L457 220" stroke="#7e4232" stroke-width="4"/>
+<path d="M381 254Q338 243 261 246L136 263" stroke="#d18a28" stroke-width="8"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="19" font-weight="600" fill="#15354c">
+<path d="M198 56 V112.5 L316 178" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="316" cy="178" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="198" y="47" text-anchor="middle">Scala vestibuli</text><path d="M444 54 V102 L463 159" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="463" cy="159" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="444" y="45" text-anchor="middle">Vestibular membrane</text><path d="M674 71 V134 L551 206" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="551" cy="206" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="674" y="62" text-anchor="middle">Cochlear duct</text><path d="M121 354 V316.5 L174 258" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="174" cy="258" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="121" y="375" text-anchor="middle">Nerve fibres</text><path d="M321 399 V360.5 L347 301" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="347" cy="301" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="321" y="420" text-anchor="middle">Scala tympani</text><path d="M590 395 V343.5 L528 271" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="528" cy="271" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="590" y="416" text-anchor="middle">Basilar membrane</text><path d="M724 315 V290 L438 244" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="438" cy="244" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="724" y="336" text-anchor="middle">Organ of Corti</text>
+</g></svg>

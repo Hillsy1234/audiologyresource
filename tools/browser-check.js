@@ -21,6 +21,13 @@ async (page) => {
     .evaluateAll((links) => links.map((a) => a.hash.slice(1)));
   const routes = [
     ...sections,
+    ...[
+      ["osce", 12],
+      ["law", 7],
+      ["anatomy", 3],
+    ].flatMap(([prefix, size]) =>
+      Array.from({ length: size }, (_, i) => prefix + "-" + (i + 1)),
+    ),
     ...Array.from({ length: 20 }, (_, i) => "m" + (i + 1)),
     ...Array.from({ length: 18 }, (_, i) => "p" + i),
     ...Array.from({ length: 18 }, (_, i) => "sheet-" + i),
@@ -39,6 +46,29 @@ async (page) => {
         (await page.locator("main h1").innerText()).length > 1,
         id + " heading",
       );
+      if (id.startsWith("osce-")) {
+        await page.locator("main summary").click();
+        assert(
+          (await page.locator("[data-point]").count()) === 4,
+          "marking points",
+        );
+        await page.locator("[data-point]").first().check();
+        assert(
+          (await page.locator("#score").innerText()).includes("1 of 4"),
+          "feedback",
+        );
+      }
+      if (id.startsWith("anatomy"))
+        assert(
+          await page
+            .locator(".diagram img")
+            .evaluateAll(
+              (es) =>
+                es.length > 0 &&
+                es.every((e) => e.complete && e.naturalWidth && e.alt),
+            ),
+          "diagrams",
+        );
       if (/^p\d/.test(id))
         assert(
           (await page
@@ -48,6 +78,10 @@ async (page) => {
         );
     }
   }
+  await go("sources");
+  assert((await page.locator("main details").count()) === 16, "source checks");
+  await go("law");
+  assert((await page.locator("main details").count()) === 7, "law");
   await go("glossary");
   assert(
     (await page.locator("#termResults .item").count()) === 300,
@@ -64,7 +98,7 @@ async (page) => {
     "term query",
   );
   await go("standards");
-  assert((await page.locator("main details").count()) === 9, "standards");
+  assert((await page.locator("main details").count()) === 16, "standards");
   await go("cases-1");
   const seen = new Set();
   for (let i = 1; i <= 50; i++) {

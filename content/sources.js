@@ -223,3 +223,65 @@ sources.privacy = [
   "Data minimisation",
   "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/",
 ];
+Object.assign(sources, {
+  equality: [
+    "UK legislation",
+    "Equality Act 2010 · section 20",
+    "https://www.legislation.gov.uk/ukpga/2010/15/section/20",
+  ],
+  services: [
+    "UK legislation",
+    "Equality Act 2010 · section 29",
+    "https://www.legislation.gov.uk/ukpga/2010/15/section/29",
+  ],
+  adultcare: [
+    "UK legislation",
+    "Care Act 2014 · section 42",
+    "https://www.legislation.gov.uk/ukpga/2014/23/section/42",
+  ],
+  childlaw: [
+    "UK legislation",
+    "Children Act 1989 · section 47",
+    "https://www.legislation.gov.uk/ukpga/1989/41/section/47",
+  ],
+  capacitylaw: [
+    "UK legislation",
+    "Mental Capacity Act 2005 · sections 1–4",
+    "https://www.legislation.gov.uk/ukpga/2005/9/contents",
+  ],
+  dpa: [
+    "UK legislation",
+    "Data Protection Act 2018",
+    "https://www.legislation.gov.uk/ukpga/2018/12/contents",
+  ],
+  healthdata: [
+    "ICO",
+    "Special category data",
+    "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/a-guide-to-lawful-basis/special-category-data/",
+  ],
+  candour: [
+    "CQC",
+    "Regulation 20 · duty of candour",
+    "https://www.cqc.org.uk/guidance-regulation/providers/regulations-service-providers-and-managers/health-social-care-act/regulation-20",
+  ],
+  noise: [
+    "HSE",
+    "Controlling noise at work · L108",
+    "https://www.hse.gov.uk/pubns/priced/l108.pdf",
+  ],
+  balance: [
+    "NIDCD",
+    "Vestibular anatomy and balance · US background",
+    "https://www.nidcd.nih.gov/health/balance-disorders",
+  ],
+  cochlea: [
+    "NCBI Bookshelf",
+    "Physiology of cochlear function · US background",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK531483/",
+  ],
+});
+sources.tinnitusNHS = [
+  "NHS",
+  "Tinnitus • urgent and emergency advice",
+  "https://www.nhs.uk/conditions/tinnitus/",
+];

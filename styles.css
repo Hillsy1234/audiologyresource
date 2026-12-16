@@ -696,3 +696,62 @@ footer {
     border: none;
   }
 }
+.diagram img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 14px 0 6px;
+}
+.diagram h2 {
+  margin-top: 6px;
+}
+.rubric label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rubric input {
+  accent-color: var(--teal);
+  width: 19px;
+  height: 19px;
+  flex: none;
+  margin: 2px 0;
+}
+#score {
+  display: block;
+  margin-top: 12px;
+  color: var(--teal);
+  font-weight: 650;
+}
+@media print {
+  .diagram,
+  .station details {
+    break-inside: avoid;
+  }
+  .diagram {
+    break-before: page;
+  }
+  .diagram:first-of-type {
+    break-before: auto;
+  }
+  .station .row.actions {
+    display: none;
+  }
+}
+@media print {
+ .station{font-size:10.5pt;line-height:1.35}
+ .station h1{font-size:20pt}
+ .station h2{font-size:14pt}
+ .station p,.station .lead{font-size:10.5pt;line-height:1.4;margin:6px 0}
+ .station .panel,.station details,.station .notice,.station .item,.station .heading{margin:7px 0;padding:7px}
+ .station .rubric label{padding:5px 0}
+ .station input{margin:0}
+ .station #score{display:none}
+ .diagram img{max-height:100mm;object-fit:contain}
+ .diagram a[target="_blank"]{font-size:0}
+ .diagram .item a[target="_blank"]{font-size:10pt}
+ .station .item a::after,.diagram .item a::after{content:" " attr(href);font-size:9pt}
+}
