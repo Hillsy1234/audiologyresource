@@ -1,8 +1,14 @@
 # Ultimate Audiology Resource
 
-Independent local educational preview, 16 December 2026. UK professional context with England service examples. No patient records, diagnostic decisions or simulators. Clinical sign-off is pending.
+Independent local educational preview, 17 December 2026. UK professional context with England service examples. No patient records, diagnostic decisions or simulators. Clinical sign-off is pending.
 
 Open index.html directly or use Node 22+ and Python 3. Run npm test to validate content and build the static site, then npm run preview to serve dist on localhost port 8774. Only dist is intended for preview distribution. The app has no runtime package dependencies. Local storage belongs to the browser origin. Use a dedicated origin and export reflections before moving the app.
+
+## Fourth preview
+
+The 20 modules now have 25 terms and 25 cards each. There are 75 fictional cases, five diagrams and 25 OSCE stations. The separate BSA Practice Guidance library links 21 entries to reading tasks and modules. Eleven guides cover clinical and professional pathways. The 200 revision questions share explanations with the glossary. Quiz answers last until a reload or reset. No patient information is needed.
+
+The 17 December link check reached 85 distinct URLs. The Source Library lists 21 changed files for comparison. The earlier editorial notes retain their original date. Clinical review is pending.
 
 ## Third preview
 

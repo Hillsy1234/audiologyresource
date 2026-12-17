@@ -3,11 +3,13 @@ import vm from "node:vm";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
-const links = vm.runInNewContext(
-  ["bsa", "sources"]
+const rowsToCheck = vm.runInNewContext(
+  ["bsa", "sources", "practice"]
     .map((n) => fs.readFileSync("content/" + n + ".js", "utf8"))
-    .join("\n") + ";[...Object.values(sources),...procedures]",
+    .join("\n") +
+    ";[...Object.values(sources),...procedures,...practiceDocs.map(([title,,url])=>['BSA',title,url])]",
 );
+const links = [...new Map(rowsToCheck.map((r) => [r[2], r])).values()];
 const dir = "reports";
 fs.mkdirSync(dir, { recursive: true });
 const path = dir + "/baseline.json";
@@ -20,7 +22,7 @@ async function check([label, title, url]) {
     const pdf = url.endsWith(".pdf");
     const r = await fetch(url, {
       signal: AbortSignal.timeout(14000),
-      headers: { "user-agent": "AudiologyResource/0.1 editorial link check" },
+      headers: { "user-agent": "AudiologyResource/0.4 editorial link check" },
     });
     if (!r.ok || r.status !== 200) throw Error("HTTP " + r.status);
     const body = Buffer.from(await r.arrayBuffer());

@@ -40,6 +40,8 @@ const groups = {
     ["anatomy", "Anatomy atlas", "wave"],
     ["law", "Legislation", "book"],
     ["bsa", "BSA procedures", "list"],
+    ["practice", "BSA Practice Guidance", "folder"],
+    ["pathways", "Practice pathways", "path"],
     ["standards", "Professional standards", "case"],
     ["quick", "Quick reference", "wave"],
     ["glossary", "Glossary", "book"],
@@ -47,6 +49,7 @@ const groups = {
   "Study tools": [
     ["osce", "OSCE preparation", "list"],
     ["student", "Student pathway", "path"],
+    ["exam", "Knowledge checks", "check"],
     ["cards", "Flashcards", "card"],
     ["cases", "Case discussions", "case"],
     ["templates", "Printable tools", "folder"],
@@ -140,8 +143,14 @@ const refs = (keys) =>
       );
     })
     .join("");
-const fold = (t, b) =>
-  "<details><summary>" + t + "</summary>" + b + "</details>";
+const fold = (t, b, expanded = false) =>
+  "<details" +
+  (expanded ? " open" : "") +
+  "><summary>" +
+  t +
+  "</summary>" +
+  b +
+  "</details>";
 const mod = (n) =>
   item(
     "m" + n,
@@ -327,6 +336,27 @@ function home() {
     ) +
     "</div>" +
     progress() +
+    heading("Study and assessment") +
+    '<div class="grid">' +
+    tile(
+      "exam",
+      "Knowledge checks",
+      "200 questions with feedback and retries.",
+      "check",
+    ) +
+    tile(
+      "practice",
+      "BSA Practice Guidance",
+      "21 documents with guided reading tasks.",
+      "folder",
+    ) +
+    tile(
+      "pathways",
+      "Practice pathways",
+      "NHS, independent care and referral priorities.",
+      "path",
+    ) +
+    "</div>" +
     heading("Learning tools", '<a href="#map">Learning map →</a>') +
     '<div class="grid">' +
     [
@@ -351,13 +381,13 @@ function home() {
       [
         "cards",
         "Flashcards",
-        "325 cards with definitions and applied questions.",
+        "500 cards with definitions and applied questions.",
         "card",
       ],
       [
         "cases",
         "Case discussions",
-        "50 fictional scenarios for reflection and supervision.",
+        "75 fictional scenarios for reflection and supervision.",
         "case",
       ],
       [
@@ -377,7 +407,7 @@ function home() {
     tile(
       "anatomy",
       "Anatomy atlas",
-      "3 labelled diagrams with study questions.",
+      "5 labelled diagrams with study questions.",
       "wave",
     ) +
     tile(
@@ -389,7 +419,7 @@ function home() {
     tile(
       "osce",
       "OSCE preparation",
-      "12 stations with marking checklists.",
+      "25 stations with marking checklists.",
       "list",
     ) +
     "</div>" +
@@ -403,7 +433,7 @@ function home() {
     item(
       "glossary",
       "Audiology glossary",
-      "300 terms · Search by keyword or module",
+      "500 terms · Search by keyword or module",
       icon("book"),
     ) +
     heading("Guidance watch") +
@@ -415,7 +445,7 @@ function home() {
     item(
       "sources",
       "Review the evidence",
-      "Source links checked 16 December 2026 · Independent clinical review pending",
+      "Source links checked 17 December 2026 · Independent clinical review pending",
     )
   );
 }
@@ -442,7 +472,7 @@ function moduleView(n) {
     exercise +
     "</div>" +
     fold(
-      "Study the 15 key terms",
+      "Study the 25 key terms",
       words
         .map(
           ([term, def]) =>
@@ -453,6 +483,19 @@ function moduleView(n) {
     fold("Knowledge check · " + q, "<p>" + a + "</p>") +
     panel("In supervision", "<p>" + c + "</p><strong>" + task + "</strong>") +
     tools(n) +
+    '<div class="flex actions">' +
+    btn("exam", "Knowledge checks") +
+    fieldGuides
+      .map(([t, , , , , m]) =>
+        m === n
+          ? btn("pathways-" + (fieldGuides.findIndex((r) => r[0] === t) + 1), t)
+          : "",
+      )
+      .join("") +
+    (readingTasks.some(([m]) => m === n)
+      ? btn("practice", "Related BSA guidance")
+      : "") +
+    "</div>" +
     (relevant ? heading("Related BSA procedures") + relevant : "") +
     heading("Further reading") +
     refs(
@@ -480,7 +523,7 @@ function procedure(i) {
     '<div class="reader">' +
     title(
       esc(t),
-      "BSA listing year · " + y + " · Link checked 16 December 2026",
+      "BSA listing year · " + y + " · Link checked 17 December 2026",
       "Recommended procedure · Guided reading",
     ) +
     '<div class="flex">' +
@@ -543,7 +586,27 @@ function finder(q = "") {
     .map(refs)
     .join("");
   return (
-    (text ? learningMatches(match) + termMatches(text, 8) : "") +
+    (text
+      ? practiceDocs
+          .map(([t, y], i) =>
+            match(t + " " + readingTasks[i][1])
+              ? item(
+                  "practice-" + (i + 1),
+                  esc(t),
+                  "BSA Practice Guidance · " + y,
+                )
+              : "",
+          )
+          .join("") +
+        fieldGuides
+          .map((r, i) =>
+            match(r.join(" "))
+              ? item("pathways-" + (i + 1), r[0], "Practice pathways")
+              : "",
+          )
+          .join("")
+      : "") +
+      (text ? learningMatches(match) + termMatches(text, 8) : "") +
       (text
         ? cases
             .map(([id, body], i) =>
@@ -561,7 +624,7 @@ function finder(q = "") {
 }
 let card = 0,
   side = 0;
-function termMatches(text, max = 300, module = 0) {
+function termMatches(text, max = 500, module = 0) {
   const norm = (x) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
   const matches = terms.filter(
     ([t, d, n]) =>
@@ -641,7 +704,7 @@ function practice(mode, n) {
       '<div class="reader">' +
       title(
         "Case discussions",
-        "50 fictional scenarios for independent study or supervision. Use the discussion to compare reasoning, not as a clinical decision rule.",
+        "75 fictional scenarios for independent study or supervision. Use the discussion to compare reasoning, not as a clinical decision rule.",
       ) +
       select +
       '<div class="flex heading">' +
@@ -671,13 +734,13 @@ function practice(mode, n) {
       ) +
       fold("Reveal discussion", "<p>" + discussion + "</p>") +
       '<div class="row">' +
-      btn(link((idx + 49) % 50), "← Previous case") +
+      btn(link((idx + cases.length - 1) % cases.length), "← Previous case") +
       "<small>" +
       (idx + 1) +
       " of " +
       cases.length +
       "</small>" +
-      btn(link((idx + 1) % 50), "Next case →") +
+      btn(link((idx + 1) % cases.length), "Next case →") +
       "</div>" +
       mod(n) +
       refs(
@@ -692,7 +755,7 @@ function practice(mode, n) {
   return (
     title(
       "Flashcards",
-      "325 cards covering 300 key terms and 25 applied questions. Choose a module or revise the full deck.",
+      "500 cards covering 475 key terms and 25 applied questions. Choose a module or revise the full deck.",
     ) +
     select +
     '<div class="row heading"><strong>' +
@@ -768,6 +831,9 @@ function view(id) {
   if (mode === "cards" || mode === "cases")
     return practice(mode, topics[n - 1] ? n : mode === "cases" ? 1 : 0);
   if (["anatomy", "osce", "law"].includes(mode)) return study(mode, n);
+  if (id === "exam") return exam();
+  if (mode === "practice") return practiceLibrary(n);
+  if (mode === "pathways") return pathways(n);
   switch (id) {
     case "modules":
       return (
@@ -829,6 +895,7 @@ function view(id) {
           "BSA procedures",
           "18 guided reading pages. Dates reflect the British Society of Audiology index checked on 16 December 2026. An older listing may still be current. Check amendments in the original document.",
         ) +
+        btn("practice", "BSA Practice Guidance") +
         refs("bsa guide") +
         procedures.map((_, i) => proc(i)).join("")
       );
@@ -836,8 +903,14 @@ function view(id) {
       return (
         title(
           "Source library",
-          "43 professional and background links plus 18 BSA procedures. Follow the original links for current versions.",
+          "48 professional and background links plus 18 BSA procedures and 21 practice guidance entries. Two documents appear in both collections. Follow the original links for current versions.",
         ) +
+        panel(
+          "17 December 2026 · Link check",
+          "<p>85 distinct links responded. 21 files differed from earlier fingerprints. Content comparison remains open. An accessible page does not confirm clinical currency.</p>",
+        ) +
+        fold("21 sources awaiting comparison", refs(changedSources)) +
+        btn("practice", "Practice Guidance library") +
         reviewNotes() +
         item(
           "bsa",
@@ -904,7 +977,7 @@ function view(id) {
       return (
         title(
           "About & privacy",
-          "Independent learning preview · 16 December 2026",
+          "Independent learning preview · 17 December 2026",
         ) +
         panel(
           "Using this resource",
@@ -1094,7 +1167,7 @@ main.addEventListener("input", (e) => {
   if (["termQuery", "termModule"].includes(e.target.id))
     $("#termResults").innerHTML = termMatches(
       $("#termQuery").value,
-      300,
+      500,
       Number($("#termModule").value),
     );
 });

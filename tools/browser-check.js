@@ -22,9 +22,11 @@ async (page) => {
   const routes = [
     ...sections,
     ...[
-      ["osce", 12],
+      ["osce", 25],
+      ["practice", 21],
+      ["pathways", 11],
       ["law", 7],
-      ["anatomy", 3],
+      ["anatomy", 5],
     ].flatMap(([prefix, size]) =>
       Array.from({ length: size }, (_, i) => prefix + "-" + (i + 1)),
     ),
@@ -46,6 +48,8 @@ async (page) => {
         (await page.locator("main h1").innerText()).length > 1,
         id + " heading",
       );
+      if (/^(practice|pathways)-/.test(id))
+        assert((await page.locator("main details[open]").count()) === 1, id);
       if (id.startsWith("osce-")) {
         await page.locator("main summary").click();
         assert(
@@ -79,17 +83,42 @@ async (page) => {
     }
   }
   await go("sources");
-  assert((await page.locator("main details").count()) === 16, "source checks");
+  assert((await page.locator("main details").count()) === 17, "source checks");
   await go("law");
   assert((await page.locator("main details").count()) === 7, "law");
+  await go("exam");
+  const result = await page.evaluate(() => {
+    document.querySelector('[data-paper="all"]').click();
+    for (let j = 0; j < 200; j++) {
+      let q = attempt.paper[j],
+        opts = [...document.querySelectorAll("[data-option]")];
+      if (opts.length !== 4 || new Set(q.options).size !== 4)
+        throw Error("options " + j);
+      opts
+        .find((b) =>
+          j === 0 ? b.textContent !== q.answer : b.textContent === q.answer,
+        )
+        .click();
+      if (!document.querySelector("main [role=status]"))
+        throw Error("feedback " + j);
+      document.querySelector("#advance").click();
+    }
+    const t = document.querySelector("main").innerText;
+    document.querySelector("[data-paper=retry]").click();
+    return [t.slice(0, 150), attempt.paper.length];
+  });
+  assert(
+    result[0].includes("199 correct") && result[1] === 1,
+    "score and retry " + result,
+  );
   await go("glossary");
   assert(
-    (await page.locator("#termResults .item").count()) === 300,
+    (await page.locator("#termResults .item").count()) === 500,
     "term list",
   );
   await page.locator("#termModule").selectOption("7");
   assert(
-    (await page.locator("#termResults .item").count()) === 15,
+    (await page.locator("#termResults .item").count()) === 25,
     "term filter",
   );
   await page.locator("#termQuery").fill("air bone gap");
@@ -101,21 +130,21 @@ async (page) => {
   assert((await page.locator("main details").count()) === 16, "standards");
   await go("cases-1");
   const seen = new Set();
-  for (let i = 1; i <= 50; i++) {
+  for (let i = 1; i <= 75; i++) {
     await page.locator("main details summary").click();
     seen.add(await page.locator("main .panel p").innerText());
     await page.getByText("Next case →", { exact: true }).click();
     await page.waitForFunction(
       (i) =>
-        document.querySelector("main .row small")?.textContent === i + " of 50",
-      (i % 50) + 1,
+        document.querySelector("main .row small")?.textContent === i + " of 75",
+      (i % 75) + 1,
     );
   }
-  assert(seen.size === 50, "case loop");
+  assert(seen.size === 75, "case loop");
   await go("cards");
   const count = await page.evaluate(() => {
     const items = new Set();
-    for (let i = 0; i < 325; i++) {
+    for (let i = 0; i < 500; i++) {
       const front = document.querySelector("#flip").textContent;
       items.add(front);
       document.querySelector("#flip").click();
@@ -125,7 +154,7 @@ async (page) => {
     }
     return items.size;
   });
-  assert(count === 325, "full deck");
+  assert(count === 500, "full deck");
   await go("m7");
   await page.locator("[data-save]").click();
   await page.locator("[data-read]").click();

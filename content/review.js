@@ -290,3 +290,23 @@ const deepDive = [
     "devices conduct",
   ],
 ];
+anatomy.push(
+  [
+    "drum",
+    "Tympanic membrane landmarks",
+    "A schematic view of the right eardrum. The malleus handle runs towards the umbo. The smaller pars flaccida lies above the larger pars tensa. The annulus supports the outer edge of the pars tensa.",
+    "Can you identify the umbo without relying on a reflection?",
+    "Follow the handle of the malleus towards its tip. A light reflection depends on viewing conditions and cannot alone establish ear health.",
+    "bsa ear",
+    [2, 6, 12],
+  ],
+  [
+    "implant",
+    "Two routes to the cochlea",
+    "Bone conduction uses skull vibration to reach the cochlea. A cochlear implant transmits a signal from an external processor to an implanted receiver and an electrode array within the cochlea.",
+    "Which route depends on electrical stimulation through implanted contacts?",
+    "The cochlear implant. This diagram explains the difference in mechanism only. Suitability requires a specialist assessment.",
+    "aids",
+    [2, 10, 11],
+  ],
+);

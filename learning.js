@@ -123,7 +123,7 @@ function study(mode, index) {
       ? osce(i)
       : title(
           "OSCE preparation",
-          "12 fictional objective structured clinical examination stations. Practise explaining your decisions aloud, then use the checklist with a peer. These are independent exercises, not official examination criteria.",
+          "25 fictional objective structured clinical examination stations. Practise explaining your decisions aloud, then use the checklist with a peer. These are independent exercises, not official examination criteria.",
         ) +
           stations
             .map(([n, name], j) =>
@@ -160,7 +160,7 @@ function study(mode, index) {
 function reviewNotes() {
   return panel(
     "Source checks · 16 December 2026",
-    '<p>All 61 links responded. The original 11 flagged pages and five additional pages were checked for the teaching points below. Earlier file fingerprints do not preserve the text needed to reconstruct changes. A changed file alone cannot establish a change in practice.</p><div class="notice">Independent clinical review pending. The ICO flags guidance under review. Check the live version before changing information governance procedures.</div>' +
+    '<p>All 61 links in the 16 December set responded. The original 11 flagged pages and five additional pages were checked for the teaching points below. Earlier file fingerprints do not preserve the text needed to reconstruct changes. A changed file alone cannot establish a change in practice.</p><div class="notice">Independent clinical review pending. The ICO flags guidance under review. Check the live version before changing information governance procedures.</div>' +
       Object.entries(review)
         .map(([k, text]) =>
           fold(

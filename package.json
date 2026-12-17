@@ -1,13 +1,13 @@
 {
   "name": "ultimate-audiology-resource",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "build": "node tools/build.mjs",
-    "test": "node --check app.js && node --check learning.js && node tools/build.mjs",
+    "test": "node --check extension.js && node --check app.js && node --check learning.js && node tools/build.mjs",
     "monitor": "node tools/monitor.mjs",
     "preview": "python3 -m http.server 8774 --bind 127.0.0.1 --directory dist"
   }

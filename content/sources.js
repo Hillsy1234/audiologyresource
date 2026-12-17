@@ -285,3 +285,33 @@ sources.tinnitusNHS = [
   "Tinnitus • urgent and emergency advice",
   "https://www.nhs.uk/conditions/tinnitus/",
 ];
+Object.assign(sources, {
+  practiceIndex: [
+    "BSA",
+    "Practice Guidance index",
+    "https://www.thebsa.org.uk/guidance-and-resources/current-guidance/?resource=practice-guidance",
+  ],
+  bshaa: [
+    "BSHAA",
+    "Professional guidance for members",
+    "https://bshaa.org/resources.aspx",
+  ],
+  mediation: [
+    "BSHAA",
+    "Client mediation services",
+    "https://bshaa.org/patients/client_mediation_services.aspx",
+  ],
+  consumer: [
+    "GOV.UK",
+    "Statutory rights in sales contracts",
+    "https://www.gov.uk/unfair-terms-in-sales-contracts/implied-rights",
+  ],
+  dementia: [
+    "Alzheimer’s Society",
+    "Communication and dementia",
+    "https://www.alzheimers.org.uk/sites/default/files/2020-03/communicating_500.pdf",
+  ],
+});
+
+const changedSources =
+  "had screen cs capacity scope devices cpd equality candour services adultcare conduct yellow childlaw capacitylaw privacy ear balance healthdata ahcs cochlea";

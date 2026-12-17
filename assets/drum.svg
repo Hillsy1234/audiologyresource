@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" role="img">
+<title>Right tympanic membrane, schematic lateral view</title>
+<defs><radialGradient id="d"><stop stop-color="#87bfcc"/><stop offset="1" stop-color="#d4e9ee"/></radialGradient></defs>
+<rect width="820" height="460" rx="18" fill="#f4fafb"/>
+<ellipse cx="402" cy="226" rx="184" ry="196" fill="#f9ddbd" stroke="#956440" stroke-width="3"/>
+<ellipse cx="402" cy="226" rx="162" ry="174" fill="url(#d)" stroke="#336584" stroke-width="10"/>
+<path d="M295 94 Q400 3 503 85 L469 114Z" fill="#efb39d" stroke="#9e5945" stroke-width="3"/>
+<path d="M471 113 Q457 161 399 231" fill="none" stroke="#815f40" stroke-width="24" stroke-linecap="round"/>
+<path d="M471 113 Q457 161 399 231" fill="none" stroke="#ffebbd" stroke-width="17" stroke-linecap="round"/>
+<circle cx="471" cy="113" r="15" fill="#ffebbd" stroke="#815f40" stroke-width="3"/>
+<g stroke="#24455b" stroke-width="2" fill="none"><path d="M188 66H273L388 82 M188 235H398 M165 350H235L284 346 M612 165H539L445 166 M607 320H490L456 292"/></g>
+<g fill="#14384e" font-family="Arial,sans-serif" font-size="21" font-weight="bold"><text x="37" y="73">Pars flaccida</text><text x="97" y="242">Umbo</text><text x="62" y="357">Annulus</text><text x="621" y="154">Malleus</text><text x="621" y="180">handle</text><text x="614" y="327">Pars tensa</text><text x="630" y="425" font-size="16">Anterior →</text></g>
+</svg>

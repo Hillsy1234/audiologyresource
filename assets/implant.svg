@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" role="img">
+<title>Bone conduction and cochlear implantation, conceptual signal routes</title>
+<defs><g id="inner"><path d="M0 0C35 77 140 60 139 -16C136 -96 18 -88 24 -14C29 34 103 27 102 -16Q99 -49 67 -29" stroke="#0a6269" stroke-width="32" fill="none" stroke-linecap="round"/><path d="M0 0C35 77 140 60 139 -16C136 -96 18 -88 24 -14C29 34 103 27 102 -16Q99 -49 67 -29" stroke="#92dfd2" stroke-width="24" fill="none" stroke-linecap="round"/></g></defs>
+<rect width="820" height="460" rx="18" fill="#f4fafb"/>
+<path d="M35 222H785" stroke="#afc5ce" stroke-width="2"/>
+<g font-family="Arial,sans-serif" fill="#163954" font-size="21" font-weight="bold">
+<text x="38" y="42">Bone conduction</text><text x="38" y="260">Cochlear implant</text>
+<g fill="#f4d8ad" stroke="#a7763d" stroke-width="2"><rect x="195" y="67" width="337" height="80" rx="26"/><rect x="202" y="287" width="278" height="77" rx="23"/></g>
+<g fill="#23698c"><rect x="107" y="73" width="73" height="67" rx="12"/><rect x="81" y="294" width="78" height="61" rx="12"/><rect x="259" y="302" width="148" height="48" rx="11"/></g>
+<g stroke="#0c5967" stroke-width="5" fill="none"><path d="M180 106H250L261 90L278 126L298 90L317 126L337 90L355 126L374 106H570l-12 -11m12 11-12 11"/><path stroke-dasharray="6 7" d="M160 325H259"/></g>
+<use href="#inner" x="595" y="120"/><use href="#inner" x="595" y="346"/>
+<path d="M407 325C522 325 542 310 595 346C630 423 735 406 734 330C731 250 613 258 619 332" fill="none" stroke="#703672" stroke-width="7" stroke-linecap="round"/>
+<path d="M603 356C650 420 735 397 734 330C731 250 613 258 619 332" fill="none" stroke="#ffce68" stroke-width="9" stroke-dasharray="4 13"/>
+<text x="77" y="185">Vibrator</text><text x="265" y="185">Skull vibration</text><text x="620" y="210">Cochlea</text>
+<text x="65" y="400">Processor</text><text x="280" y="400">Receiver</text><text x="535" y="441">Electrode array</text></g></svg>

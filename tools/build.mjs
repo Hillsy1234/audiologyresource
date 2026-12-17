@@ -9,11 +9,18 @@ const data = [
   "content/bsa.js",
   "content/terms.js",
   "content/depth.js",
+  "content/practice.js",
+  "content/pathways.js",
+  "content/revision.js",
   "content/catalogue.js",
   "content/review.js",
   "content/osce.js",
 ];
 const {
+  additions,
+  practiceDocs,
+  readingTasks,
+  fieldGuides,
   topics,
   sources,
   procedureNotes,
@@ -32,7 +39,7 @@ const {
   deepDive,
 } = vm.runInNewContext(
   data.map((p) => readFileSync(p, "utf8")).join("\n") +
-    ";({topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
+    ";({additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
 );
 assert.equal(topics.length, 20);
 assert.equal(procedures.length, 18);
@@ -43,11 +50,11 @@ topics.forEach((t) => {
   assert(t[8].split(" ").every((k) => sources[k]));
 });
 procedureNotes.forEach(([n, t]) => assert(topics[n - 1] && t));
-assert.equal(terms.length, 300);
-assert.equal(deck.length, 325);
-assert.equal(cases.length, 50);
-assert.equal(new Set(deck.map((r) => r[0].toLowerCase())).size, 325);
-assert.equal(new Set(cases.map((r) => r[1])).size, 50);
+assert.equal(terms.length, 500);
+assert.equal(deck.length, 500);
+assert.equal(cases.length, 75);
+assert.equal(new Set(deck.map((r) => r[0].toLowerCase())).size, 500);
+assert.equal(new Set(cases.map((r) => r[1])).size, 75);
 assert.equal(companions.length, 18);
 assert.equal(guidance.length, 9);
 for (const [t, d, q, keys, n] of guidance)
@@ -56,7 +63,7 @@ for (const [t, d, q, keys, n] of guidance)
   );
 for (const row of companions) assert(row.length === 4 && row.every(Boolean));
 for (let n = 1; n <= 20; n++) {
-  assert.equal(terms.filter((t) => t[2] === n).length, 15);
+  assert.equal(terms.filter((t) => t[2] === n).length, 25);
   assert(cases.filter((t) => t[0] === n).length >= 2);
   assert(
     sourceKeys(n - 1)
@@ -66,9 +73,9 @@ for (let n = 1; n <= 20; n++) {
 }
 for (const row of [...terms, ...deck, ...cases]) assert(row.every(Boolean));
 assert.equal(law.length, 7);
-assert.equal(stations.length, 12);
+assert.equal(stations.length, 25);
 assert.equal(deepDive.length, 20);
-assert.equal(anatomy.length, 3);
+assert.equal(anatomy.length, 5);
 assert.equal(professional.length, 7);
 assert.equal(Object.keys(review).length, 16);
 for (const key of Object.keys(review)) assert(sources[key]);
@@ -89,6 +96,22 @@ for (const row of stations) assert.equal(row[4].length, 4);
 const urls = [...Object.values(sources), ...procedures].map((row) => row[2]);
 assert(urls.every((u) => new URL(u).protocol === "https:"));
 assert.equal(new Set(urls).size, urls.length);
+assert.equal(practiceDocs.length, 21);
+assert.equal(fieldGuides.length, 11);
+for (const [id, task] of readingTasks) assert(topics[id - 1] && task);
+for (const [name, year, url] of practiceDocs)
+  assert(name && year && new URL(url).protocol === "https:");
+assert.equal(readingTasks.length, practiceDocs.length);
+assert.equal(new Set([...urls, ...practiceDocs.map((r) => r[2])]).size, 85);
+assert.equal(new Set(additions.flat().map((r) => r[2])).size, 200);
+assert.equal(new Set(terms.map(([t]) => t.toLowerCase())).size, 500);
+for (const [i, group] of additions.entries()) {
+  assert.equal(group.length, 10);
+  assert(group.every((row) => row.length === 3 && row.every(Boolean)));
+  assert.equal(deck.filter((r) => r[2] === i + 1).length, 25);
+}
+for (const r of fieldGuides)
+  assert(r[4].split(" ").every((k) => sources[k]) && topics[r[5] - 1]);
 for (const dir of ["dist/content", "dist/assets"])
   mkdirSync(dir, { recursive: true });
 for (const path of [
@@ -98,6 +121,7 @@ for (const path of [
   "styles.css",
   "assets/mark.svg",
   "learning.js",
+  "extension.js",
   ...anatomy.map(([name]) => "assets/" + name + ".svg"),
 ]) {
   assert(
@@ -109,6 +133,6 @@ for (const path of [
 }
 console.log(
   "Validated 20 modules, 18 procedure companions and " +
-    urls.length +
+    new Set([...urls, ...practiceDocs.map((r) => r[2])]).size +
     " sources. Static preview in dist.",
 );
