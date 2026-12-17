@@ -32,8 +32,8 @@ const stations = [
   ],
   [
     7,
-    "Explain an unmasked result",
-    "A trainee suggests the left inner ear is normal because the unmasked bone response was good. Explain which evidence is missing.",
+    "Explain a not-masked result",
+    "A trainee suggests the left inner ear is normal because the not-masked bone response was good. Explain which evidence is missing.",
     "The oscillator was placed on the left.",
     [
       "Distinguish oscillator placement from the responding cochlea",
@@ -41,7 +41,7 @@ const stations = [
       "Request ear-specific results and the masking record",
       "State what remains uncertain and seek supervision",
     ],
-    "Do not assign an unmasked response to one ear solely by placement.",
+    "Do not assign a not-masked response to one ear solely by placement.",
     "Vibration can reach both inner ears. The response tells us that sound was detected under these conditions. I would check the masking evidence before saying which ear responded.",
     "bsa adultScience",
   ],

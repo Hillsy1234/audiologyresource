@@ -159,8 +159,8 @@ function study(mode, index) {
 }
 function reviewNotes() {
   return panel(
-    "Source checks · 16 December 2026",
-    '<p>All 61 links in the 16 December set responded. The original 11 flagged pages and five additional pages were checked for the teaching points below. Earlier file fingerprints do not preserve the text needed to reconstruct changes. A changed file alone cannot establish a change in practice.</p><div class="notice">Independent clinical review pending. The ICO flags guidance under review. Check the live version before changing information governance procedures.</div>' +
+    "Targeted source review · 17 December 2026",
+    '<p>The 21 original flags and three further pages on consumer rights, professional guidance and mediation were checked against the teaching points below. Earlier fingerprints cannot show exactly what text changed. The archived cochlear chapter has been replaced.</p><div class="notice">Independent clinical review pending. The ICO data minimisation guidance remains under review. Check the live version before changing information governance procedures.</div>' +
       Object.entries(review)
         .map(([k, text]) =>
           fold(

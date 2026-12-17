@@ -57,7 +57,7 @@ const lessons = [
   [
     "Establish which ear contributed",
     "Begin by identifying the signal route and transducer. A response to a bone vibrator may come from either cochlea. Masking helps control the contribution of the other ear. If increasing noise changes the apparent threshold, the earlier response may have been influenced by the other side. Interpret the pattern against the BSA procedure, including its limits and exceptions.",
-    "Review an anonymised training chart. Separate masked and unmasked symbols, identify any no-response marks and write which ear-specific conclusions are supported.",
+    "Review an anonymised training chart. Separate masked and not-masked symbols, identify any no-response marks and write which ear-specific conclusions are supported.",
     "A colleague enters an equipment limit as an exact threshold because the listener did not respond.",
     "How should the result be represented?",
     "Keep the no-response status, presentation limit, frequency, side and test conditions together. An exact threshold was not established. Consider reliability and the need for review before calculating any summary.",
@@ -186,7 +186,7 @@ const companions = [
   [
     "Read the trace and reflex record separately",
     "Tympanometry describes the acoustic response during a pressure change. Reflex testing examines a change associated with an eliciting sound. Trace quality and a reliable baseline influence how much confidence to place in a reflex recording.",
-    "Compare the probe conditions, age group and quality criteria in the November 2026 revision. Label the recording ear and elicitor ear independently.",
+    "For conventional tympanometry the November 2026 BSA procedure uses a 1000 Hz probe below 6 months corrected age and 226 Hz from 6 months corrected age. Check age-specific quality and interpretation criteria. Label the recording ear and elicitor ear independently.",
     "“Absent on the left” is ambiguous. Identify whether left refers to the probe, the stimulus or both before comparing records.",
   ],
   [
@@ -453,7 +453,7 @@ const caseReviews = [
   "Write the side, configuration and reliability first. Identify whether appropriate masked results are available. Keep the possible cause provisional until the history, examination and other evidence support it.",
   "Ask which written format is accessible and whether the person can reply in that format. Record the agreed route in the booking system and identify who will confirm the next contact.",
   "Correct the scope of the entry. Describe what was visible on the right and record the left only if examined. Document the limitation and ask whether further review is required.",
-  "Mark the uncertain bone results as unmasked. The oscillator side identifies placement, not necessarily the responding cochlea. Review air thresholds, masking information and response reliability before assigning a gap to an ear.",
+  "Check how each result was obtained. Label bone results as not-masked only if no masking was used. An incomplete record leaves masking status unknown. The oscillator side identifies placement, not necessarily the responding cochlea. Review air thresholds, masking information and response reliability before assigning a gap to an ear.",
   "Request the original trace with side, probe settings, volume estimate, seal quality and examination findings. Explain that the category alone cannot show whether the recording conditions were adequate.",
   "Quiet speech and meetings differ in competing voices, distance and visual cues. Ask about the room, speaker changes and listening effort. Agree a functional outcome that captures the meeting difficulty.",
   "Ask the wearer to describe a successful meal and demonstrate how they currently manage the controls. Review the practical barrier and ask at follow-up whether participation changed in that setting.",

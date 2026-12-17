@@ -3,10 +3,10 @@ const review = {
   ahcs: "AHCS directs audiologists to its Clinical Physiology (Audiology) register, a separate part created in November 2024. Check individual eligibility with the Academy.",
   had: "Standards effective September 2023. Sections 13.13 and 13.14 cover ear and hearing assessment and evaluation of appropriate hearing aid systems.",
   screen:
-    "The England publication records a 25 February 2026 update to section 3.3 to align with NHSP operational guidance. Use the current pathway for individual surveillance decisions.",
+    "England updated section 3.3 on 25 February 2026. Alert the local newborn screening service to eligible unscreened babies moving in. The service arranges the screen. Check age, gestation and prior screening against the current programme rules.",
   cs: "The September 2023 standards include specialist techniques and adherence to standard operating procedures in 13.13–13.14.",
   scope:
-    "The HCPC explains retail sale or hire, NHS work and students on approved programmes separately. A protected title and a protected activity raise different questions.",
+    "HCPC identifies both hearing assessment or testing and hearing aid prescription as controlled acts when retail sale or hire is intended, even if different people perform them. Check dispenser registration, the approved training exception and the distinction from NHS provision.",
   capacity:
     "The England and Wales Code guides application of the Mental Capacity Act. Check current law and the individual decision alongside it.",
   cpd: "Five HCPC standards address a continuing record, varied learning, practice quality, benefit to service users and a supported written profile when requested.",
@@ -18,7 +18,7 @@ const review = {
     "For devices, MHRA distinguishes the Yellow Card route in England, Wales and Northern Ireland from Scottish reporting arrangements, including a private-care exception.",
   ear: "NIDCD describes transmission through the drum and three ossicles, cochlear fluid movement, hair cells and neural signalling. Used for anatomy background.",
   privacy:
-    "Additional check. Keep information adequate, relevant and limited to the purpose. The ICO marks this page under review following the Data (Use and Access) Act. Recheck before changing policy.",
+    "Keep information adequate, relevant and limited to the purpose. The ICO marks this page under review following the Data (Use and Access) Act. Recheck before changing policy.",
 };
 const professional = [
   [
@@ -65,7 +65,7 @@ const professional = [
   ],
   [
     "MHRA • device incidents across the UK",
-    "In England, Wales and Northern Ireland check the Yellow Card route alongside organisational reporting. In Scotland the MHRA directs professionals to Health Facilities Scotland, with a separate route for private facilities providing care to private clients. Verify the current instructions for the setting.",
+    "In England, Wales and Northern Ireland check the Yellow Card route alongside organisational reporting. In Scotland the MHRA directs professionals to Health Facilities Scotland, except that private facilities treating private clients should report to both the MHRA and the Care Inspectorate. Verify the current instructions for the setting.",
     "An intermittent device fault is reported after a fitting. Identify the device, observed behaviour, impact, immediate safety action and person responsible for reporting. Keep identifiers out of learning notes.",
     "yellow devices",
     20,
@@ -75,7 +75,7 @@ const law = [
   [
     "Accessible services",
     "Great Britain · Equality Act 2010, sections 20 and 29",
-    "Service providers must consider reasonable adjustments where a disabled person would face substantial disadvantage. Think about routines, physical features and auxiliary aids. For public-facing services, look ahead for predictable barriers. Use the NHS Accessible Information Standard where it applies in England.",
+    "Service providers must take reasonable steps to avoid substantial disadvantage to disabled people. Think about routines, physical features and auxiliary aids. For public-facing services, look ahead for predictable barriers. Use the NHS Accessible Information Standard where it applies in England.",
     "A waiting room uses spoken calls only. Agree an accessible alert, record the preference where the booking team will see it, and check that the person knows how to respond.",
     "equality services access",
     5,
@@ -99,7 +99,7 @@ const law = [
   [
     "Child protection",
     "England pathway · Children Act 1989, section 47",
-    "Where there is reasonable cause to suspect a child in its area is suffering or likely to suffer significant harm, the local authority must make or arrange appropriate enquiries. The audiology team should follow local safeguarding procedures promptly. Avoid investigative questioning or waiting for proof.",
+    "Where there is reasonable cause to suspect a child living or found in its area is suffering or likely to suffer significant harm, the local authority must make or arrange appropriate enquiries. The audiology team should follow local safeguarding procedures promptly. Avoid investigative questioning or waiting for proof.",
     "A child describes being hurt at home. Listen calmly, explain the limits of confidentiality and document their words accurately. Seek immediate protection if needed and follow the local referral and escalation route.",
     "childlaw safeguarding conduct",
     14,
@@ -108,7 +108,7 @@ const law = [
     "Health information",
     "UK · UK GDPR Articles 5, 6 and 9 and Data Protection Act 2018",
     "Health information is special category data. Identify the purpose, an Article 6 lawful basis and an applicable Article 9 condition. Check additional domestic requirements, confidentiality and the secure sharing route. Consent to an examination does not settle the basis for processing records.",
-    "An employer asks for an entire audiogram history. Confirm authority with the information governance lead, limit disclosure to the justified purpose and document the decision. The ICO guidance is under review.",
+    "An employer asks for an entire audiogram history. Confirm authority with the information governance lead, limit disclosure to the justified purpose and document the decision. The ICO updated its special category guidance in October 2026. Its separate data minimisation guidance remains under review.",
     "healthdata privacy dpa",
     19,
   ],
@@ -130,14 +130,31 @@ const law = [
   ],
 ];
 Object.assign(review, {
+  consumer:
+    "GOV.UK distinguishes goods requirements, including satisfactory quality and fitness for purpose, from the reasonable care and skill required in services. Check the transaction before discussing remedies.",
+  bshaa:
+    "The BSHAA directory lists guidance on consent, record keeping, trainee supervision and safeguarding. Check individual editions before using them. This review covers the directory.",
+  mediation:
+    "BSHAA offers client mediation for unresolved issues involving members. Complaints about professional conduct or practice may also require referral to the HCPC.",
+
+  equality:
+    "Section 20 covers practices, physical barriers and auxiliary aids. Where a reasonable step is required, the duty is to take it. Accessible information can be part of the adjustment.",
+  services:
+    "Section 29 applies to services offered to the public, including free services. Read subsection 7 with Schedule 2, paragraph 2, for the anticipatory duty towards disabled people generally.",
+  childlaw:
+    "Section 47 includes children living or found in the area. Reasonable cause to suspect significant harm, actual or likely, triggers local authority enquiries. Other triggers include police protection and emergency protection orders.",
+  capacitylaw:
+    "Sections 1–4 cover support, the decision-specific test and best interests. A person may retain information long enough to make a decision even if they forget it later. Facilitate participation in best-interests decisions.",
+  balance:
+    "NIDCD describes the semicircular canals, utricle and saccule and how vestibular, visual and body position cues contribute to balance. Used for anatomy only.",
   candour:
     "CQC distinguishes the general duty of openness from the additional requirements for notifiable safety incidents under regulation 20. Apply the definition for the relevant provider.",
   adultcare:
     "Section 42 requires the local authority to consider all three elements, including inability to protect oneself as a result of care and support needs.",
   healthdata:
-    "ICO identifies both an Article 6 basis and an Article 9 condition for special category data. Additional domestic requirements may apply. Check for revised ICO guidance.",
+    "The October 2026 ICO update confirms the need for an Article 6 basis and an Article 9 condition. For health or social care under Article 9(2)(h), also meet the relevant Data Protection Act 2018 Schedule 1 condition. Check confidentiality safeguards and any policy document requirements.",
   cochlea:
-    "The physiology overview supports the distinction between the cochlear duct and scala tympani, separated by the basilar membrane. Used for the schematic only.",
+    "The former StatPearls chapter NBK531483 is archived. The replacement chapter, updated 18 August 2026, confirms that the organ of Corti rests on the basilar membrane between the cochlear duct and scala tympani. Anatomy background only.",
 });
 const anatomy = [
   [

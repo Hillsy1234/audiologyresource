@@ -83,7 +83,25 @@ async (page) => {
     }
   }
   await go("sources");
-  assert((await page.locator("main details").count()) === 17, "source checks");
+  assert((await page.locator("main details").count()) === 24, "source checks");
+  assert(
+    (await page.locator("main details a[href^='https:']").count()) === 24,
+    "source notes linked",
+  );
+  assert(
+    (await page.locator("main a[href*='NBK531483']").count()) === 0,
+    "archived link removed",
+  );
+  await go("pathways-4");
+  assert(
+    (await page.locator("main details").innerText()).includes("24 hours"),
+    "referral timing",
+  );
+  await go("osce-3");
+  assert(
+    (await page.locator("main h1").innerText()).includes("not-masked"),
+    "BSA terminology",
+  );
   await go("law");
   assert((await page.locator("main details").count()) === 7, "law");
   await go("exam");
@@ -173,7 +191,7 @@ async (page) => {
   assert((await page.locator("#flip").innerText()).includes("noise"), "flip");
   await page.locator('[data-step="1"]').click();
   assert(
-    (await page.locator("#flip").innerText()).includes("unmasked"),
+    (await page.locator("#flip").innerText()).includes("not-masked"),
     "next",
   );
   await go("cpd");

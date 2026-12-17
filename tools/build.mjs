@@ -17,6 +17,7 @@ const data = [
   "content/osce.js",
 ];
 const {
+  checkedSources,
   additions,
   practiceDocs,
   readingTasks,
@@ -39,7 +40,7 @@ const {
   deepDive,
 } = vm.runInNewContext(
   data.map((p) => readFileSync(p, "utf8")).join("\n") +
-    ";({additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
+    ";({checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
 );
 assert.equal(topics.length, 20);
 assert.equal(procedures.length, 18);
@@ -77,7 +78,8 @@ assert.equal(stations.length, 25);
 assert.equal(deepDive.length, 20);
 assert.equal(anatomy.length, 5);
 assert.equal(professional.length, 7);
-assert.equal(Object.keys(review).length, 16);
+assert.equal(Object.keys(review).length, 24);
+assert.deepEqual(Object.keys(review).sort(), checkedSources.split(" ").sort());
 for (const key of Object.keys(review)) assert(sources[key]);
 for (const [items, k, m] of [
   [law, 4, 5],
@@ -102,7 +104,7 @@ for (const [id, task] of readingTasks) assert(topics[id - 1] && task);
 for (const [name, year, url] of practiceDocs)
   assert(name && year && new URL(url).protocol === "https:");
 assert.equal(readingTasks.length, practiceDocs.length);
-assert.equal(new Set([...urls, ...practiceDocs.map((r) => r[2])]).size, 85);
+assert.equal(new Set([...urls, ...practiceDocs.map((r) => r[2])]).size, 86);
 assert.equal(new Set(additions.flat().map((r) => r[2])).size, 200);
 assert.equal(new Set(terms.map(([t]) => t.toLowerCase())).size, 500);
 for (const [i, group] of additions.entries()) {

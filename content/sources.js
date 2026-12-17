@@ -276,8 +276,8 @@ Object.assign(sources, {
   ],
   cochlea: [
     "NCBI Bookshelf",
-    "Physiology of cochlear function · US background",
-    "https://www.ncbi.nlm.nih.gov/sites/books/NBK531483/",
+    "Inner Ear Anatomy and Cochlear Physiology · August 2026",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK538335/",
   ],
 });
 sources.tinnitusNHS = [
@@ -286,6 +286,11 @@ sources.tinnitusNHS = [
   "https://www.nhs.uk/conditions/tinnitus/",
 ];
 Object.assign(sources, {
+  ta566: [
+    "NICE",
+    "TA566 • Cochlear implants",
+    "https://www.nice.org.uk/guidance/ta566/chapter/1-Recommendations",
+  ],
   practiceIndex: [
     "BSA",
     "Practice Guidance index",
@@ -313,5 +318,5 @@ Object.assign(sources, {
   ],
 });
 
-const changedSources =
-  "had screen cs capacity scope devices cpd equality candour services adultcare conduct yellow childlaw capacitylaw privacy ear balance healthdata ahcs cochlea";
+const checkedSources =
+  "had screen cs capacity scope devices cpd equality candour services adultcare conduct yellow childlaw capacitylaw privacy ear balance healthdata ahcs cochlea consumer bshaa mediation";

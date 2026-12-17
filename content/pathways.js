@@ -18,7 +18,7 @@ const fieldGuides = [
   [
     "Consumer rights and complaints",
     "Distinguish goods from services. In a consumer transaction check whether goods match their description, meet satisfactory quality requirements and suit the agreed purpose. Services require reasonable care and skill. A commercial warranty has a different role from statutory rights.",
-    "Record the agreed purpose, supply date, concern and remedy sought. Check the contract and applicable consumer law before promising a particular outcome. Do not assume there is one cooling-off period for all settings or custom products.",
+    "Record the agreed purpose, supply date, concern and remedy sought. Check the contract and applicable consumer law before promising a particular outcome. Check any cancellation rights for the specific sale. If a complaint involving a BSHAA member remains unresolved after the provider’s process, check BSHAA client mediation. Raise serious safety or professional concerns through the appropriate route without waiting for mediation.",
     "A device repeatedly cuts out after the advertised trial ends. Explain why the end of a trial does not settle a possible fault complaint.",
     "consumer bshaa mediation",
     1,
@@ -27,8 +27,8 @@ const fieldGuides = [
     "Referral priorities and red flags",
     "In England, NHS advice directs people with tinnitus after head injury, or tinnitus accompanied by sudden hearing loss, facial weakness or vertigo, to A&E or 999. Do not drive yourself. Emergency action takes precedence over routine assessment.",
     "Sudden hearing loss, hearing worsening over days or weeks, or hearing loss with earache or discharge needs urgent help through an urgent GP appointment or NHS 111 unless emergency action is required. Pulsatile tinnitus warrants an urgent GP appointment. Check the local clinical route immediately. This short list is not exhaustive.",
-    "Make a time-stamped handover covering onset, side, associated symptoms, urgency, recipient and confirmation. Distinguish clinical acceptance from an automated acknowledgement.",
-    "tinnitusNHS loss baa ng155",
+    "For clinicians, NICE NG98 section 1.1.1 covers adults with new hearing loss in either or both ears unexplained by external or middle ear disease. If it developed over at most 3 days within the past 30 days, refer immediately to ENT or an emergency department for assessment within 24 hours. For sudden loss more than 30 days ago or rapid deterioration over 4–90 days, refer urgently to ENT or audiovestibular medicine for assessment within 2 weeks. These are assessment deadlines. Act on emergency features immediately. Record onset, side, route and confirmed handover.",
+    "tinnitusNHS loss baa ng155 ng98",
     18,
   ],
   [
@@ -42,15 +42,15 @@ const fieldGuides = [
   [
     "Implants and specialist referral",
     "A conventional hearing aid delivers processed sound. A bone conduction system sends vibration through the skull towards the cochlea. A cochlear implant uses electrical stimulation of the auditory nerve through an electrode array. These mechanisms have different implications for assessment and support.",
-    "Document functional goals, hearing history, previous benefit and communication preferences. Discuss specialist referral under current criteria. A specialist team considers medical factors, assessment results, preferences and rehabilitation. Avoid predicting candidacy or speech outcomes from one chart.",
+    "Document functional goals, hearing history, previous benefit and communication preferences. Discuss specialist referral under current criteria. NICE TA566 requires multidisciplinary assessment before implantation is considered. This includes a valid acoustic hearing aid trial of at least 3 months unless inappropriate or contraindicated. This is an assessment requirement and should not be used to delay referral. Avoid predicting candidacy or speech outcomes from one chart.",
     "Explain to a family why implant assessment, fitting and ongoing rehabilitation are separate conversations.",
-    "aids ng98 childScience",
+    "aids ng98 childScience ta566",
     10,
   ],
   [
     "Paediatric cross-checks",
     "Match the response task to development, access and engagement. Distinguish behavioural observations from conditioned responses. Compare behavioural information with middle-ear findings and appropriate physiological tests. Resolve disagreement by reviewing the quality, side and timing of each measure.",
-    "A family may need an explanation of what was observed today, what each ear still needs and who will contact them. Keep surveillance and diagnostic follow-up separate. Escalate gaps through programme arrangements, especially during a move.",
+    "A family may need an explanation of what was observed today, what each ear still needs and who will contact them. Keep surveillance and diagnostic follow-up separate. For an eligible baby moving into England under 12 weeks who was screened outside England, offer screening under English NHSP protocols. Check corrected age and programme eligibility. For a child under 12 with hearing loss associated with otitis media with effusion, NICE NG233 advises hearing reassessment after 3 months for bilateral disease and consideration of reassessment at that point for unilateral disease. Consider earlier intervention for substantial everyday impact.",
     "Explain why a sound-field response and a screening result cannot establish a separate current hearing threshold for each ear.",
     "screen child childScience ng233",
     14,
@@ -155,7 +155,7 @@ const extraCases = [
     4,
     "An old record says bilateral loss. The person describes a new abrupt change in just one ear.",
     "Which part of the history changes urgency?",
-    "A previous bilateral finding does not account for a sudden unilateral change. Activate the appropriate urgent route promptly and check associated emergency features.",
+    "Check exact onset, associated symptoms and immediate safety. An old bilateral finding cannot explain a new change. For an adult with unexplained hearing loss developing over 3 days or less within the past 30 days, refer immediately for ENT or emergency department assessment within 24 hours (NICE NG98, 1.1.1). Use the emergency pathway now if indicated.",
   ],
   [
     5,

@@ -445,7 +445,7 @@ function home() {
     item(
       "sources",
       "Review the evidence",
-      "Source links checked 17 December 2026 · Independent clinical review pending",
+      "Selected clinical and source checks 17 December 2026 · Independent clinical review pending",
     )
   );
 }
@@ -893,7 +893,7 @@ function view(id) {
       return (
         title(
           "BSA procedures",
-          "18 guided reading pages. Dates reflect the British Society of Audiology index checked on 16 December 2026. An older listing may still be current. Check amendments in the original document.",
+          "18 guided reading pages. Dates reflect the British Society of Audiology index checked on 17 December 2026. An older listing may still be current. Check amendments in the original document.",
         ) +
         btn("practice", "BSA Practice Guidance") +
         refs("bsa guide") +
@@ -903,13 +903,12 @@ function view(id) {
       return (
         title(
           "Source library",
-          "48 professional and background links plus 18 BSA procedures and 21 practice guidance entries. Two documents appear in both collections. Follow the original links for current versions.",
+          "49 professional and background links plus 18 BSA procedures and 21 practice guidance entries. Two documents appear in both collections. Follow the original links for current versions.",
         ) +
         panel(
           "17 December 2026 · Link check",
-          "<p>85 distinct links responded. 21 files differed from earlier fingerprints. Content comparison remains open. An accessible page does not confirm clinical currency.</p>",
+          "<p>86 distinct links checked. Review notes below cover the 21 original flags and three further pages. Link checks alone cannot establish clinical accuracy.</p>",
         ) +
-        fold("21 sources awaiting comparison", refs(changedSources)) +
         btn("practice", "Practice Guidance library") +
         reviewNotes() +
         item(

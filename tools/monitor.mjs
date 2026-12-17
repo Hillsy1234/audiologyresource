@@ -22,7 +22,7 @@ async function check([label, title, url]) {
     const pdf = url.endsWith(".pdf");
     const r = await fetch(url, {
       signal: AbortSignal.timeout(14000),
-      headers: { "user-agent": "AudiologyResource/0.4 editorial link check" },
+      headers: { "user-agent": "AudiologyResource/0.4.1 editorial link check" },
     });
     if (!r.ok || r.status !== 200) throw Error("HTTP " + r.status);
     const body = Buffer.from(await r.arrayBuffer());
@@ -31,7 +31,7 @@ async function check([label, title, url]) {
     if (
       !pdf &&
       (body.length < 800 ||
-        /just a moment|access denied|captcha challenge/i.test(
+        /just a moment|access denied|captcha challenge|checking your browser|<title>[^<]*recaptcha/i.test(
           body.toString().slice(0, 5000),
         ))
     )
