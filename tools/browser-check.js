@@ -20,16 +20,30 @@ async (page) => {
         .evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
   };
   await go("home");
-  for (const route of ["home", "about", "updates", "sources", "terms"]) {
+  for (const route of [
+    "home",
+    "about",
+    "updates",
+    "sources",
+    "terms",
+    "checks",
+  ]) {
     await go(route);
-    for (const area of ["main", "#approval"]) {
+    for (const area of ["main", "footer"]) {
       const copy = (await page.locator(area).innerText()).replace(/\s+/g, " ");
       assert(
-        copy.includes(
-          "Ray Hill, Hearing Aid Dispenser, gave clinical approval",
-        ) && copy.includes("Independent peer review remains outstanding."),
-        route + " approval " + area,
+        copy.includes("Educational use only") &&
+          copy.includes(
+            "This resource supports audiology learning, revision and continuing professional development. Always refer to current professional guidance, manufacturer instructions, local procedures and your individual scope of practice. This resource does not replace clinical judgement or professional supervision.",
+          ) &&
+          !/clinical approval|independent peer review/i.test(copy),
+        route + " disclaimer " + area,
       );
+      if (route === "about" && area === "main")
+        assert(
+          copy.includes("Ray Hill is a Hearing Aid Dispenser"),
+          "Professional credentials",
+        );
     }
   }
   await go("home");

@@ -1,3 +1,7 @@
+# Educational use • 19 December 2026
+
+Version 0.12.2 replaces public approval and independent review notices with the educational disclaimer. About Us retains Ray Hill’s professional credentials. Earlier entries below record the release history.
+
 # Clinical approval • 19 December 2026
 
 Ray Hill, Hearing Aid Dispenser, gave clinical approval for this learning resource on 19 December 2026. Independent peer review remains outstanding. Version 0.12.1 records the creator’s approval of the Phase 12 content. No independent assessment, individual item sign-off or endorsement by a professional body is claimed. The three publisher flags and two scheduled alerts remain separate.

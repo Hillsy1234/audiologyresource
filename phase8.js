@@ -1,9 +1,12 @@
 function updatesPage() {
   return (
-    title("What’s changed", "19 December 2026 · Version 0.12.1") +
+    title("What’s changed", "19 December 2026 · Version 0.12.2") +
     panel(
-      "Clinical approval",
-      "<p>" + clinicalApproval + "</p>" + btn("about", "About the resource"),
+      "Educational use only",
+      "<p>" +
+        educationalDisclaimer +
+        "</p>" +
+        btn("about", "About the resource"),
     ) +
     panel(
       "Professional portfolio",

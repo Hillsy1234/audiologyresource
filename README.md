@@ -2,9 +2,9 @@
 
 [Live site](https://ultimate-audiology-resource.netlify.app/) · [Learning index](https://ultimate-audiology-resource.netlify.app/learning/)
 
-## Clinical approval · 0.12.1
+## Educational use only · 0.12.2
 
-Ray Hill, Hearing Aid Dispenser, gave clinical approval for this learning resource on 19 December 2026. Independent peer review remains outstanding. This records creator approval within professional scope.
+This resource supports audiology learning, revision and continuing professional development. Always refer to current professional guidance, manufacturer instructions, local procedures and your individual scope of practice. This resource does not replace clinical judgement or professional supervision.
 
 ## Phase 12 · 19 December 2026
 
@@ -38,7 +38,7 @@ The release check time in tools/registry.json records the last verified manual s
 
 Specialist reading, revision flags, answers, placement tasks and OSCE observations are stored on this browser. The revision plan uses the latest attempt. The five placement circuits cover the 25 existing stations. Older audiology-5 backups restore with empty new fields. New backups use audiology-7. Use tools/legacy-check.js in a separate disposable profile to test migration.
 
-Install with Node 24 and npm ci. Run npm test to generate dist, then npm run preview on localhost port 8774. Production deploys from main on Netlify. The live source monitor needs Netlify Functions and Blobs. No patient records, diagnostic decisions or simulators. Independent peer review remains outstanding.
+Install with Node 24 and npm ci. Run npm test to generate dist, then npm run preview on localhost port 8774. Production deploys from main on Netlify. The live source monitor needs Netlify Functions and Blobs. No patient records, diagnostic decisions or simulators.
 
 The site generates 40 static lessons (20 core and 20 specialist) from the same content as the interactive app. Use a separate disposable browser for tools/browser-check.js, tools/accessibility.js and tools/index-check.js through Playwright CLI run-code. The tests clear learning data on the test origin. Never use a personal profile.
 
@@ -52,7 +52,7 @@ Review /#watch for changes, failed requests and overdue checks. No teaching cont
 
 The 20 modules now have 25 terms and 25 cards each. There are 75 fictional cases, five diagrams and 25 OSCE stations. The separate BSA Practice Guidance library links 21 entries to reading tasks and modules. Eleven guides cover clinical and professional pathways. The 200 revision questions share explanations with the glossary. Quiz answers last until a reload or reset. No patient information is needed.
 
-The 17 December follow-up for 0.4.1 reached 86 URLs. The Source Library records targeted checks for the original 21 flags and three further pages. The current cochlear chapter replaces archived NBK531483. See REVIEW.md for scope. Independent peer review remains outstanding.
+The 17 December follow-up for 0.4.1 reached 86 URLs. The Source Library records targeted checks for the original 21 flags and three further pages. The current cochlear chapter replaces archived NBK531483. See REVIEW.md for scope.
 
 ## Third preview
 

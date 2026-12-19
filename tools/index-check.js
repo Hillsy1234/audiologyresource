@@ -1,17 +1,18 @@
 async (page) => {
   const base = "http://127.0.0.1:8774/";
   await page.goto(base + "learning/");
-  const checkApproval = async () => {
+  const checkDisclaimer = async () => {
     const text = await page.locator("body").innerText();
     if (
+      !text.includes("Educational use only") ||
       !text.includes(
-        "Ray Hill, Hearing Aid Dispenser, gave clinical approval",
+        "This resource supports audiology learning, revision and continuing professional development. Always refer to current professional guidance, manufacturer instructions, local procedures and your individual scope of practice. This resource does not replace clinical judgement or professional supervision.",
       ) ||
-      !text.includes("Independent peer review remains outstanding.")
+      /clinical approval|independent peer review/i.test(text)
     )
-      throw Error("Missing approval or peer review status on " + page.url());
+      throw Error("Incorrect educational notice on " + page.url());
   };
-  await checkApproval();
+  await checkDisclaimer();
   const links = await page
     .locator("[data-index]")
     .evaluateAll((links) => links.map((a) => a.href));
@@ -21,7 +22,7 @@ async (page) => {
     throw Error("no search result");
   for (const url of links) {
     const res = await page.goto(url);
-    await checkApproval();
+    await checkDisclaimer();
     if (
       !res.ok() ||
       (await page.locator("main h1").count()) !== 1 ||

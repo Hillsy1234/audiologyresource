@@ -30,8 +30,8 @@ const esc = (s) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-const clinicalApproval = esc(
-  $("#approval").textContent.trim().replace(/\s+/g, " "),
+const educationalDisclaimer = esc(
+  $("#educational-disclaimer").textContent.trim().replace(/\s+/g, " "),
 );
 const groups = {
   Workspace: [
@@ -580,7 +580,13 @@ function home() {
       "Tympanometry and acoustic reflex thresholds",
       "BSA · November 2026 amendment · guided reading",
     ) +
-    item("sources", "Review the evidence", clinicalApproval)
+    panel(
+      "Educational use only",
+      "<p>" +
+        educationalDisclaimer +
+        "</p>" +
+        btn("sources", "Review the evidence"),
+    )
   );
 }
 function moduleView(n) {
@@ -997,16 +1003,11 @@ function aboutUs() {
       "Meet Ray Hill",
       "<p>Ray Hill is a Hearing Aid Dispenser, a social worker and the founder of Daily Mindset Moments CIC. After creating the Social Worker Resource, Ray wanted to bring the same approach to audiology. His work combines social work values with software development, with a particular interest in making complex information easier to use under pressure.</p>",
     ) +
-    panel(
-      "Clinical approval and independent review",
-      "<p>" +
-        clinicalApproval +
-        "</p><p>This is the creator’s approval within his professional scope. It does not indicate external accreditation or endorsement.</p>",
-    ) +
+    panel("Educational use only", "<p>" + educationalDisclaimer + "</p>") +
     panel(
       "Responsible technology",
       "<p>We use fictional cases so you can practise without sharing patient information. Keep names and identifying details out of your reflections, especially when using a shared device.</p>" +
-        "<p>This is an independent UK learning resource with some England-specific pathways. For patient care, check the original guidance, local procedures and professional supervision. Links to professional bodies do not imply endorsement.</p>" +
+        "<p>This is an independent UK learning resource with some England-specific pathways. Links to professional bodies do not imply endorsement.</p>" +
         '<div class="flex">' +
         btn("sources", "Sources and review status") +
         btn("privacy", "Privacy Policy") +
@@ -1145,7 +1146,7 @@ function view(id) {
           "19 December 2026 · Link check",
           "<p>135 distinct links reached. The December log covers 47 flagged pages. Earlier notes below cover the 21 original flags and three further pages. Link checks alone cannot establish clinical accuracy.</p>",
         ) +
-        panel("Clinical approval", "<p>" + clinicalApproval + "</p>") +
+        panel("Educational use only", "<p>" + educationalDisclaimer + "</p>") +
         btn("practice", "Practice Guidance library") +
         reviewNotes() +
         item(
@@ -1278,10 +1279,10 @@ function view(id) {
           "<p>Students, educators and practitioners can use these free materials for learning, revision and reflection. You may print our worksheets for personal study and supervision. Credit Daily Mindset Moments CIC when sharing links. Ask us before republishing or selling our original material, except where the law permits use without permission.</p>",
         ) +
         panel(
-          "Clinical responsibility",
-          "<p>The examples are fictional. Lessons, diagrams and quizzes cannot diagnose a condition, recommend individual treatment or confirm competence. " +
-            clinicalApproval +
-            " Before acting in practice, check the full current procedure, local pathway, your scope of practice and supervision arrangements. Some examples apply specifically to England.</p>",
+          "Educational use only",
+          "<p>" +
+            educationalDisclaimer +
+            "</p><p>The examples are fictional. Lessons, diagrams and quizzes cannot diagnose a condition, recommend individual treatment or confirm competence. Some examples apply specifically to England.</p>",
         ) +
         panel(
           "Study and CPD",
