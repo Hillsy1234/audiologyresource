@@ -4,6 +4,7 @@ import { batch } from "./source-check.mjs";
 export function publish({
   advanced,
   chapters,
+  chapterReading,
   topics,
   lessons,
   deepDive,
@@ -80,12 +81,14 @@ export function publish({
       mkdirSync("dist" + path, { recursive: true });
       const links = keys
         .split(" ")
+        .map((k) => sources[k].slice(1))
+        .concat((chapterReading[i + 1] || []).map(([name, , url]) => [name, url]))
         .map(
-          (k) =>
+          ([name, url]) =>
             '<li><a href="' +
-            e(sources[k][2]) +
+            e(url) +
             '">' +
-            e(sources[k][1]) +
+            e(name) +
             "</a></li>",
         )
         .join("");

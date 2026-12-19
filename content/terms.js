@@ -338,7 +338,7 @@ const vocabulary = [
     ["Probe tone", "Measurement sound used by an immittance instrument."],
     [
       "Ear canal volume (ECV)",
-      "Acoustic estimate of the equivalent volume on the probe side of the effective boundary.",
+      "Acoustic estimate of the air space between the probe and the effective boundary. Useful at 226 Hz. At 1,000 Hz disregard it except to check for blockage if very small.",
     ],
     [
       "Tympanometric peak pressure",
@@ -895,7 +895,7 @@ const vocabulary = [
     ["ENT", "Ear, nose and throat specialty, also called otolaryngology."],
     [
       "Sudden hearing loss",
-      "Rapid change in hearing that requires urgent clinical attention.",
+      "Loss developing over 3 days or less. In adults without an external or middle ear explanation, refer immediately if within the last 30 days (assessment within 24 hours), otherwise urgently (within 2 weeks). Emergency features take priority. See case 54 and NICE NG98, 1.1.2.",
     ],
     [
       "Baseline hearing",
@@ -1027,7 +1027,7 @@ const vocabulary = [
     ],
     [
       "Yellow Card",
-      "UK reporting scheme for suspected safety issues involving healthcare products.",
+      "UK scheme for suspected healthcare product safety issues. For devices, check national and local routes. In Scotland use Health Facilities Scotland unless a private facility is treating private clients, when MHRA advises reporting to both MHRA and the Care Inspectorate.",
     ],
     [
       "IQIPS",

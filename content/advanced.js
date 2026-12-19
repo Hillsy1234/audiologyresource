@@ -105,7 +105,7 @@ const advanced = [
       "A report highlights a low gain on one side. The recordings show intermittent pupil loss, variable head traces and a change after the goggles were repositioned.",
       "A summary value can include tracking errors. Review calibration, goggle stability, pupil visibility, direction and repeatability with the trained tester. Distinguish consistent corrective movements from isolated artefacts. Apply equipment-specific criteria. A technically unreliable run cannot establish a unilateral deficit.",
       "Write a technical quality note separating accepted from excluded traces. Identify which result needs confirmation and what complementary assessment could address the clinical question.",
-      "vestTests vestibular balance",
+      "vhitMethods vestTests vestibular balance",
       16,
       23,
     ],
@@ -129,7 +129,7 @@ const advanced = [
       "An adult has repeatable caloric responses. A sound-evoked cVEMP is absent on one side during a run with very little neck muscle activity. A trainee calls the findings contradictory.",
       "Review background muscle activation and recording quality first. For air-conducted stimulation, also consider sound transmission through the middle ear. A technically limited absent response cannot establish loss of saccular function. Caloric findings do not resolve that uncertainty. Discuss suitability for further specialist testing, including acoustic exposure precautions.",
       "Construct a comparison of stimulus, recorded response, main limitation and one question each test leaves unanswered.",
-      "vestTests vestibular balance",
+      "vempMethods vestTests vestibular balance",
       17,
       23,
     ],
@@ -175,7 +175,7 @@ const advanced = [
       13,
       "Differentiate difficulty tolerating everyday sounds, difficulty hearing conversation and distress associated with tinnitus. These may coexist. For adults NICE links amplification decisions to hearing loss and communication needs. Evidence for sound therapy is a separate question.",
       "A person with tinnitus and hearing loss wants to follow family meals. They also report discomfort with cutlery. A friend recommends activating a sound generator at every fitting.",
-      "Discuss the communication goal, hearing findings and discomfort separately. NICE recommends offering amplification when hearing loss affects communication. It does not recommend amplification for tinnitus in the absence of hearing loss. Avoid promising a sound generator will reduce distress. Do not use uncomfortable loudness testing as a routine tinnitus investigation. Check comfort and agree how to pause or seek review.",
+      "Discuss the communication goal, hearing findings and discomfort separately. NICE recommends offering amplification when hearing loss affects communication. It does not recommend amplification for tinnitus in the absence of hearing loss. Avoid promising a sound generator will reduce distress. NICE NG155 section 1.4.3 says to offer neither uncomfortable loudness level testing nor acoustic reflex testing to investigate tinnitus. A separate clinical indication requires its own assessment. Check comfort and agree how to pause or seek review.",
       "Write separate outcome questions for speech access, sound comfort and tinnitus impact. State what would trigger an earlier appointment.",
       "tinnitusRec sound reading35 reading37",
       6,
@@ -485,3 +485,9 @@ for (const row of advanced) {
   chapters.push(row.lesson);
   principles.push(row.principle);
 }
+
+// Supplement the primary procedure with related BSA documents in both lesson views.
+const chapterReading = {
+  11: [practiceDocs[20]],
+  37: [procedures[11], procedures[12]],
+};

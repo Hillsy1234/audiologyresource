@@ -48,22 +48,22 @@ const stations = [
   [
     8,
     "Review an immittance handover",
-    "A report says “flat left” with no equivalent volume or quality information. Explain the questions you would ask before discussing the finding with a family.",
+    "An adult’s 226 Hz report says “flat left” with no equivalent volume or quality information. Explain the questions you would ask before discussing the finding with a family.",
     "The examiner mentions a previous ventilation tube.",
     [
       "Confirm the side, history and ear examination",
-      "Ask about the probe, seal and equivalent volume",
+      "Confirm the 226 Hz probe, seal and equivalent volume",
       "Explain why a tube might affect interpretation",
       "Agree who will check the original record and report back",
     ],
     "Do not infer middle-ear fluid from trace shape alone.",
-    "A flat trace has more than one explanation. I would check the ear examination, the tube history and whether the measurement was technically reliable before interpreting it.",
+    "A flat trace has more than one explanation. I would check otoscopy, tube history, seal and equivalent canal volume at 226 Hz before interpreting this result.",
     "bsa ng233",
   ],
   [
     9,
     "Speech testing and language",
-    "A bilingual adult has a low score using unfamiliar materials. Explain the limits and propose a fairer comparison.",
+    "A bilingual adult has a low score on a speech test in background noise using unfamiliar materials. Explain the limits and propose a fairer comparison.",
     "The previous result was obtained in quiet with a different word list.",
     [
       "Ask about language preference and familiarity",

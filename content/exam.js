@@ -9,7 +9,7 @@ const examBank = additions.flatMap((group, i) =>
 const promptSets = [
   [
     "A trainee asks which activities fall within their current role and training. What boundary are they checking?",
-    "Who must explain and justify a professional decision? Which principle describes that duty?",
+    "Which principle requires a practitioner to explain and justify their professional decisions?",
     "A clinician allocates a defined task to a suitably prepared assistant. What process is this?",
     "A learner meets a senior clinician to review uncertainties from practice. What structured support is this?",
     "What does observed safe performance demonstrate beyond attendance at a course?",
@@ -124,7 +124,7 @@ const promptSets = [
     "Noise crosses to the test cochlea and affects its threshold. What problem is this?",
     "The opposite ear still detects the test signal because noise is insufficient. What problem is this?",
     "Closing the ear canal improves low-frequency bone sensitivity. What phenomenon is this?",
-    "Which result indicates the signal was not detected at the highest level presented?",
+    "Which notation records that no reliable response was observed at the highest level presented under the test conditions?",
   ],
   [
     "What test varies canal pressure while measuring the acoustic response of the ear?",
@@ -132,7 +132,7 @@ const promptSets = [
     "Which measure describes ease of acoustic flow for a given pressure?",
     "Which measure describes opposition to acoustic flow?",
     "Which measurement signal might be set to 226 Hz in an adult?",
-    "Which estimate helps interpret a flat trace by indicating the air space beyond the probe tip?",
+    "At 226 Hz, which estimate helps interpret a flat trace by indicating the air space beyond the probe tip?",
     "Which measure locates the pressure at the peak along the horizontal axis?",
     "Which compensated peak measure reflects mobility relative to the reference tail?",
     "Which measure describes the span of the trace at a specified proportion of peak height?",
@@ -215,7 +215,7 @@ const promptSets = [
     "What term describes hearing a sound without a corresponding external source?",
     "Which term describes reduced tolerance of ordinary environmental sound levels?",
     "Which tinnitus description applies when the sound is synchronised with the heartbeat?",
-    "Which tinnitus description applies when there is no rhythmic pulse synchrony?",
+    "Which tinnitus description applies when the sound has no pulsing rhythm at all?",
     "Which general concept describes the range of sound a person finds acceptable?",
     "Which level marks the point at which the listener reports sound as uncomfortably loud under defined conditions?",
     "What is the interval between detection and the upper level of tolerance called?",
@@ -306,7 +306,7 @@ const promptSets = [
     "Which requirements determine whether a service is appropriate for a particular presentation?",
     "What action seeks more senior or urgent assistance when existing arrangements are inadequate?",
     "Which abbreviation refers to the ear, nose and throat specialty?",
-    "Which presentation describes hearing dropping over hours or a few days?",
+    "Which presentation describes hearing dropping over 3 days or less?",
     "Which reference measurement describes hearing before a new treatment or event?",
     "What is an additional feature such as dizziness accompanying a hearing change called?",
     "What reasoning process considers several possible explanations for the same presentation?",
@@ -339,12 +339,12 @@ const promptSets = [
     "What property allows a result to be linked back through equipment and reference records?",
     "Which controlled document sets out the agreed steps for a routine task?",
     "What system distinguishes the approved issue of a document from superseded copies?",
-    "What term describes an event that could have caused harm but did not?",
+    "A wrong device is selected for a patient, but a final check intercepts the error before it reaches them. How is this prevented incident described?",
     "What action tackles the cause of an identified nonconformity to prevent recurrence?",
     "What process identifies hazards and evaluates the likelihood and impact of harm?",
     "Which set of measures reduces transmission between patients, staff and equipment?",
     "Which UK agency regulates medicines and medical devices?",
-    "Which UK reporting scheme accepts suspected adverse reactions and device incidents?",
+    "In England, which MHRA scheme accepts suspected adverse drug reactions and medical device incidents?",
     "Which accreditation scheme focuses on physiological diagnostic services?",
   ],
 ];
@@ -361,7 +361,17 @@ promptSets.forEach((set, i) => {
     });
   });
 });
-examBank.forEach((q, i) => (q.id = i + 1));
+examBank.forEach((q, i) => {
+  q.id = i + 1;
+  // Keep the abbreviation in the glossary but remove the clue from every choice.
+  if ([320, 391, 392].includes(q.id)) {
+    const fullName = (choice) => choice.replace(/ [(][^()]+[)]$/, "");
+    q.options = q.options.map(fullName);
+    q.answer = fullName(q.answer);
+  }
+  if (q.id >= 73 && q.id <= 77)
+    q.reason += " BSA advises against classifying by shape alone. Report the probe frequency, trace quality and relevant measurements.";
+});
 cases.push(
   ...[
     [
@@ -656,7 +666,7 @@ cases.push(
       13,
       "A patient describes a rhythmic sound that follows their pulse.",
       "Which feature needs explicit handover?",
-      "Record pulse synchrony, onset and associated symptoms. Follow NICE tinnitus referral guidance, including assessment for persistent pulsatile tinnitus, and check for urgent features.",
+      "Record pulse synchrony, onset and associated symptoms. If tinnitus beats in time with the heartbeat, NHS advice is to request an urgent GP appointment. Emergency features take priority. NICE NG155 advises considering referral for persistent pulsatile tinnitus (1.2.7) and offering imaging for pulsatile tinnitus (1.4.9), without requiring persistence for imaging. Follow the local clinical pathway.",
     ],
     [
       13,

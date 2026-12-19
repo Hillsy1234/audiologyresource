@@ -73,11 +73,11 @@ Test–retest agreement|Consistency of results when a measurement is repeated.|W
 Response bias|Systematic tendency to respond or withhold a response independently of the target.|Which factor could explain frequent button presses during silent intervals?`,
   `Tympanogram|Plot of acoustic admittance or another immittance measure against canal pressure.|Which plot places ear canal pressure along the horizontal axis?
 Pressure sweep|Controlled change in ear canal pressure during recording.|What produces the sequence of different canal pressures in tympanometry?
-Type A pattern|Conventional peaked trace with pressure and height within applicable reference limits.|Which conventional pattern has a peak within the relevant pressure and height ranges?
-Type As pattern|Shallow peaked trace near expected peak pressure under conventional classification.|Which peaked pattern has reduced height near expected pressure?
-Type Ad pattern|Unusually tall peak near expected pressure under conventional classification.|Which peaked pattern has unusually high admittance near expected pressure?
-Type B pattern|Traditional label for a trace without a distinct peak.|Which letter category describes a conventional flat trace?
-Type C pattern|Conventional trace with a peak shifted towards negative pressure.|Which label describes a peak displaced towards negative pressure?
+Type A pattern|Conventional peaked trace with pressure and height within applicable reference limits.|At 226 Hz, which conventional pattern has a peak within the relevant pressure and height ranges?
+Type As pattern|Shallow peaked trace near expected peak pressure under conventional classification.|At 226 Hz, which traditional peaked pattern has reduced height near expected pressure?
+Type Ad pattern|Unusually tall peak near expected pressure under conventional classification.|At 226 Hz, which traditional peaked pattern has unusually high admittance near expected pressure?
+Type B pattern|Traditional label for a trace without a distinct peak.|Which historical label describes a flat 226 Hz trace?
+Type C pattern|Conventional trace with a peak shifted towards negative pressure.|Which traditional 226 Hz label describes a peak displaced towards negative pressure?
 Elicitor|Sound presented to evoke a reflex.|What is the activating stimulus in an acoustic reflex measurement called?
 Probe ear|Ear where the measuring probe is positioned.|Which ear is named by the location of the recording probe?
 Stimulus ear|Ear receiving the reflex elicitor.|Which ear receives the sound intended to evoke the reflex?`,
@@ -149,7 +149,7 @@ Averaging|Combining repeated recordings to help distinguish time-locked activity
 Electrode impedance|Opposition to current at the electrode interface under defined measurement conditions.|Which check concerns electrical contact between electrode and skin?
 Recording epoch|Time interval selected for recording relative to a stimulus.|Which term describes the segment of time captured for each sweep?
 Artefact rejection|Exclusion of sweeps meeting specified interference criteria.|Which processing step discards contaminated recordings?
-Wave V|A commonly evaluated later peak in the auditory brainstem response.|Which ABR peak carries the Roman numeral five?
+Wave V|A later ABR peak assessed across recordings. Repeatability supports interpretation but cannot by itself exclude artefact or establish a threshold.|Which later ABR peak is commonly assessed across repeated runs and stimulus levels when estimating hearing thresholds?
 Neural synchrony|Coordinated timing of responses across nerve fibres.|What physiological property concerns how closely neural responses align in time?`,
   `Angular acceleration|Rate of change of rotational velocity.|Which motion variable is relevant when the head begins to turn?
 Linear acceleration|Rate of change of velocity along a straight path.|Which motion occurs as a lift gains speed moving upwards?
@@ -177,7 +177,7 @@ Referral acknowledgement|Confirmation that a request has arrived, which may prec
 Clinical acceptance|Confirmation that a receiving clinician or service has taken on the relevant care responsibility.|What distinguishes a completed transfer of responsibility from email delivery?
 Contingency plan|Agreed backup action if the intended pathway fails.|What tells a team how to act if the receiving service does not respond?
 Symptom chronology|Sequence and timing of events in a person’s history.|What is reconstructed by asking what happened first and how quickly symptoms evolved?
-Rapid deterioration|Worsening over a short period requiring attention to the time course.|What term distinguishes recent marked worsening from a stable longstanding difficulty?
+Rapid deterioration|In adult hearing referrals, worsening over 4–90 days without an external or middle ear explanation requires urgent referral for assessment within 2 weeks. Escalate emergency features immediately. Compare sudden loss in case 54 (NICE NG98, 1.1.2).|Which term describes hearing worsening progressively over 4–90 days in the NICE adult referral pathway?
 Return precautions|Advice about specific changes that should prompt renewed help-seeking.|Which part of the plan tells the person when to seek further help?
 Named clinician|Identified professional responsible for an agreed clinical action.|Which entry makes it clear who will check whether a referral was accepted?
 Referral tracking|Monitoring a request from submission through receipt and outcome.|Which process helps find unanswered or returned referrals?`,

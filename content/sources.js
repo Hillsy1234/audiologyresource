@@ -1,4 +1,19 @@
 const sources = {
+  incidentGuide: [
+    "NHS England",
+    "Recording patient safety events and levels of harm",
+    "https://www.england.nhs.uk/long-read/policy-guidance-on-recording-patient-safety-events-and-levels-of-harm/",
+  ],
+  vempMethods: [
+    "Clinical Neurophysiology Practice",
+    "Vestibular evoked myogenic potentials · methods and pitfalls",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6430081/",
+  ],
+  vhitMethods: [
+    "Frontiers in Neurology",
+    "Video head impulse testing · geometry and interpretation",
+    "https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2023.1147253/full",
+  ],
   bsa: [
     "BSA",
     "Current recommended procedures",

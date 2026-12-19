@@ -180,7 +180,7 @@ const problems = [
     "60 − 65 = −5. Noise exceeds speech.",
   ],
   [
-    "Air threshold 45 dB HL and bone threshold 20 dB HL at the same frequency. Calculate the air–bone gap.",
+    "Reliable thresholds for the same ear and frequency, with masking where indicated, are 45 dB HL by air and 20 dB HL by bone. Calculate the air–bone gap.",
     "dB",
     25,
     "Air minus bone gives 45 − 20 = 25.",

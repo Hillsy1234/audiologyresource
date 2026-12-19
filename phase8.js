@@ -1,6 +1,11 @@
 function updatesPage() {
   return (
-    title("What’s changed", "19 December 2026 · Version 0.12.3") +
+    title("What’s changed", "19 December 2026 · Version 0.12.4") +
+    panel(
+      "Clinical teaching and exam review",
+      "<p>Updated tinnitus and sudden hearing loss guidance, clarified infant tympanometry and revised the examination questions and OSCE workbook. Added specialist reading on vestibular testing.</p>" +
+        btn("downloads", "Get the revised workbook"),
+    ) +
     panel(
       "Educational use only",
       "<p>" +

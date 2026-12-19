@@ -943,5 +943,26 @@
     "label": "HCPC",
     "checked": "2026-12-19T21:34:51.452Z",
     "baseline": "91090577bb6b003f7a1dd335ae839bafa1118acfcc016b9672ae6327d9c47743"
+  },
+  {
+    "url": "https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2023.1147253/full",
+    "title": "Video head impulse testing · geometry and interpretation",
+    "label": "Frontiers in Neurology",
+    "checked": "2026-12-19T23:00:44.896Z",
+    "baseline": "9523c8583f6a8e2c9773d5f669f145b3b64f472de37b226920bafeb853651b66"
+  },
+  {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6430081/",
+    "title": "Vestibular evoked myogenic potentials · methods and pitfalls",
+    "label": "Clinical Neurophysiology Practice",
+    "checked": "2026-12-19T23:00:44.912Z",
+    "baseline": "20e18a2fdb5f001fa3d234d646a84050d79973ed9f637888ee8ab08ea87f66ae"
+  },
+  {
+    "url": "https://www.england.nhs.uk/long-read/policy-guidance-on-recording-patient-safety-events-and-levels-of-harm/",
+    "title": "Recording patient safety events and levels of harm",
+    "label": "NHS England",
+    "checked": "2026-12-19T23:00:44.912Z",
+    "baseline": "e32e137b7243ff24d6c6984cc989ad808150b9e42d70d95e6bb5a68d3585d24a"
   }
 ]

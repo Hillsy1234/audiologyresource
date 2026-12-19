@@ -230,7 +230,7 @@ const deepDive = [
   ],
   [
     "Interpret a flat trace in context",
-    "Two recordings have no clear peak. One has a very small equivalent volume and the other a much larger one.",
+    "Two adult 226 Hz recordings have no clear peak. One has a very small equivalent volume and the other a much larger one.",
     "A blocked probe can produce a small estimate. A larger effective volume can occur with a patent ventilation tube or perforation. Review the seal, probe, otoscopy, age and reference range. These possibilities are hypotheses. The trace alone cannot determine the cause.",
     "bsa childScience",
   ],

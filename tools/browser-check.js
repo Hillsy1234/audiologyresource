@@ -288,7 +288,7 @@ async (page) => {
   );
   await go("watch");
   assert(
-    (await page.locator("#sourceResults details").count()) === 135,
+    (await page.locator("#sourceResults details").count()) === 138,
     "references",
   );
   assert(
@@ -307,7 +307,7 @@ async (page) => {
   );
   await page.locator("#clearSources").click();
   assert(
-    (await page.locator("#sourceResults details").count()) === 135,
+    (await page.locator("#sourceResults details").count()) === 138,
     "clear filter",
   );
   await go("bodies");

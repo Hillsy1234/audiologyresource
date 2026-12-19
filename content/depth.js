@@ -33,7 +33,7 @@ const lessons = [
     "Prepare a two-column note. Put observed findings on one side and the additional evidence required to interpret them on the other.",
     "A chart labelled “age-related” shows a recent change in one ear. The referral contains no timeline.",
     "Why should the label be challenged?",
-    "Age cannot explain the timing by itself. Clarify onset and associated concerns promptly. A sudden change needs urgent assessment through the appropriate clinical pathway. Do not wait for a routine review.",
+    "Age cannot explain the timing by itself. Clarify onset and associated concerns promptly. For adults with no external or middle ear explanation, loss developing over 3 days or less within the past 30 days requires immediate referral to ENT or an emergency department for assessment within 24 hours. If sudden loss began more than 30 days ago or hearing worsened over 4–90 days, refer urgently to ENT or audiovestibular medicine for assessment within 2 weeks. Act immediately on emergency features (NICE NG98, 1.1.2). Do not wait for a routine review.",
     "adultScience",
   ],
   [
@@ -65,7 +65,7 @@ const lessons = [
   ],
   [
     "Check the measurement before the label",
-    "An apparently flat trace needs the equivalent volume and the quality of the seal alongside it. A poor probe position and a different effective acoustic boundary can change the recorded volume. For reflexes, distinguish the probe ear from the ear receiving the stimulus. A missing response under one condition has several possible explanations.",
+    "An apparently flat adult 226 Hz trace needs the equivalent volume and the quality of the seal alongside it. A poor probe position and a different effective acoustic boundary can change the recorded volume. For reflexes, distinguish the probe ear from the ear receiving the stimulus. A missing response under one condition has several possible explanations.",
     "Create separate fields for probe ear, stimulus ear, probe conditions, trace quality and examination findings. Note any reason interpretation was deferred.",
     "Two reports both say “absent reflex”. One omits the stimulus side and the other reports a poor seal.",
     "Can the reports be treated as equivalent?",
@@ -313,7 +313,7 @@ const additionalCases = [
   ],
   [
     8,
-    "The left trace is flat with a volume very different from the previous visit. A student assigns a diagnosis from the shape.",
+    "The adult’s left 226 Hz trace is flat with a volume very different from the previous visit. A student assigns a diagnosis from the shape.",
     "What should be checked first?",
     "Review the ear examination, seal, probe conditions and volume estimate with the supervisor. Several explanations are possible and the trace alone cannot settle them.",
   ],
@@ -454,7 +454,7 @@ const caseReviews = [
   "Ask which written format is accessible and whether the person can reply in that format. Record the agreed route in the booking system and identify who will confirm the next contact.",
   "Correct the scope of the entry. Describe what was visible on the right and record the left only if examined. Document the limitation and ask whether further review is required.",
   "Check how each result was obtained. Label bone results as not-masked only if no masking was used. An incomplete record leaves masking status unknown. The oscillator side identifies placement, not necessarily the responding cochlea. Review air thresholds, masking information and response reliability before assigning a gap to an ear.",
-  "Request the original trace with side, probe settings, volume estimate, seal quality and examination findings. Explain that the category alone cannot show whether the recording conditions were adequate.",
+  "Request the original trace with side, corrected age where relevant, probe frequency, seal quality and examination findings. Ask for equivalent volume at 226 Hz. At 1,000 Hz a very small value can prompt a blockage check, but volume is otherwise unreliable. Explain that the category alone cannot show whether the recording conditions were adequate.",
   "Quiet speech and meetings differ in competing voices, distance and visual cues. Ask about the room, speaker changes and listening effort. Agree a functional outcome that captures the meeting difficulty.",
   "Ask the wearer to describe a successful meal and demonstrate how they currently manage the controls. Review the practical barrier and ask at follow-up whether participation changed in that setting.",
   "Check which input levels and fitting conditions were verified. Ask which group activities the person avoids and why. Use that account to choose a second outcome alongside measured performance.",

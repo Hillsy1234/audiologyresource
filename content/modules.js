@@ -82,7 +82,7 @@ const topics = [
     "Tympanometry & acoustic reflexes",
     "Tympanometry",
     "A measure of how the ear responds acoustically as ear canal pressure changes.",
-    "Read the trace together with the probe conditions, ear canal volume and examination findings. An acoustic reflex measurement answers a separate question about a response to sound. Neither is a direct behavioural measure of hearing thresholds.",
+    "Check corrected age, probe frequency, seal and otoscopy before interpreting a trace. At 226 Hz, consider equivalent ear canal volume alongside peak pressure, compensated admittance and trace quality. Below six months corrected age, the usual 1,000 Hz estimate of volume is imprecise. Disregard it except when a very small value suggests a blockage. Check the probe and canal before interpreting the trace. Traditional letter labels describe shapes only. BSA advises against reporting by shape alone. An acoustic reflex measurement answers a separate question about a response to sound. Neither is a direct behavioural measure of hearing thresholds.",
     "Can a tympanogram alone establish hearing sensitivity?",
     "No. It describes aspects of middle-ear function. Hearing sensitivity requires separate evidence.",
     "A handover gives a trace category with no side, probe details or indication of recording quality.",
@@ -219,6 +219,6 @@ const topics = [
     "Reassess after agreed changes to see whether practice has improved against the standard.",
     "A departmental review identifies missing equipment records across several rooms.",
     "Describe the immediate escalation route and a later audit question that checks whether the recording problem was resolved.",
-    "devices work bsa cpd",
+    "devices work bsa cpd incidentGuide",
   ],
 ];

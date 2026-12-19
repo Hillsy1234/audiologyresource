@@ -8,6 +8,7 @@ export function catalogue(
     topics,
     deepDive,
     chapters,
+    chapterReading,
     stations,
     practiceDocs,
     procedures,
@@ -44,6 +45,8 @@ export function catalogue(
     if (p !== null) add(procedures[p][2], "visual-" + (i + 1), title);
   });
   chapters.forEach(([title, , , , , , , p], i) => {
+    for (const [, , url] of chapterReading[i + 1] || [])
+      add(url, "specialist-" + (i + 1), title);
     if (p !== null) add(procedures[p][2], "specialist-" + (i + 1), title);
   });
   cite("cpd profile12", "portfolio", "CPD portfolio");

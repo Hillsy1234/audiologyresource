@@ -920,6 +920,7 @@ form textarea {
   .station input {
     margin: 0;
   }
+  .station > .flex,
   .station #score {
     display: none;
   }

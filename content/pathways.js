@@ -26,9 +26,9 @@ const fieldGuides = [
   [
     "Referral priorities and red flags",
     "In England, NHS advice directs people with tinnitus after head injury, or tinnitus accompanied by sudden hearing loss, facial weakness or vertigo, to A&E or 999. Do not drive yourself. Emergency action takes precedence over routine assessment.",
-    "Sudden hearing loss, hearing worsening over days or weeks, or hearing loss with earache or discharge needs urgent help through an urgent GP appointment or NHS 111 unless emergency action is required. Pulsatile tinnitus warrants an urgent GP appointment. Check the local clinical route immediately. This short list is not exhaustive.",
+    "Sudden hearing loss, hearing worsening over days or weeks, or hearing loss with earache or discharge needs urgent help through an urgent GP appointment or NHS 111 unless emergency action is required. If tinnitus beats in time with the heartbeat, NHS advice is to request an urgent GP appointment. Emergency features take priority. NICE NG155 advises considering referral for persistent pulsatile tinnitus (1.2.7) and offering imaging for pulsatile tinnitus (1.4.9), without requiring persistence for imaging. Follow the local clinical pathway. This short list is not exhaustive.",
     "For clinicians, NICE NG98 section 1.1.2 covers adults with new hearing loss in either or both ears unexplained by external or middle ear disease. If it developed over at most 3 days within the past 30 days, refer immediately to ENT or an emergency department for assessment within 24 hours. For sudden loss more than 30 days ago or rapid deterioration over 4–90 days, refer urgently to ENT or audiovestibular medicine for assessment within 2 weeks. These are assessment deadlines. Act on emergency features immediately. Record onset, side, route and confirmed handover.",
-    "tinnitusNHS loss baa ng155 ng98",
+    "tinnitusNHS tinnitusRec loss baa ng155 adultRec",
     18,
   ],
   [

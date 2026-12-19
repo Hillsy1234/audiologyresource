@@ -30,6 +30,7 @@ const data = [
   "content/exam.js",
 ];
 const {
+  chapterReading,
   examBank,
   advanced,
   visualCases,
@@ -62,7 +63,7 @@ const {
   deepDive,
 } = vm.runInNewContext(
   data.map((p) => readFileSync(p, "utf8")).join("\n") +
-    ";({examBank,advanced,visualCases,chapters,principles,procedureStudy,bodies,readingNotes,lessons,checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
+    ";({examBank,chapterReading,advanced,visualCases,chapters,principles,procedureStudy,bodies,readingNotes,lessons,checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
 );
 assert.equal(topics.length, 20);
 assert.equal(procedures.length, 18);
@@ -98,6 +99,8 @@ for (const row of [...terms, ...deck, ...cases]) assert(row.every(Boolean));
 assert.equal(law.length, 11);
 assert.equal(stations.length, 50);
 assert.equal(examBank.length, 500);
+for (const id of [320, 391, 392])
+  assert(examBank[id - 1].options.every((o) => !/daPa|TFI|THI/.test(o)));
 assert.equal(
   new Set(examBank.map((q) => q.prompt.trim().toLowerCase())).size,
   500,
@@ -139,7 +142,7 @@ for (const [id, task] of readingTasks) assert(topics[id - 1] && task);
 for (const [name, year, url] of practiceDocs)
   assert(name && year && new URL(url).protocol === "https:");
 assert.equal(readingTasks.length, practiceDocs.length);
-assert.equal(new Set([...urls, ...practiceDocs.map((r) => r[2])]).size, 135);
+assert.equal(new Set([...urls, ...practiceDocs.map((r) => r[2])]).size, 138);
 assert.equal(new Set(additions.flat().map((r) => r[2])).size, 200);
 assert.equal(new Set(terms.map(([t]) => t.toLowerCase())).size, 500);
 for (const [i, group] of additions.entries()) {
@@ -268,6 +271,7 @@ for (const row of visualCases) {
   }
 }
 const evidence = catalogue(registry, {
+  chapterReading,
   visualCases,
   sources,
   sourceKeys,
@@ -287,7 +291,7 @@ const evidence = catalogue(registry, {
   guidance,
   professional,
 });
-assert.equal(evidence.length, 135);
+assert.equal(evidence.length, 138);
 const publicFields = ["title", "url", "label", "links", "notes", "page", "pdf"];
 for (const r of evidence) {
   assert(
@@ -313,6 +317,7 @@ writeFileSync(
   "const evidenceRows=" + JSON.stringify(evidence) + ";\n",
 );
 publish({
+  chapterReading,
   advanced,
   chapters,
   topics,

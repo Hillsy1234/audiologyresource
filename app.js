@@ -565,7 +565,7 @@ function home() {
     item(
       "watch",
       "Find a reference",
-      "Search 135 sources and find related lessons",
+      "Search 138 sources and find related lessons",
       icon("search"),
     ) +
     item(

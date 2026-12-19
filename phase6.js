@@ -165,6 +165,9 @@ function phaseView(mode, n) {
     item("osce-" + station, "OSCE practice", esc(stations[station - 1][1])) +
     heading("Further reading") +
     refs(keys) +
+    (chapterReading[n] || [])
+      .map(([name, , url]) => '<div class="item">' + ext(url, "BSA · " + name) + "</div>")
+      .join("") +
     btn("sources", "Source library") +
     "</div>"
   );
