@@ -440,10 +440,10 @@ async function restore(file) {
       });
     if (
       !["audiology-5", "audiology-7"].includes(version) ||
-      !dict(r.special, 20, 1) ||
-      !dict(r.flagged, 20, 1) ||
+      !dict(r.special, 40, 1) ||
+      !dict(r.flagged, 40, 1) ||
       !dict(r.prep, 15, 1) ||
-      !dict(r.answers, 20, 2) ||
+      !dict(r.answers, 40, 2) ||
       !dict(r.observed, 25, 15) ||
       [r.special, r.flagged, r.prep, r.answers].some((o) =>
         Object.values(o).includes(0),

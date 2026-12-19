@@ -2,7 +2,12 @@ function updatesPage() {
   return (
     title(
       "What’s changed",
-      "19 December 2026 · Version 0.9.0 · Independent clinical review pending.",
+      "19 December 2026 · Version 0.10.0 · Independent clinical review pending.",
+    ) +
+    panel(
+      "20 advanced modules",
+      "<p>Explore 60 lessons across three levels. Work through new cases and revision questions, then take the recording exercises to supervision. Existing progress is preserved.</p>" +
+        btn("advanced", "Open advanced modules"),
     ) +
     panel(
       "Visual learning and access",
@@ -13,7 +18,7 @@ function updatesPage() {
     ) +
     panel(
       "Source review",
-      "<p>All 125 links matched the release baselines on the final scan. We checked three outstanding questions against the publishers again. The two BSA documents are still listed as current. Their dates remain inconsistent. The ICO still marks its data minimisation guidance as under review.</p>" +
+      "<p>All 134 links matched the release baselines on the final scan. We checked three outstanding questions against the publishers again. The two BSA documents are still listed as current. Their dates remain inconsistent. The ICO still marks its data minimisation guidance as under review.</p>" +
         btn("watch-open", "See the three open checks") +
         " " +
         btn("checks", "Read the December review"),

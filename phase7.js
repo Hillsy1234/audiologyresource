@@ -143,8 +143,11 @@ const reviewPrompts = [
     "Discuss only the preferred product.",
   ],
 ];
+reviewPrompts.push(...advanced.map((row) => row.check));
 function specialistSummary() {
-  const count = Object.keys(state.special).length;
+  const count = chapters
+    .slice(0, 20)
+    .filter((_, i) => state.special[i + 1]).length;
   return (
     '<div class="panel"><strong>' +
     count +
@@ -152,13 +155,22 @@ function specialistSummary() {
     count * 5 +
     '%"></div></div><div class="flex">' +
     btn("specialist", "Specialist modules") +
+    btn(
+      "advanced",
+      advanced.filter((_, i) => state.special[i + 21]).length +
+        " of 20 advanced modules read",
+    ) +
     btn("review", "Revision plan") +
     btn("placement", "Placement preparation") +
     "</div></div>"
   );
 }
 const rightSlot = (n) =>
-  [1, 2, 5, 7, 8, 12, 14, 15, 16, 19].includes(n) ? 1 : 0;
+  [
+    1, 2, 5, 7, 8, 12, 14, 15, 16, 19, 21, 24, 25, 28, 30, 32, 33, 36, 37, 40,
+  ].includes(n)
+    ? 1
+    : 0;
 function specialistControls(n) {
   const [question, right, wrong] = reviewPrompts[n - 1],
     answer = state.answers[n],
@@ -226,17 +238,19 @@ function reviewPlan() {
       "Your latest answers and personal flags guide this list. Correct a missed question to clear it. A manual flag stays until you remove it.",
     ) +
     panel(
-      "Specialist checks",
+      "Specialist and advanced checks",
       "<p>" +
         list.filter((n) => state.answers[n] === 2).length +
-        " of 20 answered correctly · " +
+        " of 40 answered correctly · " +
         priority.length +
         " to revisit · " +
         pending.length +
         " unattempted and unflagged</p>" +
         (pending.length
           ? btn("specialist-" + pending[0], "Next unanswered check")
-          : btn("specialist", "All specialist lessons")),
+          : btn("specialist", "Specialist lessons") +
+            " " +
+            btn("advanced", "Advanced lessons")),
     ) +
     heading("Revisit first") +
     (priority

@@ -2,6 +2,10 @@
 
 [Live site](https://ultimate-audiology-resource.netlify.app/) · [Learning index](https://ultimate-audiology-resource.netlify.app/learning/)
 
+## Phase 10 · 19 December 2026
+
+[Advanced specialist modules](https://ultimate-audiology-resource.netlify.app/#advanced) add 20 worked cases, theory discussions, supervision questions and knowledge checks. The 60 public lessons comprise 20 core, 20 specialist and 20 advanced modules. IDs 21–40 in the specialist and theory routes correspond to advanced lessons 1–20. The original IDs remain stable. The specialist and advanced sets share the revision plan and store separate reading records. Use content/advanced.js for both public and interactive versions.
+
 ## Phase 9 · 19 December 2026
 
 [Clinical interpretation](https://ultimate-audiology-resource.netlify.app/#visual) contains 14 fictional worked examples. The values in content/visual.js generate both the graphs and the tables. The simplified illustrations do not represent individual patients. Changes to the source records require clinical review. The current release remains independent learning material awaiting sign-off.

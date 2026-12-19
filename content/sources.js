@@ -516,3 +516,50 @@ Object.assign(sources, {
     "https://rnid.org.uk/employers-and-professionals/providing-communication-support/british-sign-language-interpreters/",
   ],
 });
+Object.assign(sources, {
+  vestTests: [
+    "Worcestershire Acute Hospitals NHS Trust",
+    "Specialist vestibular tests",
+    "https://www.worcsacute.nhs.uk/audiology/specialist-tests/",
+  ],
+  cros: [
+    "UCLH",
+    "CROS and BiCROS options",
+    "https://www.uclh.nhs.uk/our-services/find-service/ear-nose-and-throat-services-1/hearing-aid-services/types-hearing-aid-we-provide",
+  ],
+  apd: [
+    "NHS",
+    "Auditory processing disorder",
+    "https://www.nhs.uk/conditions/auditory-processing-disorder/",
+  ],
+  dizzy: [
+    "NICE",
+    "NG127 · Dizziness and vertigo in adults",
+    "https://www.nice.org.uk/guidance/ng127/chapter/recommendations-for-adults-aged-over-16",
+  ],
+  music: [
+    "HSE",
+    "Sound advice · Music and entertainment",
+    "https://www.hse.gov.uk/pubns/books/hsg260.htm",
+  ],
+  otoDrug: [
+    "ASHA",
+    "Ototoxic medications · US background",
+    "https://www.asha.org/public/hearing/ototoxic-medications/",
+  ],
+  tinnitusRec: [
+    "NICE",
+    "NG155 · Tinnitus recommendations",
+    "https://www.nice.org.uk/guidance/ng155/chapter/Recommendations",
+  ],
+  adultRec: [
+    "NICE",
+    "NG98 · Adult hearing loss recommendations",
+    "https://www.nice.org.uk/guidance/ng98/chapter/recommendations",
+  ],
+  omeRec: [
+    "NICE",
+    "NG233 · Otitis media with effusion recommendations",
+    "https://www.nice.org.uk/guidance/ng233/chapter/Recommendations",
+  ],
+});

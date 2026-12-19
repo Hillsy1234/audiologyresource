@@ -45,6 +45,7 @@ const groups = {
     ["visual", "Clinical interpretation", "wave"],
     ["modules", "Core modules", "book"],
     ["specialist", "Specialist modules", "book"],
+    ["advanced", "Advanced modules", "book"],
     ["theory", "Theory into practice", "path"],
     ["easy", "Easy Read", "book"],
     ["deaf", "BSL and Deaf culture", "case"],
@@ -508,6 +509,12 @@ function home() {
     ) +
     heading("Further study") +
     item(
+      "advanced",
+      "20 advanced modules",
+      "Paediatrics, balance, tinnitus, technology and rehabilitation",
+      icon("book"),
+    ) +
+    item(
       "specialist",
       "20 specialist modules",
       "From masking to ethical dispensing",
@@ -516,7 +523,7 @@ function home() {
     item(
       "theory",
       "Theory into practice",
-      "Work through 20 fictional cases",
+      "Work through 40 fictional cases",
       icon("path"),
     ) +
     item(
@@ -535,7 +542,7 @@ function home() {
     item(
       "watch",
       "Evidence register",
-      "Search 125 sources, find related lessons or download a report",
+      "Search 134 sources, find related lessons or download a report",
       icon("search"),
     ) +
     item(
@@ -1003,6 +1010,7 @@ function view(id) {
     n = +v;
   if (["specialist", "theory", "bodies", "checks"].includes(mode))
     return phaseView(mode, n);
+  if (id === "advanced") return advancedPage();
   if (mode === "visual") return visuals(n);
   if (id === "easy") return easyPage();
   if (id === "deaf") return deafPage();
@@ -1100,11 +1108,11 @@ function view(id) {
         btn("watch", "Search the evidence register") +
         title(
           "Source library",
-          "88 professional and background links plus 18 BSA procedures and 21 practice guidance entries. Two documents appear in both collections. Follow the original links for current versions.",
+          "97 professional and background links plus 18 BSA procedures and 21 practice guidance entries. Two documents appear in both collections. Follow the original links for current versions.",
         ) +
         panel(
           "19 December 2026 · Link check",
-          "<p>125 distinct links reached. The December log covers 47 flagged pages. Earlier notes below cover the 21 original flags and three further pages. Link checks alone cannot establish clinical accuracy.</p>",
+          "<p>134 distinct links reached. The December log covers 47 flagged pages. Earlier notes below cover the 21 original flags and three further pages. Link checks alone cannot establish clinical accuracy.</p>",
         ) +
         btn("practice", "Practice Guidance library") +
         reviewNotes() +
@@ -1305,13 +1313,15 @@ $("#back-top").onclick = () => {
 };
 function render(move = false) {
   const id = route(),
-    active = /^m\d/.test(id)
-      ? "modules"
-      : /^p\d/.test(id)
-        ? "bsa"
-        : id.startsWith("sheet-")
-          ? "templates"
-          : id.split("-")[0];
+    active = /^specialist-(2[1-9]|3[0-9]|40)$/.test(id)
+      ? "advanced"
+      : /^m\d/.test(id)
+        ? "modules"
+        : /^p\d/.test(id)
+          ? "bsa"
+          : id.startsWith("sheet-")
+            ? "templates"
+            : id.split("-")[0];
   const section = ["cards", "glossary", "cpd", "about", "contact"].includes(
     active,
   )

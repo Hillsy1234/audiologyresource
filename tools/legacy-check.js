@@ -46,7 +46,7 @@ async (page) => {
         [
           JSON.stringify({
             version: "audiology-7",
-            record: { ...state, answers: { 21: 1 } },
+            record: { ...state, answers: { 41: 1 } },
           }),
         ],
         "invalid.json",

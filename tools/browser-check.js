@@ -137,8 +137,8 @@ async (page) => {
       ["practice", 21],
       ["pathways", 11],
       ["law", 11],
-      ["specialist", 20],
-      ["theory", 20],
+      ["specialist", 40],
+      ["theory", 40],
       ["bodies", 17],
       ["routes", 10],
       ["anatomy", 10],
@@ -205,6 +205,25 @@ async (page) => {
         );
     }
   }
+  await go("advanced");
+  assert(
+    (await page.locator('main a[href^="#specialist-"]').count()) === 20,
+    "advanced index",
+  );
+  await go("specialist-40");
+  await page.locator("[data-special]").click();
+  await page.locator("[data-flag]").click();
+  await page.locator('[data-answer="0"]').click();
+  await go("review");
+  assert(
+    (await page
+      .locator('main a[href="#specialist-40"]')
+      .filter({ hasText: "Missed question" })
+      .count()) === 1,
+    "advanced revision",
+  );
+  await go("specialist-40");
+  await page.locator('[data-answer="1"]').click();
   await go("placement-1");
   await page.locator("[data-prep]").first().check();
   await go("specialist-1");
@@ -266,7 +285,7 @@ async (page) => {
   await go("watch");
   await page.locator("#refreshStatus:enabled").waitFor();
   assert(
-    (await page.locator("#sourceResults details").count()) === 125,
+    (await page.locator("#sourceResults details").count()) === 134,
     "all monitored links",
   );
   assert(
@@ -466,6 +485,9 @@ async (page) => {
   assert(
     await page.evaluate(
       () =>
+        state.special[40] === 1 &&
+        state.flagged[40] === 1 &&
+        state.answers[40] === 2 &&
         state.special[1] === 1 &&
         state.flagged[1] === 1 &&
         state.prep[1] === 1 &&

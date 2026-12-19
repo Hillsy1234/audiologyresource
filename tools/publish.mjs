@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync, copyFileSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { batch } from "./source-check.mjs";
 export function publish({
+  advanced,
   chapters,
   topics,
   lessons,
@@ -70,6 +71,8 @@ export function publish({
   });
   chapters.forEach(
     ([name, core, concept, situation, reason, task, keys], i) => {
+      const extra = advanced[i - 20];
+      const level = extra ? "Advanced" : "Specialist";
       const path = "/learning/specialist-" + (i + 1) + "/";
       urls.push(path);
       mkdirSync("dist" + path, { recursive: true });
@@ -90,11 +93,11 @@ export function publish({
           path,
           name,
           concept,
-          `<a href="/#specialist-${i + 1}">Open specialist module</a><h2>Fictional case</h2><p>${e(situation)}</p><h2>Clinical reasoning</h2><p>${e(reason)}</p><h2>Recording exercise</h2><p>${e(task)}</p><a href="/#m${core}">Related core lesson</a> · <a href="/#theory-${i + 1}">Theory into practice</a><h2>Further reading</h2><ul>${links}</ul><a href="/#checks">Source review notes</a>`,
+          `<a href="/#specialist-${i + 1}">Open ${level.toLowerCase()} module</a><h2>Fictional case</h2><p>${e(situation)}</p><h2>Clinical reasoning</h2><p>${e(reason)}</p><h2>Recording exercise</h2><p>${e(task)}</p>${extra ? "<h2>For supervision</h2><p>" + e(extra.principle[1]) + "</p><details><summary>" + e(extra.check[0]) + "</summary><p>" + e(extra.check[1]) + "</p></details>" : ""}<a href="/#m${core}">Related core lesson</a> · <a href="/#theory-${i + 1}">Theory into practice</a><h2>Further reading</h2><ul>${links}</ul><a href="/#checks">Source review notes</a>`,
         ),
       );
       pages.push(
-        `<a class="item" data-index="specialist ${e(name + " " + concept + " " + situation)}" href="${path}"><span class="badge">${i + 21}</span><span><strong>${e(name)}</strong><span class="quiet">Specialist module ${i + 1}</span></span></a>`,
+        `<a class="item" data-index="${level} ${e(extra?.area || "")} ${e(name + " " + concept + " " + situation)}" href="${path}"><span class="badge">${i + 21}</span><span><strong>${e(name)}</strong><span class="quiet">${level} module ${extra ? i - 19 : i + 1}</span></span></a>`,
       );
     },
   );
@@ -103,8 +106,8 @@ export function publish({
     page(
       "/learning/",
       "Audiology learning index",
-      "Explore 20 core and 20 specialist UK audiology lessons, from hearing science to professional practice.",
-      '<label>Search lessons<input type="search" id="index-search" class="field" placeholder="Try masking or consent"></label><p role="status">40 lessons</p>' +
+      "Explore 20 core, 20 specialist and 20 advanced UK audiology lessons, from hearing science to professional practice.",
+      '<label>Search lessons<input type="search" id="index-search" class="field" placeholder="Try masking or consent"></label><p role="status">60 lessons</p>' +
         pages.join(""),
     ),
   );

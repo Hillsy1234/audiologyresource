@@ -1,3 +1,11 @@
+# Phase 10 review • 19 December 2026
+
+All 134 monitored URLs matched release fingerprints. Nine additions cover NICE recommendations on adult hearing loss, tinnitus, glue ear and dizziness, specialist vestibular testing, CROS and BiCROS, auditory processing, music exposure and ototoxicity. UK pathways take priority. US material provides background. New fictional cases are educational and await independent clinical sign-off.
+
+Rechecked both BSA document dates and the ICO notice. All three editorial flags remain open. Rechecked Equality Act section 20 and Mental Capacity Act section 4 against the teaching points. Both local comparisons matched. Earlier scheduled differences remain visible separately. No change in legislation was inferred from a page difference.
+
+Local tests passed for 302 routes at two widths, 60 public lessons, keyboard access and selected automated accessibility checks. Advanced revision, flags and restore were tested using a disposable browser. No live contact enquiry was sent.
+
 # Phase 9 review • 19 December 2026
 
 Checked the worked examples against the linked sources including the BSA pure tone procedure section 8.6, adult 226 Hz tympanometry, verification, speech in noise and ear examination. The cases and graphics are original educational examples. They do not specify patient management. Independent clinical review is outstanding.

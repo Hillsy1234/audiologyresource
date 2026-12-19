@@ -19,9 +19,11 @@ const data = [
   "content/specialist.js",
   "content/december.js",
   "content/phase6.js",
+  "content/advanced.js",
   "content/visual.js",
 ];
 const {
+  advanced,
   visualCases,
   chapters,
   principles,
@@ -52,7 +54,7 @@ const {
   deepDive,
 } = vm.runInNewContext(
   data.map((p) => readFileSync(p, "utf8")).join("\n") +
-    ";({visualCases,chapters,principles,procedureStudy,bodies,decemberChecks,lessons,checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
+    ";({advanced,visualCases,chapters,principles,procedureStudy,bodies,decemberChecks,lessons,checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
 );
 assert.equal(topics.length, 20);
 assert.equal(procedures.length, 18);
@@ -116,7 +118,7 @@ for (const [id, task] of readingTasks) assert(topics[id - 1] && task);
 for (const [name, year, url] of practiceDocs)
   assert(name && year && new URL(url).protocol === "https:");
 assert.equal(readingTasks.length, practiceDocs.length);
-assert.equal(new Set([...urls, ...practiceDocs.map((r) => r[2])]).size, 125);
+assert.equal(new Set([...urls, ...practiceDocs.map((r) => r[2])]).size, 134);
 assert.equal(new Set(additions.flat().map((r) => r[2])).size, 200);
 assert.equal(new Set(terms.map(([t]) => t.toLowerCase())).size, 500);
 for (const [i, group] of additions.entries()) {
@@ -163,13 +165,14 @@ for (const path of [
   copyFileSync(path, "dist/" + path);
 }
 console.log(
-  "Validated 20 core and 20 specialist modules, 18 procedure companions and " +
+  "Validated 20 core, 20 specialist and 20 advanced modules, 18 procedure companions and " +
     new Set([...urls, ...practiceDocs.map((r) => r[2])]).size +
     " sources. Static preview in dist.",
 );
 import { publish } from "./publish.mjs";
 const { placements, reviewPrompts } = vm.runInNewContext(
   readFileSync("phase7.js", "utf8") + ";({placements,reviewPrompts})",
+  { advanced },
 );
 assert.equal(placements.length, 5);
 assert.equal(new Set(placements.flatMap((r) => r[1])).size, 25);
@@ -183,7 +186,17 @@ for (const r of placements)
 assert.equal(reviewPrompts.length, chapters.length);
 for (const r of reviewPrompts)
   assert(r.length === 3 && r.every(Boolean) && r[1] !== r[2]);
-assert.equal(chapters.length, 20);
+assert.equal(chapters.length, 40);
+assert.equal(advanced.length, 20);
+assert.equal(new Set(chapters.map((r) => r[0])).size, 40);
+for (const r of advanced)
+  assert(
+    r.area &&
+      r.principle.every(Boolean) &&
+      (!r.visual || visualCases[r.visual - 1]) &&
+      r.lesson.slice(0, 7).every(Boolean),
+  );
+
 assert.equal(principles.length, chapters.length);
 assert.equal(bodies.length, 17);
 assert.equal(procedureStudy.length, procedures.length);
@@ -255,7 +268,7 @@ const evidence = catalogue(registry, {
   guidance,
   professional,
 });
-assert.equal(evidence.length, 125);
+assert.equal(evidence.length, 134);
 assert.equal(evidence.filter((r) => r.relatedFlag).length, 2);
 assert(
   evidence.every(
@@ -271,6 +284,7 @@ writeFileSync(
   "const evidenceRows=" + JSON.stringify(evidence) + ";\n",
 );
 publish({
+  advanced,
   chapters,
   topics,
   lessons,

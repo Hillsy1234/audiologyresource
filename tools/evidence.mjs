@@ -43,6 +43,9 @@ export function catalogue(
     cite(keys, "visual-" + (i + 1), title);
     if (p !== null) add(procedures[p][2], "visual-" + (i + 1), title);
   });
+  chapters.forEach(([title, , , , , , , p], i) => {
+    if (p !== null) add(procedures[p][2], "specialist-" + (i + 1), title);
+  });
   cite("practiceIndex", "practice", "BSA Practice Guidance");
   topics.forEach(([title], i) =>
     cite(
@@ -60,7 +63,13 @@ export function catalogue(
     [fieldGuides, 4, 0, "pathways", "Pathway"],
   ]) {
     group.forEach((r, i) =>
-      cite(r[key], route + "-" + (i + 1), label + " · " + r[name]),
+      cite(
+        r[key],
+        route + "-" + (i + 1),
+        (route === "specialist" && i >= 20 ? "Advanced" : label) +
+          " · " +
+          r[name],
+      ),
     );
   }
   for (const [, , , keys] of [...guidance, ...professional])

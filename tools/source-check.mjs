@@ -25,7 +25,7 @@ export async function inspect(row, timeout = 11000) {
   try {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(timeout),
-      headers: { "user-agent": "AudiologyResource/0.9 editorial link check" },
+      headers: { "user-agent": "AudiologyResource/0.10 editorial link check" },
     });
     if (res.status !== 200) throw Error("HTTP " + res.status);
     const pdf = /\.pdf$/i.test(url),
