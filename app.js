@@ -61,7 +61,8 @@ const groups = {
     ["sources", "Source library", "folder"],
     ["about", "About Us", "info"],
     ["contact", "Contact Us", "info"],
-    ["privacy", "Privacy & data", "folder"],
+    ["privacy", "Privacy Policy", "folder"],
+    ["terms", "Terms of Service", "book"],
   ],
 };
 const pages = Object.values(groups).flat();
@@ -889,7 +890,7 @@ function aboutUs() {
         "<p>This is an independent UK learning resource with some England-specific pathways. Independent clinical review is pending. For patient care, check the original guidance, local procedures and professional supervision. Links to professional bodies do not imply endorsement.</p>" +
         '<div class="flex">' +
         btn("sources", "Sources and review status") +
-        btn("privacy", "Privacy & data") +
+        btn("privacy", "Privacy Policy") +
         "</div>",
     ) +
     panel(
@@ -1061,6 +1062,7 @@ function view(id) {
       );
     case "about":
       return aboutUs();
+    case "contact-correction":
     case "contact":
       return (
         '<div class="reader">' +
@@ -1074,20 +1076,78 @@ function view(id) {
       );
     case "privacy":
       return (
+        '<div class="reader">' +
         title(
-          "Privacy & data",
-          "Your learning records are saved in the browser you use on this device.",
+          "Privacy Policy",
+          "Updated 19 December 2026 · Daily Mindset Moments CIC",
         ) +
         panel(
-          "Your information",
-          '<p>Progress, bookmarks, theme and reflections stay in this browser profile. They are not synced. Export reflections before clearing browser data. External resources open on their publishers’ sites. Do not enter patient information.</p><button id="reset">Clear local learning data</button>',
+          "Who handles your information",
+          '<p>Daily Mindset Moments CIC runs the Ultimate Audiology Resource and is the controller for personal information you send us. You can use the learning tools without an account. For privacy questions, email <a href="mailto:info@daily-mindset-moments.com">info@daily-mindset-moments.com</a>.</p>',
+        ) +
+        panel(
+          "Learning records on this device",
+          '<p>Your browser stores your progress, last module, bookmarks, theme and saved CPD reflections locally. The learning tools do not send these records to us or to a regulator. Quiz answers last until you reset the paper or reload the page.</p><p>Anyone using this browser profile may see your notes. Keep patient information out of them. Clearing site data, closing a private session or resetting a device may erase your work. Export your reflections first and keep the file secure.</p><p>Clearing local data leaves downloaded files and submitted enquiries intact.</p><div class="flex">' +
+            btn("cpd", "Open CPD Log") +
+            '<button id="reset">Clear local learning data</button></div>',
         ) +
         panel(
           "Contact enquiries",
-          "<p>When you send an enquiry, Netlify Forms stores the contact details, topic and message you provide for Daily Mindset Moments CIC to review and respond to. Your CPD entries stay separate. Clearing local learning data will not delete a submitted enquiry.</p>" +
-            btn("contact", "Contact Us"),
+          "<p>When you choose to contact us, we ask for your name, email address, topic, message and consent to reply. Your organisation is optional. We rely on your consent to handle the enquiry. We do not use it for marketing. Please leave out confidential details, hearing results and patient identifiers.</p><p>Netlify Forms stores submissions and sends email notifications to our team. Netlify uses Akismet for spam checks. Automated filtering can misclassify messages. If you think we missed yours, email us directly.</p><p>We keep enquiries for up to 12 months after the last meaningful contact, then delete or anonymise them unless an ongoing relationship or legal obligation requires longer retention.</p>",
         ) +
-        item("sources", "Sources and review status")
+        panel(
+          "Hosting and external links",
+          "<p>Netlify hosts this website and may process IP addresses, device information and request logs to deliver and protect it. Netlify and its providers may process information outside the UK. See " +
+            ext(
+              "https://www.netlify.com/privacy/",
+              "Netlify’s privacy policy",
+            ) +
+            " for information about international transfers, safeguards and retention. External websites have their own privacy policies.</p>",
+        ) +
+        panel(
+          "Your choices and rights",
+          '<p>Email <a href="mailto:info@daily-mindset-moments.com">info@daily-mindset-moments.com</a> to withdraw consent, raise a concern or ask for access, correction, deletion, restriction, portability or to object. Rights depend on the circumstances. Withdrawal does not affect earlier lawful processing.</p><p>If we cannot resolve your concern, you can ' +
+            ext(
+              "https://ico.org.uk/make-a-complaint/",
+              "complain to the Information Commissioner’s Office",
+            ) +
+            ".</p>",
+        ) +
+        btn("terms", "Terms of Service") +
+        "</div>"
+      );
+    case "terms":
+      return (
+        '<div class="reader">' +
+        title(
+          "Terms of Service",
+          "Updated 19 December 2026 · Daily Mindset Moments CIC",
+        ) +
+        panel(
+          "Using the resource",
+          "<p>Students, educators and practitioners can use these free materials for learning, revision and reflection. You may print our worksheets for personal study and supervision. Credit Daily Mindset Moments CIC when sharing links. Ask us before republishing or selling our original material, except where the law permits use without permission.</p>",
+        ) +
+        panel(
+          "Clinical responsibility",
+          "<p>The examples are fictional. Lessons, diagrams and quizzes cannot diagnose a condition, recommend individual treatment or confirm competence. Independent clinical review is pending. Before acting in practice, check the full current procedure, local pathway, your scope of practice and supervision arrangements. Some examples apply specifically to England.</p>",
+        ) +
+        panel(
+          "Study and CPD",
+          "<p>OSCE stations and scores are independent exercises. The CPD Log saves drafts in your browser and does not submit evidence to the HCPC, an employer or a course provider. Check their requirements and keep your own copy of any evidence you need.</p>",
+        ) +
+        panel(
+          "Confidentiality and contact",
+          "<p>Use anonymous learning notes. Do not enter identifiable patient details in forms, search or reflections. Contact Us is for website enquiries and corrections. It is not monitored for urgent clinical help. Use the appropriate healthcare service for personal concerns.</p>" +
+            btn("privacy", "Privacy Policy"),
+        ) +
+        panel(
+          "Sources and changes",
+          "<p>We may revise these materials and terms. Review dates identify the checks performed. External publishers control their own guidance, permissions and terms. Links do not imply endorsement. If you spot an error, tell us the page title and include a source where possible.</p><div class='flex'>" +
+            btn("sources", "Source Library") +
+            btn("contact-correction", "Report an error") +
+            "</div>",
+        ) +
+        "</div>"
       );
     default:
       if (mode === "sheet" && worksheets[n]) {
@@ -1111,6 +1171,28 @@ function view(id) {
   }
 }
 const route = () => location.hash.slice(1) || "home";
+function selectCorrection() {
+  enquiry.elements.namedItem("project_type").value = "Report a correction";
+  enquiry.querySelector("[role=status]").textContent = "";
+}
+const compactFooter = matchMedia("(max-width: 760px)");
+function footerLayout() {
+  for (const group of document.querySelectorAll(".end-columns details")) {
+    group.open = !compactFooter.matches;
+    group.querySelector("summary").tabIndex = compactFooter.matches ? 0 : -1;
+  }
+}
+compactFooter.addEventListener("change", footerLayout);
+footerLayout();
+for (const summary of document.querySelectorAll(".end-columns summary")) {
+  summary.addEventListener("click", (event) => {
+    if (!compactFooter.matches) event.preventDefault();
+  });
+}
+$("#back-top").onclick = () => {
+  window.scrollTo(0, 0);
+  $(".brand").focus({ preventScroll: true });
+};
 function render(move = false) {
   const id = route(),
     active = /^m\d/.test(id)
@@ -1124,7 +1206,7 @@ function render(move = false) {
     active,
   )
     ? active
-    : active === "privacy"
+    : ["privacy", "terms"].includes(active)
       ? ""
       : "home";
   for (const link of document.querySelectorAll("#primary a")) {
@@ -1156,18 +1238,11 @@ function render(move = false) {
     )
     .join("");
   main.dataset.route = id;
-  main.innerHTML =
-    view(id) +
-    "<footer>Independent learning resource · Clinical review pending · " +
-    btn("about", "About Us") +
-    " " +
-    btn("contact", "Contact Us") +
-    " " +
-    btn("sources", "Source library") +
-    " " +
-    btn("privacy", "Privacy & data") +
-    "</footer>";
-  if (id === "contact") $("#contact-slot").append(enquiry);
+  main.innerHTML = view(id);
+  if (active === "contact" && $("#contact-slot")) {
+    $("#contact-slot").append(enquiry);
+    if (id === "contact-correction") selectCorrection();
+  }
   document.title =
     main.querySelector("h1").innerText.replaceAll("\n", " ") + " | Audiology";
   if (move) {
@@ -1215,6 +1290,11 @@ document.addEventListener("click", (e) => {
       e.preventDefault();
       main.focus();
       return;
+    }
+    if (a.hash === "#contact-correction" && route() === "contact-correction") {
+      selectCorrection();
+      window.scrollTo(0, 0);
+      main.focus({ preventScroll: true });
     }
     if (a.hash === "#find") {
       $("#search").value = "";

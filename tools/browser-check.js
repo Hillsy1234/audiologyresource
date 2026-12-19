@@ -93,6 +93,37 @@ async (page) => {
     ),
     "CPD separation",
   );
+  for (const width of [320, 1360]) {
+    await page.setViewportSize({ width, height: 840 });
+    const groups = page.locator("footer details");
+    for (let i = 0; i < 3; i++) {
+      const group = groups.nth(i);
+      if (width === 320) await group.locator("summary").click();
+      assert(
+        (await group.locator("a").count()) === 6 &&
+          (await group.locator("a").last().isVisible()),
+        "footer group " + i,
+      );
+    }
+    await page.locator('footer a[href="#terms"]').click();
+    await page.locator('main[data-route="terms"]').waitFor();
+    await page.locator('footer a[href="#privacy"]').click();
+    await page.locator("#reset").waitFor();
+    await page.locator('footer a[href="#contact-correction"]').click();
+    await page.locator("#enquiry").waitFor();
+    assert(
+      (await page.locator("#enquiry select").inputValue()) ===
+        "Report a correction",
+      "correction topic",
+    );
+    await page.locator("#back-top").click();
+    assert(
+      await page.evaluate(
+        () => scrollY === 0 && document.activeElement.matches(".brand"),
+      ),
+      "back to top",
+    );
+  }
   const sections = await page
     .locator("#nav a")
     .evaluateAll((links) => links.map((a) => a.hash.slice(1)));

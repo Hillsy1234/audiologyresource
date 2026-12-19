@@ -132,8 +132,16 @@ for (const path of [
     path === "app.js"
       ? content.replace(/function aboutUs\(\) \{[\s\S]*?\n\}/, "")
       : content;
-  assert(!/social[_ -]?work/i.test(teachingContent), path);
-  assert(!/social-work-resource.netlify|simulator/i.test(content), path);
+  // Permit only the labelled external link in the footer, never imported teaching content.
+  const checked =
+    path === "index.html"
+      ? teachingContent.replace(
+          /<a\s+href="https:\/\/social-work-resource\.netlify\.app\/"[^>]*>\s*Ultimate Social Worker Resource ↗\s*<\/a\s*>/,
+          "",
+        )
+      : teachingContent;
+  assert(!/social[_ -]?work/i.test(checked), path);
+  assert(!/simulator/i.test(content), path);
   copyFileSync(path, "dist/" + path);
 }
 console.log(
