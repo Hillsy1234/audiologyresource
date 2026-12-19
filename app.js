@@ -33,6 +33,8 @@ const esc = (s) =>
 const groups = {
   Workspace: [
     ["home", "Start here", "home"],
+    ["dashboard", "My learning", "star"],
+    ["routes", "Clinical Route Finder", "path"],
     ["map", "Learning map", "path"],
     ["find", "Reference finder", "search"],
     ["saved", "Bookmarks", "star"],
@@ -58,6 +60,8 @@ const groups = {
     ["cpd", "CPD & reflection", "pen"],
   ],
   Library: [
+    ["downloads", "Downloads", "folder"],
+    ["watch", "Source monitor", "check"],
     ["sources", "Source library", "folder"],
     ["about", "About Us", "info"],
     ["contact", "Contact Us", "info"],
@@ -67,7 +71,18 @@ const groups = {
 };
 const pages = Object.values(groups).flat();
 const key = "ultimate-audiology-v1";
-let state = { read: [], saved: [], log: [], dark: false, last: 1 };
+let state = {
+  ratings: {},
+  stations: {},
+  history: [],
+  revise: [],
+  goal: "",
+  read: [],
+  saved: [],
+  log: [],
+  dark: false,
+  last: 1,
+};
 try {
   Object.assign(state, JSON.parse(localStorage.getItem(key) || "{}"));
 } catch {}
@@ -341,6 +356,12 @@ function home() {
     ) +
     "</div>" +
     progress() +
+    '<div class="flex launch">' +
+    btn("dashboard", "My learning") +
+    btn("routes", "Clinical Route Finder") +
+    '<a class="btn" href="/learning/">Learning index</a>' +
+    btn("downloads", "Downloads") +
+    "</div>" +
     heading("Study and assessment") +
     '<div class="grid">' +
     tile(
@@ -470,6 +491,7 @@ function moduleView(n) {
     '<div class="flex actions">' +
     bookmark("m" + n) +
     '<button id="print">Print</button></div>' +
+    rating(n) +
     panel("Key ideas", "<p>" + lesson + "</p>") +
     panel(aim, "<p>" + explanation + "</p>") +
     clinical(n) +
@@ -779,52 +801,19 @@ function practice(mode, n) {
     esc(side ? back : front) +
     '</span><small>Turn card ↻</small></button><div class="row heading"><button data-step="-1">← Previous</button>' +
     btn("m" + id, "Read module") +
-    '<button data-step="1">Next →</button></div>'
+    '<button data-step="1">Next →</button></div><div class="flex"><button data-revise="' +
+    deck.indexOf(list[card]) +
+    '">' +
+    (state.revise.includes(deck.indexOf(list[card]))
+      ? "Remove from revision"
+      : "Save for revision") +
+    "</button>" +
+    btn("revision", "Saved cards") +
+    "</div>"
   );
 }
 function cpd() {
-  return (
-    title(
-      "CPD & reflection",
-      "Use anonymous learning notes only. This browser stores your entries locally without encryption. Anyone using this browser profile may see them.",
-    ) +
-    refs("cpd") +
-    '<form class="panel" id="log"><label>Activity date<input class="field" type="date" name="date" required></label>' +
-    [
-      "Learning activity",
-      "What did you learn?",
-      "How could this benefit service users?",
-      "Next action or review date",
-    ]
-      .map(
-        (t, i) =>
-          "<label>" +
-          t +
-          '<textarea name="a' +
-          i +
-          '" required maxlength="2500"></textarea></label>',
-      )
-      .join("") +
-    '<button class="primary">Save reflection</button></form>' +
-    heading(
-      "Saved reflections · " + state.log.length,
-      state.log.length ? '<button id="export">Export as text</button>' : "",
-    ) +
-    state.log
-      .map(([date, ...items], i) =>
-        panel(
-          esc(items[0]),
-          "<small>" +
-            esc(date) +
-            '</small><p class="saved">' +
-            items.slice(1).map(esc).join("\n\n") +
-            '</p><button data-delete="' +
-            i +
-            '">Delete</button>',
-        ),
-      )
-      .join("")
-  );
+  return portfolio();
 }
 function aboutUs() {
   const projects = [
@@ -916,6 +905,7 @@ function view(id) {
     return procedure(+id.slice(1));
   const [mode, v] = id.split("-"),
     n = +v;
+  if (mode === "routes") return routePage(n);
   if (mode === "cards" || mode === "cases")
     return practice(mode, topics[n - 1] ? n : mode === "cases" ? 1 : 0);
   if (["anatomy", "osce", "law"].includes(mode)) return study(mode, n);
@@ -933,10 +923,21 @@ function view(id) {
         topics.map((_, i) => mod(i + 1)).join("")
       );
     case "student":
+      return studentPage();
+    case "routes":
+      return routePage(0);
+    case "dashboard":
+      return dashboard();
+    case "revision":
+      return revisionPage();
+    case "downloads":
+      return downloads();
+    case "watch":
+      return sourceWatch();
     case "map":
       return (
         title(
-          id === "map" ? "Learning map" : "Student pathway",
+          "Learning map",
           "Six stages for independent study and placement supervision. Reading progress is separate from clinical competency.",
         ) +
         progress() +
@@ -989,6 +990,7 @@ function view(id) {
       );
     case "sources":
       return (
+        btn("watch", "Automated source checks") +
         title(
           "Source library",
           "49 professional and background links plus 18 BSA procedures and 21 practice guidance entries. Two documents appear in both collections. Follow the original links for current versions.",
@@ -1054,6 +1056,7 @@ function view(id) {
           "Printable learning tools",
           "Choose a worksheet to print or save as PDF. For learning exercises only. Use fictional information.",
         ) +
+        heading("Choose a worksheet") +
         '<div class="grid">' +
         worksheets
           .map(([t], i) => tile("sheet-" + i, t, "Printable worksheet", "pen"))
@@ -1087,7 +1090,7 @@ function view(id) {
         ) +
         panel(
           "Learning records on this device",
-          '<p>Your browser stores your progress, last module, bookmarks, theme and saved CPD reflections locally. The learning tools do not send these records to us or to a regulator. Quiz answers last until you reset the paper or reload the page.</p><p>Anyone using this browser profile may see your notes. Keep patient information out of them. Clearing site data, closing a private session or resetting a device may erase your work. Export your reflections first and keep the file secure.</p><p>Clearing local data leaves downloaded files and submitted enquiries intact.</p><div class="flex">' +
+          '<p>Your browser stores progress, the last module, bookmarks, theme, confidence ratings, saved card references, goals, OSCE checklist counts, up to 50 completed quiz scores and CPD reflections locally. Downloaded backups include these records in plain text. Keep them private. The learning tools do not send these records to us or to a regulator. Individual quiz answers last until you reset the paper or reload the page.</p><p>Anyone using this browser profile may see your notes. Keep patient information out of them. Clearing site data, closing a private session or resetting a device may erase your work. Export your reflections first and keep the file secure.</p><p>Clearing local data leaves downloaded files and submitted enquiries intact.</p><div class="flex">' +
             btn("cpd", "Open CPD Log") +
             '<button id="reset">Clear local learning data</button></div>',
         ) +
@@ -1239,6 +1242,7 @@ function render(move = false) {
     .join("");
   main.dataset.route = id;
   main.innerHTML = view(id);
+  if (id === "watch") loadWatch();
   if (active === "contact" && $("#contact-slot")) {
     $("#contact-slot").append(enquiry);
     if (id === "contact-correction") selectCorrection();
@@ -1263,6 +1267,7 @@ function find() {
 $("#search").oninput = find;
 window.addEventListener("hashchange", () => {
   menu(false);
+  if (route() !== "cpd") editIndex = -1;
   card = side = 0;
   if (route() !== "find") $("#search").value = "";
   render(true);
@@ -1334,8 +1339,14 @@ document.addEventListener("click", (e) => {
     focus = '[data-step="' + d.step + '"]';
   } else if (d.delete !== undefined) {
     if (!confirm("Delete this reflection?")) return;
+    const previous = state.log.slice();
     state.log.splice(+d.delete, 1);
-    save();
+    if (!save()) {
+      state.log = previous;
+      return;
+    }
+    editIndex = -1;
+    if (!annual().length) year = "";
   } else if (b.id === "reset") {
     if (
       confirm(
@@ -1347,19 +1358,27 @@ document.addEventListener("click", (e) => {
     }
     return;
   } else if (b.id === "export") {
-    const data = state.log
-      .map((row) =>
-        ["Date", "Activity", "Learning", "Benefit", "Next step"]
-          .map((k, i) => k + " — " + row[i])
-          .join("\n"),
-      )
-      .join("\n\n");
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([data], { type: "text/plain" }));
-    link.download = "audiology-cpd.txt";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    downloadFile("audiology-cpd.txt", reportText(), "text/plain");
     return;
+  } else if (b.id === "backup") {
+    downloadFile(
+      "audiology-backup.json",
+      JSON.stringify({ version: "audiology-5", record: state }),
+      "application/json",
+    );
+    return;
+  } else if (d.edit !== undefined) {
+    editIndex = +d.edit;
+    render(true);
+    $("#log input").focus();
+    return;
+  } else if (d.revise !== undefined) {
+    const i = +d.revise;
+    state.revise = state.revise.includes(i)
+      ? state.revise.filter((v) => v !== i)
+      : [...state.revise, i];
+    save();
+    if (route().startsWith("cards")) focus = "[data-revise]";
   } else return;
   render();
   if (focus) $(focus).focus({ preventScroll: true });
@@ -1373,10 +1392,23 @@ main.addEventListener("input", (e) => {
     );
 });
 main.onchange = (e) => {
-  if (e.target.matches("[data-point]"))
+  if (e.target.id === "restore") return restore(e.target.files[0]);
+  if (e.target.id === "year") {
+    year = e.target.value;
+    render();
+    $("#year").focus();
+    return;
+  }
+  if (e.target.dataset.confidence) return confidenceSave(e.target);
+  if (e.target.matches("[data-point]")) {
+    state.stations[+route().split("-")[1]] = main.querySelectorAll(
+      "[data-point]:checked",
+    ).length;
+    save();
     $("#score").textContent =
       main.querySelectorAll("[data-point]:checked").length +
       " of 4 points observed";
+  }
   if (e.target.id === "filter")
     location.hash = route().split("-")[0] + "-" + e.target.value;
 };
@@ -1413,18 +1445,32 @@ enquiry.addEventListener("submit", async (e) => {
   }
 });
 main.onsubmit = (e) => {
+  if (e.target.id === "goal") {
+    e.preventDefault();
+    state.goal = e.target.elements.goal.value.trim();
+    if (save()) e.target.querySelector("output").textContent = "Goal saved";
+    return;
+  }
   if (e.target.id !== "log") return;
   e.preventDefault();
-  const data = [...new FormData(e.target).values()].map((s) => s.trim());
-  if (data.some((s) => !s)) {
-    alert("Complete each field first.");
+  const form = new FormData(e.target);
+  const data = [...form.entries()]
+    .filter(([k]) => k !== "standard")
+    .map(([, s]) => s.trim());
+  if (data.slice(0, 5).some((s) => !s)) {
+    alert("Complete the first five fields.");
     return;
   }
-  state.log.unshift(data);
+  data.push(form.getAll("standard").join(", "));
+  const old = state.log.slice();
+  if (editIndex >= 0) state.log[editIndex] = data;
+  else state.log.unshift(data);
   if (!save()) {
-    state.log.shift();
+    state.log = old;
     return;
   }
+  year = "";
+  editIndex = -1;
   render();
   $("#export").focus();
 };

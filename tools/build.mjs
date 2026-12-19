@@ -17,6 +17,7 @@ const data = [
   "content/osce.js",
 ];
 const {
+  lessons,
   checkedSources,
   additions,
   practiceDocs,
@@ -40,7 +41,7 @@ const {
   deepDive,
 } = vm.runInNewContext(
   data.map((p) => readFileSync(p, "utf8")).join("\n") +
-    ";({checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
+    ";({lessons,checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
 );
 assert.equal(topics.length, 20);
 assert.equal(procedures.length, 18);
@@ -124,6 +125,7 @@ for (const path of [
   "assets/mark.svg",
   "learning.js",
   "extension.js",
+  "study.js",
   ...anatomy.map(([name]) => "assets/" + name + ".svg"),
 ]) {
   const content = readFileSync(path, "utf8");
@@ -149,3 +151,13 @@ console.log(
     new Set([...urls, ...practiceDocs.map((r) => r[2])]).size +
     " sources. Static preview in dist.",
 );
+import { publish } from "./publish.mjs";
+publish({
+  topics,
+  lessons,
+  deepDive,
+  sourceKeys,
+  sources,
+  procedures,
+  practiceDocs,
+});

@@ -147,8 +147,10 @@ document.querySelector("main").addEventListener("click", (e) => {
   } else if (b.dataset.option !== undefined) {
     attempt.chosen[attempt.position] =
       attempt.paper[attempt.position].options[+b.dataset.option];
-  } else if (b.id === "advance") attempt.position++;
-  else return;
+  } else if (b.id === "advance") {
+    attempt.position++;
+    if (attempt.position === attempt.paper.length) recordQuiz();
+  } else return;
   render(b.dataset.option === undefined);
   if (b.dataset.option !== undefined)
     $("#advance").focus({ preventScroll: true });

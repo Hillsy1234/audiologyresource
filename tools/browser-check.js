@@ -134,6 +134,7 @@ async (page) => {
       ["practice", 21],
       ["pathways", 11],
       ["law", 7],
+      ["routes", 10],
       ["anatomy", 5],
     ].flatMap(([prefix, size]) =>
       Array.from({ length: size }, (_, i) => prefix + "-" + (i + 1)),
@@ -306,10 +307,10 @@ async (page) => {
   await page.locator("input[type=date]").fill("2026-12-16");
   for (let i = 0; i < 4; i++)
     await page
-      .locator("textarea")
+      .locator("#log textarea")
       .nth(i)
       .fill("Test <only> " + i);
-  await page.locator("form button").click();
+  await page.locator("#log button.primary").click();
   await page.reload();
   assert(
     (await page.locator(".saved").innerText()).includes("<only>"),
@@ -321,6 +322,61 @@ async (page) => {
     (await download).suggestedFilename() === "audiology-cpd.txt",
     "export",
   );
+  await page.evaluate(() => (window.confirm = () => true));
+  await go("student");
+  assert((await page.locator("main details").count()) === 8, "student routes");
+  await go("dashboard");
+  assert(
+    await page.evaluate(
+      () =>
+        state.history.length === 1 &&
+        state.history[0][1] === 199 &&
+        Object.keys(state.stations).length === 25,
+    ),
+    "practice records",
+  );
+  await page.locator("#goal input").fill("Check masking");
+  await page.locator("#goal button").click();
+  await go("m7");
+  await page.locator("[data-confidence]").selectOption("1");
+  await go("cards-7");
+  await page.locator("[data-revise]").click();
+  await go("revision");
+  assert((await page.locator("main details").count()) === 1, "saved revision");
+  await go("cpd");
+  await page.locator("[data-edit]").first().click();
+  await page.locator("textarea").first().fill("Revised activity");
+  await page.locator("fieldset input").first().check();
+  await page.locator("#log button.primary").click();
+  await page.locator("#year").selectOption("2026");
+  assert(
+    await page.evaluate(
+      () => state.log[0][1] === "Revised activity" && state.log[0][10] === "1",
+    ),
+    "CPD update",
+  );
+  await go("dashboard");
+  const backup = page.waitForEvent("download");
+  await page.locator("#backup").click();
+  const file = await (await backup).path();
+  await page.locator("#goal input").fill("Temporary");
+  await page.locator("#goal button").click();
+  await page.evaluate(() => (window.confirm = () => true));
+  const reloaded = page.waitForEvent("load");
+  await page.locator("#restore").setInputFiles(file);
+  await reloaded;
+  await page.locator("#goal").waitFor();
+  assert(
+    await page.evaluate(
+      () =>
+        state.goal === "Check masking" &&
+        state.log[0][1] === "Revised activity" &&
+        state.ratings[7] === 1 &&
+        state.revise.length === 1,
+    ),
+    "backup restored",
+  );
+  await go("cpd");
   await page.evaluate(() => (window.confirm = () => true));
   await page.locator("[data-delete]").click();
   await page.locator("#export").waitFor({ state: "detached" });

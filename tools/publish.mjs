@@ -1,0 +1,114 @@
+import { mkdirSync, writeFileSync, copyFileSync, readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { batch } from "./source-check.mjs";
+export function publish({
+  topics,
+  lessons,
+  deepDive,
+  sourceKeys,
+  sources,
+  procedures,
+  practiceDocs,
+}) {
+  const origin = "https://ultimate-audiology-resource.netlify.app";
+  const urls = ["/", "/learning/"];
+  const e = (v) =>
+    v
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  const write = (path, data) => writeFileSync("dist/" + path, data);
+  const site = "Ultimate Audiology Resource";
+  const page = (path, title, desc, body) =>
+    `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} | ${site}</title><meta name="description" content="${e(desc)}"><link rel="canonical" href="${origin + path}"><meta property="og:url" content="${origin + path}"><meta property="og:type" content="article"><meta property="og:title" content="${e(title)} | ${site}"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${origin}/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/styles.css"><link rel="icon" href="/assets/mark.svg"><script defer src="/index-filter.js"></script></head><body><main class="reader directory"><a href="/">← ${site}</a> · <a href="/learning/">Learning index</a><h1>${e(title)}</h1><p class="lead">${e(desc)}</p>${body}<p class="notice">Independent study material. Clinical review pending. Check current guidance, professional supervision and local procedures. <a href="/#sources">Sources and review notes</a></p><a href="/#contact-correction">Report an error</a> · <a href="/#privacy">Privacy Policy</a> · <a href="/#terms">Terms of Service</a></main></body></html>`;
+  mkdirSync("dist/learning", { recursive: true });
+  const pages = topics.map(([t, term, def, lesson, q, a, c, task], i) => {
+    const path =
+      "/learning/" +
+      t
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/-$/, "") +
+      "/";
+    assert(!urls.includes(path));
+    urls.push(path);
+    const [aim, detail, exercise] = lessons[i],
+      [focus, brief, discussion, keys] = deepDive[i];
+    const refs = [...new Set((sourceKeys(i) + " " + keys).split(" "))]
+      .map((k) => {
+        const [org, name, url] = sources[k];
+        return (
+          '<li><a href="' + e(url) + '">' + e(org + " · " + name) + "</a></li>"
+        );
+      })
+      .join("");
+    mkdirSync("dist" + path, { recursive: true });
+    write(
+      path.slice(1) + "index.html",
+      page(
+        path,
+        t,
+        term + " · " + def,
+        `<a class="btn" href="/#m${i + 1}">Open interactive module ${i + 1}</a><h2>${e(aim)}</h2><p>${e(lesson)}</p><p>${e(detail)}</p><section class="panel"><h2>${e(focus)}</h2><p>${e(brief)}</p><p>${e(discussion)}</p></section><h2>Recording exercise</h2><p>${e(exercise)}</p><details><summary>${e(q)}</summary><p>${e(a)}</p></details><h2>For supervision</h2><p>${e(c)}</p><p>${e(task)}</p><h2>Further reading</h2><ul>${refs}</ul><a href="/#cards-${i + 1}">Revise with flashcards</a> · <a href="/#cases-${i + 1}">Discuss a case</a>`,
+      ),
+    );
+    return (
+      '<a class="item" data-index="' +
+      e([t, term, aim, lesson, focus, detail].join(" ")) +
+      '" href="' +
+      path +
+      '"><span class="badge">' +
+      (i + 1) +
+      "</span><span><strong>" +
+      e(t) +
+      '</strong><span class="quiet">' +
+      e(term) +
+      "</span></span></a>"
+    );
+  });
+  write(
+    "learning/index.html",
+    page(
+      "/learning/",
+      "Audiology learning index",
+      "Explore 20 free UK audiology lessons, from hearing science to professional practice.",
+      '<label>Search lessons<input type="search" id="index-search" class="field" placeholder="Try masking or consent"></label><p role="status">20 lessons</p>' +
+        pages.join(""),
+    ),
+  );
+  write(
+    "sitemap.xml",
+    '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+      urls
+        .map((path) => "<url><loc>" + origin + path + "</loc></url>")
+        .join("") +
+      "</urlset>",
+  );
+  write(
+    "robots.txt",
+    "User-agent: *\nAllow: /\nSitemap: " + origin + "/sitemap.xml\n",
+  );
+  mkdirSync("dist/downloads", { recursive: true });
+  for (const path of [
+    "assets/share.png",
+    "index-filter.js",
+    "downloads/anatomy-atlas.pdf",
+    "downloads/osce-workbook.pdf",
+  ])
+    copyFileSync(path, "dist/" + path);
+  const registry = JSON.parse(readFileSync("tools/registry.json", "utf8"));
+  assert.deepEqual(
+    registry.map((r) => r.url).sort(),
+    [
+      ...new Set(
+        [...Object.values(sources), ...procedures, ...practiceDocs].map(
+          (r) => r[2],
+        ),
+      ),
+    ].sort(),
+  );
+  const slots = Array.from({ length: 24 }, (_, h) => batch(registry, h));
+  assert(slots.every((s) => s.length <= 4));
+  assert.equal(new Set(slots.flat()).size, registry.length);
+}

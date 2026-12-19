@@ -87,9 +87,10 @@ function osce(i) {
         safety +
         "</div><h3>One possible response</h3><p>" +
         example +
-        "</p><p>Which point would you improve on a second attempt? Tick marks reset when you leave this station. This is a study aid, not a competency assessment.</p>",
+        "</p><p>Which point would you improve on a second attempt? Tick marks reset when you leave. My learning keeps the latest count. This is a study aid, not a competency assessment.</p>",
     ) +
     '<div class="row actions">' +
+    btn("downloads", "OSCE workbook") +
     btn("m" + n, "Related lesson") +
     btn(
       i === stations.length - 1 ? "osce" : "osce-" + (i + 2),
@@ -113,6 +114,7 @@ function study(mode, index) {
       ) +
       '<div class="flex actions">' +
       (one ? btn("anatomy", "All diagrams") : "") +
+      btn("downloads", "Download atlas") +
       '<button id="print">Print diagrams</button></div>' +
       (one ? diagram(i) : anatomy.map((_, j) => diagram(j)).join("")) +
       "</div>"
