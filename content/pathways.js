@@ -27,7 +27,7 @@ const fieldGuides = [
     "Referral priorities and red flags",
     "In England, NHS advice directs people with tinnitus after head injury, or tinnitus accompanied by sudden hearing loss, facial weakness or vertigo, to A&E or 999. Do not drive yourself. Emergency action takes precedence over routine assessment.",
     "Sudden hearing loss, hearing worsening over days or weeks, or hearing loss with earache or discharge needs urgent help through an urgent GP appointment or NHS 111 unless emergency action is required. Pulsatile tinnitus warrants an urgent GP appointment. Check the local clinical route immediately. This short list is not exhaustive.",
-    "For clinicians, NICE NG98 section 1.1.1 covers adults with new hearing loss in either or both ears unexplained by external or middle ear disease. If it developed over at most 3 days within the past 30 days, refer immediately to ENT or an emergency department for assessment within 24 hours. For sudden loss more than 30 days ago or rapid deterioration over 4–90 days, refer urgently to ENT or audiovestibular medicine for assessment within 2 weeks. These are assessment deadlines. Act on emergency features immediately. Record onset, side, route and confirmed handover.",
+    "For clinicians, NICE NG98 section 1.1.2 covers adults with new hearing loss in either or both ears unexplained by external or middle ear disease. If it developed over at most 3 days within the past 30 days, refer immediately to ENT or an emergency department for assessment within 24 hours. For sudden loss more than 30 days ago or rapid deterioration over 4–90 days, refer urgently to ENT or audiovestibular medicine for assessment within 2 weeks. These are assessment deadlines. Act on emergency features immediately. Record onset, side, route and confirmed handover.",
     "tinnitusNHS loss baa ng155 ng98",
     18,
   ],
@@ -155,7 +155,7 @@ const extraCases = [
     4,
     "An old record says bilateral loss. The person describes a new abrupt change in just one ear.",
     "Which part of the history changes urgency?",
-    "Check exact onset, associated symptoms and immediate safety. An old bilateral finding cannot explain a new change. For an adult with unexplained hearing loss developing over 3 days or less within the past 30 days, refer immediately for ENT or emergency department assessment within 24 hours (NICE NG98, 1.1.1). Use the emergency pathway now if indicated.",
+    "Check exact onset, associated symptoms and immediate safety. An old bilateral finding cannot explain a new change. For an adult with unexplained hearing loss developing over 3 days or less within the past 30 days, refer immediately for ENT or emergency department assessment within 24 hours (NICE NG98, 1.1.2). Use the emergency pathway now if indicated.",
   ],
   [
     5,
