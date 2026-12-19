@@ -2,7 +2,9 @@
 
 [Live site](https://ultimate-audiology-resource.netlify.app/) · [Learning index](https://ultimate-audiology-resource.netlify.app/learning/)
 
-## Phase 6 · 19 December 2026
+## Phase 7 · 19 December 2026
+
+Specialist reading, revision flags, answers, placement tasks and OSCE observations are stored on this browser. The revision plan uses the latest attempt. The five placement circuits cover the 25 existing stations. Older audiology-5 backups restore with empty new fields. New backups use audiology-7. Use tools/legacy-check.js in a separate disposable profile to test migration.
 
 Install with Node 24 and npm ci. Run npm test to generate dist, then npm run preview on localhost port 8774. Production deploys from main on Netlify. The live source monitor needs Netlify Functions and Blobs. No patient records, diagnostic decisions or simulators. Independent clinical review remains pending.
 
@@ -12,7 +14,7 @@ The site generates 40 static lessons (20 core and 20 specialist) from the same c
 
 The scheduled function checks one of 24 batches at minute 05 of each UTC hour. Each link is checked daily. The UTC schedule does not shift for British Summer Time. The public source-status function returns only publisher checks. Scheduled snapshots and dated history are stored in the site-wide source-watch store. Netlify static headers apply to CDN files only. The function sets its own response headers.
 
-Review /#watch for changes, failed requests and overdue checks. No teaching content is changed automatically. For a manual check, run npm run monitor and inspect reports/scan.json. The registry holds the initial 19 December text or PDF hashes. The review flag preserves editorial concerns separately from automated differences. See /#checks for the 47 decisions and seven additional older procedures. The 122 monitored URLs include 18 linked BSA PDFs. Compare the publisher text with the relevant teaching points before changing a baseline or clearing a review flag. Update the dated editorial record and registry together. Add new source URLs to the registry before building. Test all changes before publishing.
+Review /#watch for changes, failed requests and overdue checks. No teaching content is changed automatically. For a manual check, run npm run monitor and inspect reports/scan.json. The registry holds the initial 19 December text or PDF hashes. The review flag preserves editorial concerns separately from automated differences. See /#checks for the 47 decisions, seven additional procedures and three unresolved checks. The 122 monitored URLs include 18 linked BSA PDFs. Compare the publisher text with the relevant teaching points before changing a baseline or clearing a review flag. Update the dated editorial record and registry together. Add new source URLs to the registry before building. Test all changes before publishing.
 
 ## Fourth preview
 

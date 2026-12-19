@@ -144,6 +144,7 @@ function studentPage() {
       "Student pathway",
       "Choose a suggested route for your role. Follow your programme and supervisor’s requirements for practice.",
     ) +
+    btn("placement", "Placement preparation") +
     paths
       .map(([t, d, ids, o, task]) =>
         fold(
@@ -231,6 +232,7 @@ function dashboard() {
       "Your study record is saved on this browser. Self-ratings and practice scores do not certify clinical competence.",
     ) +
     progress() +
+    specialistSummary() +
     heading("Your study record") +
     '<div class="grid">' +
     tile(
@@ -428,8 +430,27 @@ async function restore(file) {
       Object.entries(value).every(
         ([k, v]) => String(+k) === k && index(+k, 1, size) && index(v, 0, max),
       );
+    if (version === "audiology-5")
+      Object.assign(r, {
+        special: {},
+        flagged: {},
+        answers: {},
+        prep: {},
+        observed: {},
+      });
     if (
-      version !== "audiology-5" ||
+      !["audiology-5", "audiology-7"].includes(version) ||
+      !dict(r.special, 20, 1) ||
+      !dict(r.flagged, 20, 1) ||
+      !dict(r.prep, 15, 1) ||
+      !dict(r.answers, 20, 2) ||
+      !dict(r.observed, 25, 15) ||
+      [r.special, r.flagged, r.prep, r.answers].some((o) =>
+        Object.values(o).includes(0),
+      ) ||
+      !Object.entries(r.observed).every(
+        ([k, v]) => r.stations[k] === v.toString(2).replaceAll("0", "").length,
+      ) ||
       !str(r.goal) ||
       !index(r.last, 1, 20) ||
       typeof r.dark !== "boolean" ||
@@ -468,6 +489,11 @@ async function restore(file) {
         "history",
         "ratings",
         "stations",
+        "special",
+        "flagged",
+        "answers",
+        "prep",
+        "observed",
         "read",
         "saved",
         "revise",

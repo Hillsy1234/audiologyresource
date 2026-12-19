@@ -34,6 +34,7 @@ const groups = {
   Workspace: [
     ["home", "Start here", "home"],
     ["dashboard", "My learning", "star"],
+    ["review", "Revision plan", "check"],
     ["routes", "Clinical Route Finder", "path"],
     ["map", "Learning map", "path"],
     ["find", "Reference finder", "search"],
@@ -56,6 +57,7 @@ const groups = {
   "Study tools": [
     ["osce", "OSCE preparation", "list"],
     ["student", "Student pathway", "path"],
+    ["placement", "Placement preparation", "list"],
     ["exam", "Knowledge checks", "check"],
     ["cards", "Flashcards", "card"],
     ["cases", "Case discussions", "case"],
@@ -78,6 +80,11 @@ const key = "ultimate-audiology-v1";
 let state = {
   ratings: {},
   stations: {},
+  special: {},
+  flagged: {},
+  answers: {},
+  prep: {},
+  observed: {},
   history: [],
   revise: [],
   goal: "",
@@ -205,7 +212,7 @@ const bookmark = (id) =>
 const progress = () =>
   '<div class="panel progress"><strong>' +
   state.read.length +
-  ' of 20 modules read</strong><div class="track"><div style="width:' +
+  ' of 20 core modules read</strong><div class="track"><div style="width:' +
   state.read.length * 5 +
   '%"></div></div><a class="link" href="#map">View progress →</a></div>';
 const stages = [
@@ -362,6 +369,8 @@ function home() {
     progress() +
     '<div class="flex launch">' +
     btn("dashboard", "My learning") +
+    btn("review", "Revision plan") +
+    btn("placement", "Placement preparation") +
     btn("routes", "Clinical Route Finder") +
     '<a class="btn" href="/learning/">Learning index</a>' +
     btn("downloads", "Downloads") +
@@ -489,7 +498,7 @@ function home() {
     item(
       "checks",
       "December source review",
-      "47 checks · 10 require follow-up",
+      "17 flags revisited · 3 require follow-up",
       icon("list"),
     ) +
     item(
@@ -942,6 +951,8 @@ function view(id) {
     n = +v;
   if (["specialist", "theory", "bodies", "checks"].includes(mode))
     return phaseView(mode, n);
+  if (mode === "placement") return placementPage(n);
+  if (id === "review") return reviewPlan();
   if (mode === "routes") return routePage(n);
   if (mode === "cards" || mode === "cases")
     return practice(mode, topics[n - 1] ? n : mode === "cases" ? 1 : 0);
@@ -1019,7 +1030,7 @@ function view(id) {
       return (
         title(
           "BSA procedures",
-          "18 guided reading pages. Dates reflect the British Society of Audiology index checked on 19 December 2026. An older listing may still be current. Check amendments in the original document.",
+          "18 guided reading pages. Dates reflect the British Society of Audiology index checked on 19 December 2026. BSA says listed documents remain current while under review until replaced. Check amendments in the original document.",
         ) +
         btn("practice", "BSA Practice Guidance") +
         refs("bsa guide") +
@@ -1349,6 +1360,23 @@ document.addEventListener("click", (e) => {
   if (!b || !main.contains(b)) return;
   const d = b.dataset;
   let focus;
+  if (d.special || d.flag) {
+    toggleStudy(d.special ? "special" : "flagged", +(d.special || d.flag));
+    render();
+    $(d.special ? "[data-special]" : "[data-flag]").focus({
+      preventScroll: true,
+    });
+    return;
+  }
+  if (d.answer !== undefined) {
+    const n = +route().split("-")[1];
+    state.answers[n] = +d.answer === rightSlot(n) ? 2 : 1;
+    save();
+    for (const choice of main.querySelectorAll("[data-answer]"))
+      choice.setAttribute("aria-pressed", String(b === choice));
+    $("#answer7").innerHTML = answerFeedback(n);
+    return;
+  }
   if (d.find) {
     $("#search").value = d.find;
     find();
@@ -1401,7 +1429,7 @@ document.addEventListener("click", (e) => {
   } else if (b.id === "backup") {
     downloadFile(
       "audiology-backup.json",
-      JSON.stringify({ version: "audiology-5", record: state }),
+      JSON.stringify({ version: "audiology-7", record: state }),
       "application/json",
     );
     return;
@@ -1438,7 +1466,14 @@ main.onchange = (e) => {
     return;
   }
   if (e.target.dataset.confidence) return confidenceSave(e.target);
+  if (e.target.dataset.prep) {
+    toggleStudy("prep", +e.target.dataset.prep);
+    return;
+  }
   if (e.target.matches("[data-point]")) {
+    state.observed[+route().split("-")[1]] = Array.from(
+      main.querySelectorAll("[data-point]:checked"),
+    ).reduce((mask, el) => mask | (1 << Number(el.dataset.point)), 0);
     state.stations[+route().split("-")[1]] = main.querySelectorAll(
       "[data-point]:checked",
     ).length;

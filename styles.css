@@ -1091,3 +1091,16 @@ html {
     break-inside: avoid;
   }
 }
+.choice7 {
+  display: block;
+  width: 100%;
+  white-space: normal;
+  text-align: left;
+  padding: 14px;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+.choice7[aria-pressed="true"] {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+}

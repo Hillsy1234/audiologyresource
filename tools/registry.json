@@ -381,7 +381,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:42.631Z",
     "baseline": "e0b2ca6eb64c580133252f4632e8a37e39768a004cc6239553dcb7fcb6d87377",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/acoustic-considerations-for-audiology-clinics/",
@@ -397,7 +397,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:41.234Z",
     "baseline": "ae05d87e065f57f0ad06afb908d45c4fa65ed5be5b1a63d211901cad0159fe2a",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/audiological-assessment-for-adults-with-intellectual-disabilities/",
@@ -405,7 +405,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:42.570Z",
     "baseline": "52aa8383a3a3812f4fd0801a084653630c5c2f6f50115f6befc5589e820868e6",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/audiological-rehabilitation-for-adults-with-intellectual-disabilities/",
@@ -421,7 +421,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:42.604Z",
     "baseline": "ab199bd5ada06ad37a1b98f32a8b05cb0428a9566454e7d867ba4ce6bbcb8cae",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/determination-of-uncomfortable-loudness-levels-2/",
@@ -445,7 +445,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:43.619Z",
     "baseline": "6109fc6e3a74278f22a42d19bd8e5fe4a4efa361a9cb1dff50690b2f8e026d77",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/guidelines-for-the-early-audiological-assessment-and-management-of-babies-referred-from-the-newborn-hearing-screening-programme-2022/",
@@ -493,7 +493,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.036Z",
     "baseline": "e7a1bf015b1dda526bc765c05a5e2837d9e8fcff2391b76d20756318f3d31936",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/taking-an-aural-impression/",
@@ -509,7 +509,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:41.285Z",
     "baseline": "6ca51c593d1e9ddd878fd9004227f7f1fd00c991dff338806deb9bbad3734299",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/visual-reinforcement-audiometry/",
@@ -533,7 +533,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.270Z",
     "baseline": "620df1d896606a1195c2453fbb87f325fb0a2899227de3adbbf59dcda5b671e2",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/Current-APD-Management-2.pdf",
@@ -565,7 +565,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.430Z",
     "baseline": "cded6b6f7aa8ecfd69a1f549baf0a568f70e66303ec3661a2fc8e0d4667228c1",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-38-Recommended-Procedure-Vestibular-Assessment-Eye-Movement.pdf",
@@ -573,7 +573,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.854Z",
     "baseline": "9dc9fad83d69d152d8d92edf530b544bcd0f710beabbc98789ab8d42fe416669",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-40-BSA-Recommended-Procedure-CAEP.pdf",
@@ -589,7 +589,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.747Z",
     "baseline": "ac3ed58a04b437acc160f0bb464a0c2256efa0a00e9a29d7f5f7e26b451dcce4",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-52-Practice-Guidance-Common-Principles-of-Rehabilitation-for-Adults-in-Audiology-Services-2016.pdf",
@@ -613,7 +613,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.153Z",
     "baseline": "dc8d273d06397c5e68bc26ec26c5019fc219cc96ca5ab943595c9643e4ccfe82",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-86-Practice-Guidance-Distraction-Test-for-Hearing-Final-copy-August-2018.pdf",
@@ -629,7 +629,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.060Z",
     "baseline": "9a2146795e270528685c2abffc05371c7d5dd782687c0a79587208acb5d2ebed",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/Recommended-procedure-for-the-Caloric-test.pdf",
@@ -637,7 +637,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.922Z",
     "baseline": "576b63bd7c264a3bd0fab6ff69721f42b7cfc9d7e30b00ad84c80e402b411da6",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/REMS-2018.pdf",
@@ -690,9 +690,9 @@
   {
     "label": "RNID",
     "title": "Hearing loss and deafness support",
-    "url": "https://rnid.org.uk/",
-    "checked": "2026-12-19T20:14:58.230Z",
-    "baseline": "36b32de5e3cc3963df0b6720c264ef5d051287b4fa61a4b9ef55d0c5ab896809",
+    "url": "https://rnid.org.uk/information-and-support/",
+    "checked": "2026-12-19T20:35:29.679Z",
+    "baseline": "67e82180e1e492fd2c81a47b801d25ff956f3944c8a7794ee61858b0cb24ea0f",
     "review": false
   },
   {

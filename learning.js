@@ -87,8 +87,9 @@ function osce(i) {
         safety +
         "</div><h3>One possible response</h3><p>" +
         example +
-        "</p><p>Which point would you improve on a second attempt? Tick marks reset when you leave. My learning keeps the latest count. This is a study aid, not a competency assessment.</p>",
+        "</p><p>Which point would you improve on a second attempt? Tick marks reset when you leave. My learning keeps the latest count and missed points. This is a study aid, not a competency assessment.</p>",
     ) +
+    circuitLinks(i + 1) +
     '<div class="row actions">' +
     btn("downloads", "OSCE workbook") +
     btn("m" + n, "Related lesson") +
@@ -127,6 +128,7 @@ function study(mode, index) {
           "OSCE preparation",
           "25 fictional objective structured clinical examination stations. Practise explaining your decisions aloud, then use the checklist with a peer. These are independent exercises, not official examination criteria.",
         ) +
+          btn("placement", "Practise in circuits") +
           stations
             .map(([n, name], j) =>
               item("osce-" + (j + 1), name, topics[n - 1][0], num(j + 1)),

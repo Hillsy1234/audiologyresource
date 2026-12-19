@@ -135,6 +135,7 @@ for (const path of [
   "extension.js",
   "study.js",
   "phase6.js",
+  "phase7.js",
   ...anatomy.map(([name]) => "assets/" + name + ".svg"),
 ]) {
   const content = readFileSync(path, "utf8");
@@ -161,6 +162,21 @@ console.log(
     " sources. Static preview in dist.",
 );
 import { publish } from "./publish.mjs";
+const { placements, reviewPrompts } = vm.runInNewContext(
+  readFileSync("phase7.js", "utf8") + ";({placements,reviewPrompts})",
+);
+assert.equal(placements.length, 5);
+assert.equal(new Set(placements.flatMap((r) => r[1])).size, 25);
+for (const r of placements)
+  assert(
+    r.length === 6 &&
+      r[1].length === 5 &&
+      r[1].every((n) => stations[n - 1]) &&
+      chapters[r[2] - 1],
+  );
+assert.equal(reviewPrompts.length, chapters.length);
+for (const r of reviewPrompts)
+  assert(r.length === 3 && r.every(Boolean) && r[1] !== r[2]);
 assert.equal(chapters.length, 20);
 assert.equal(principles.length, chapters.length);
 assert.equal(bodies.length, 17);
@@ -177,14 +193,14 @@ for (const [, , , k] of bodies)
   assert(k.split(" ").every((key) => sources[key]));
 const registry = JSON.parse(readFileSync("tools/registry.json", "utf8"));
 assert.equal(new Set(decemberChecks.map((r) => r[1])).size, 47);
-assert.equal(decemberChecks.filter((r) => r[3]).length, 10);
+assert.equal(decemberChecks.filter((r) => r[3]).length, 3);
 for (const [, url, note, pending, pdf] of decemberChecks)
   assert(
     note &&
       registry.find((r) => r.url === url)?.review === pending &&
       (!pdf || urls.includes(pdf)),
   );
-for (const [,,url] of procedures.slice(11)) assert(registry.find(r=>r.url===url)?.review);
+assert.equal(registry.filter((r) => r.review).length, 3);
 publish({
   chapters,
   topics,

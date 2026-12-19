@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-export function fingerprint(body, pdf) {
+export function fingerprint(body, pdf, url) {
   const value = pdf
     ? body
     : body
@@ -9,7 +9,15 @@ export function fingerprint(body, pdf) {
         .replace(/<[^>]*>/g, " ")
         .replace(/\s+/g, " ")
         .trim();
-  return createHash("sha256").update(value).digest("hex");
+  // RNID rotates a hidden feedback field label on each response.
+  const text =
+    url === "https://rnid.org.uk/information-and-support/" && !pdf
+      ? value.replace(
+          /Back to top [^<>]{1,32} This field is for validation purposes and should be left unchanged\./,
+          "Back to top [feedback validation]",
+        )
+      : value;
+  return createHash("sha256").update(text).digest("hex");
 }
 export async function inspect(row, timeout = 11000) {
   const { url, label, title, baseline } = row;
@@ -17,7 +25,7 @@ export async function inspect(row, timeout = 11000) {
   try {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(timeout),
-      headers: { "user-agent": "AudiologyResource/0.6 editorial link check" },
+      headers: { "user-agent": "AudiologyResource/0.7 editorial link check" },
     });
     if (res.status !== 200) throw Error("HTTP " + res.status);
     const pdf = /\.pdf$/i.test(url),
@@ -32,7 +40,7 @@ export async function inspect(row, timeout = 11000) {
         ))
     )
       throw Error("Check response manually");
-    const hash = fingerprint(body, pdf);
+    const hash = fingerprint(body, pdf, url);
     return {
       ...result,
       hash,

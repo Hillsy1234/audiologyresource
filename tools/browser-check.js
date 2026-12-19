@@ -131,6 +131,7 @@ async (page) => {
     ...sections,
     ...[
       ["osce", 25],
+      ["placement", 5],
       ["practice", 21],
       ["pathways", 11],
       ["law", 11],
@@ -202,7 +203,40 @@ async (page) => {
         );
     }
   }
+  await go("placement-1");
+  await page.locator("[data-prep]").first().check();
+  await go("specialist-1");
+  await page.locator("[data-special]").click();
+  await page.locator("[data-flag]").click();
+  await page.locator('[data-answer="0"]').click();
+  assert(
+    (await page.locator("#answer7").innerText()).includes("Revisit"),
+    "feedback",
+  );
+  await go("review");
+  assert(
+    (await page
+      .locator('main a[href="#specialist-1"]')
+      .filter({ hasText: "Missed question" })
+      .count()) === 1,
+    "revision",
+  );
+  await go("specialist-1");
+  await page.locator('[data-answer="1"]').click();
+  assert(
+    (await page.locator("#answer7").innerText()).includes("Correct"),
+    "retry",
+  );
+  await go("osce-1");
+  assert(
+    (await page.locator("main").innerText()).includes("Previous attempt"),
+    "practice feedback",
+  );
   await go("checks");
+  assert(
+    (await page.locator("main").innerText()).includes("Follow-up needed · 3"),
+    "open checks",
+  );
   assert(
     (await page.locator("main details").count()) === 47,
     "December checks",
@@ -387,6 +421,11 @@ async (page) => {
   assert(
     await page.evaluate(
       () =>
+        state.special[1] === 1 &&
+        state.flagged[1] === 1 &&
+        state.prep[1] === 1 &&
+        state.answers[1] === 2 &&
+        state.observed[1] === 1 &&
         state.goal === "Check masking" &&
         state.log[0][1] === "Revised activity" &&
         state.ratings[7] === 1 &&

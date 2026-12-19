@@ -1,6 +1,18 @@
+# Phase 7 review • 19 December 2026
+
+All 16 flagged BSA URLs were present in the [current guidance directory](https://www.thebsa.org.uk/guidance-and-resources/current-guidance/). Eight also matched the practice guidance filter and eight the recommended procedure filter. BSA confirms listed documents remain current while under review. This resolves seven original flags and seven additional procedure flags concerning current status only. Keep the underlying review dates visible.
+
+Three checks remain open. The adult intellectual disability rehabilitation page and linked PDF disagree on the month. The newborn referral page and PDF disagree on the year. ICO data minimisation guidance still carries a review notice. See content/december.js for individual links and reasons. Independent clinical sign-off remains outstanding.
+
+The local section 20 check matched its baseline. Leave the earlier scheduled difference visible until the service checks it again. BDA responded on retry. The RNID directory replaces its homepage for more specific signposting. Repeated fetches showed a rotating feedback form label. Normalisation is scoped to that label on this URL. The final scan reached 122 destinations with no remaining local differences.
+
+The app passed 241 routes at two widths, the learning index and 40 static lessons, selected automated accessibility checks, backup migration and invalid-record rejection. Form tests intercepted submissions.
+
+## Historical Phase 6 record
+
 # Audiology review • 19 December 2026
 
-Phase 6 compared 47 previous flags with the teaching points. See content/december.js and /#checks for each decision, original link and linked document. 37 checks closed within that scope. The ICO review and nine BSA document checks remain open, including the two edition discrepancies. Seven additional procedures have passed printed review dates. Keep all 17 editorial flags until publisher confirmation or a reviewed replacement. A review deadline alone does not establish withdrawal.
+Phase 6 compared 47 previous flags with the teaching points. See content/december.js and /#checks for each decision, original link and linked document. 37 checks closed within that scope. The ICO review and nine BSA document checks remain open, including the two edition discrepancies. Seven additional procedures have passed printed review dates. The subsequent Phase 7 check supersedes this count. A review deadline alone does not establish withdrawal.
 
 The manual scan reached 122 URLs. Automated differences remain separate from editorial findings. The 20 specialist lessons and 20 case discussions use the same worked examples. Core progress remains out of 20. The ten-page atlas uses simplified teaching diagrams. No independent clinical sign-off is implied.
 

@@ -21,7 +21,7 @@ function procedureExtra(i, url) {
         due +
         "</p>" +
         (i >= 11
-          ? '<p class="notice">Review date passed. Check with BSA and your service for any replacement before use.</p>'
+          ? '<p class="notice">The printed review date has passed. BSA still lists this procedure as current while under review. Check the latest listing before use.</p>'
           : "") +
         readingUpdate(url),
     ) +
@@ -41,7 +41,8 @@ function chapterLink(i, mode = "specialist") {
   return item(
     mode + "-" + (i + 1),
     esc(mode === "theory" ? principles[i][0] : t),
-    esc(mode === "theory" ? scenario : principles[i][0]),
+    (mode === "specialist" && state.special[i + 1] ? "Read · " : "") +
+      esc(mode === "theory" ? scenario : principles[i][0]),
     num(i + 1),
   );
 }
@@ -90,10 +91,20 @@ function phaseView(mode, n) {
         "47 flagged pages checked against selected teaching points. A changed page does not establish a change to a recommendation. Independent clinical review remains pending.",
       ) +
       btn("watch", "Live link monitor") +
-      heading("Follow-up needed · 10") +
+      panel(
+        "17 editorial flags revisited",
+        "<p>14 resolved. All 16 BSA documents remain on its current lists. BSA keeps listed documents current during review until a replacement is published. Two page and PDF dates still differ. ICO data minimisation guidance is also under review.</p>" +
+          refs("bsa practiceIndex"),
+      ) +
+      panel(
+        "Additional link checks",
+        "<p>Section 20 matched the local baseline on repeat checks. The live monitor may still show an earlier difference. The BDA page responded on retry. RNID now links directly to its information and support directory.</p>" +
+          refs("equality bda rnid"),
+      ) +
+      heading("Follow-up needed · 3") +
       rows(true) +
-      heading("Further procedure review dates · 7") +
-      "<p>These older documents are outside the 47 changes. Check for replacements before use. A review date alone does not mean withdrawal.</p>" +
+      heading("Current BSA procedures under review · 7") +
+      "<p>These additional procedures are outside the original 47 checks. Dates below are the printed review dates.</p>" +
       procedureStudy
         .slice(11)
         .map((r, j) =>
@@ -104,7 +115,7 @@ function phaseView(mode, n) {
           ),
         )
         .join("") +
-      heading("Teaching points checked · 37") +
+      heading("Teaching points checked · 44") +
       rows(false)
     );
   }
@@ -139,7 +150,9 @@ function phaseView(mode, n) {
         theory
           ? "Start with a fictional case. Explain your first thought before revealing the reasoning, then consider how a different detail changes the answer."
           : "20 extension lessons for independent study and supervision. Core module progress is tracked separately.",
-      ) + chapters.map((_, j) => chapterLink(j, mode)).join("")
+      ) +
+      (theory ? "" : specialistSummary()) +
+      chapters.map((_, j) => chapterLink(j, mode)).join("")
     );
   const [t, core, concept, situation, reason, task, keys, p, station] =
       chapters[i],
@@ -166,6 +179,7 @@ function phaseView(mode, n) {
       : panel("Fictional case", "<p>" + esc(situation) + "</p>") +
         panel("Clinical reasoning", "<p>" + esc(reason) + "</p>")) +
     panel("Recording exercise", "<p>" + esc(task) + "</p>") +
+    (theory ? "" : specialistControls(n)) +
     heading("Continue learning") +
     chapterLink(i, theory ? "specialist" : "theory") +
     mod(core) +

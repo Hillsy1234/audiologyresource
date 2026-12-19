@@ -1,12 +1,16 @@
 async (page) => {
   const issues = {};
-  await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+  await page.addInitScript({ path: "node_modules/axe-core/axe.min.js" });
+  await page.reload();
   const paths = await page
     .locator("#nav a")
     .evaluateAll((a) => a.map((x) => x.hash));
   for (const id of [
     ...paths,
     "#m7",
+    "#placement-3",
+    "#specialist-1",
+    "#osce-1",
     "#routes-1",
     "#osce-3",
     "#p0",

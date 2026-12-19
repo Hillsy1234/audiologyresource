@@ -198,15 +198,15 @@ const decemberChecks = [
   [
     "Current guidance and practice documents",
     "https://www.thebsa.org.uk/guidance-and-resources/current-guidance/",
-    "The BSA directory distinguishes recommended procedures, guidance and other documents. Check the document category before using a publication.",
+    "The BSA directory distinguishes recommended procedures, guidance and other documents. Check the document category before using a publication. Listed documents remain current while under review until BSA replaces them.",
     false,
     "",
   ],
   [
     "Access to Audiology Services for Adults with Intellectual Disabilities",
     "https://www.thebsa.org.uk/guidance-documents/access-to-audiology-services-for-adults-with-intellectual-disabilities/",
-    "Plan adjustments before the appointment. The access guidance is marked in review and lists April 2026. Recheck for a replacement.",
-    true,
+    "Plan adjustments before the appointment. The access guidance is marked in review and lists April 2026. BSA confirms the document remains current until replaced.",
+    false,
     "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-92-Practice-Guidance-Access-to-Audiology-Services-for-Adults-with-Intellectual-Disabilities.pdf",
   ],
   [
@@ -219,29 +219,29 @@ const decemberChecks = [
   [
     "Audiological assessment and hearing aid provision for patients with a programmable ventriculo-peritoneal (PVP) shunt",
     "https://www.thebsa.org.uk/guidance-documents/audiological-assessment-and-hearing-aid-provision-for-patients-with-a-programmable-ventriculo-peritoneal-pvp-shunt/",
-    "Programmable shunts require device-specific checks for magnetic interactions. March 2026 review date passed. Confirm model advice with the responsible team.",
-    true,
+    "Programmable shunts require device-specific checks for magnetic interactions. March 2026 review date passed. Confirm model advice with the responsible team. BSA confirms the document remains current until replaced.",
+    false,
     "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-94-BSA-Position-Statement-on-Programmable-VP-Shunts-2.pdf",
   ],
   [
     "Audiological Assessment for Adults with Intellectual Disabilities.",
     "https://www.thebsa.org.uk/guidance-documents/audiological-assessment-for-adults-with-intellectual-disabilities/",
-    "Use familiar communication and contextual observations alongside adapted assessment. April 2026 review date passed. Check for replacement.",
-    true,
+    "Use familiar communication and contextual observations alongside adapted assessment. April 2026 review date passed. BSA confirms the document remains current until replaced.",
+    false,
     "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-90-Practice-Guidance-Audiological-Assessment-for-Adults-with-Intellectual-Disabilities.pdf",
   ],
   [
     "Audiological Rehabilitation for Adults with Intellectual Disabilities",
     "https://www.thebsa.org.uk/guidance-documents/audiological-rehabilitation-for-adults-with-intellectual-disabilities/",
-    "Rehabilitation planning includes support beyond fitting. The page says October 2021, the PDF April 2021. April 2026 review date passed. Edition needs confirmation.",
+    "Rehabilitation planning includes support beyond fitting. The page says October 2021, the PDF April 2021. April 2026 review date passed. Edition needs confirmation. The document is on the current BSA list. The differing dates remain unresolved.",
     true,
     "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-91-Practice-Guidance-Audiological-Rehabilitation-for-Adults-with-Intellectual-Disabilities.pdf",
   ],
   [
     "Aural Care (Ear Wax Removal)",
     "https://www.thebsa.org.uk/guidance-documents/aural-care-ear-wax-removal/",
-    "Ear wax guidance requires appropriate skills and training. The PDF records a July 2025 amendment to the April 2021 document. April 2026 review date passed.",
-    true,
+    "Ear wax guidance requires appropriate skills and training. The PDF records a July 2025 amendment to the April 2021 document. April 2026 review date passed. BSA confirms the document remains current until replaced.",
+    false,
     "https://www.thebsa.org.uk/wp-content/uploads/2025/09/OD104-93-BSA-Aural-Care-Ear-Wax-Removal-July-2025.pdf",
   ],
   [
@@ -261,14 +261,14 @@ const decemberChecks = [
   [
     "Fitting of combination hearing aids for subjects with tinnitus",
     "https://www.thebsa.org.uk/guidance-documents/fitting-of-combination-hearing-aids-for-subjects-with-tinnitus/",
-    "Consider amplification and sound generator functions separately. March 2025 review date passed. Check the current tinnitus guidance alongside this document.",
-    true,
+    "Consider amplification and sound generator functions separately. March 2025 review date passed. Check the current tinnitus guidance alongside this document. BSA confirms the document remains current until replaced.",
+    false,
     "https://www.thebsa.org.uk/wp-content/uploads/2020/10/Fitting-of-combination-hearing-aids-for-subjects-with-tinnitus.pdf",
   ],
   [
     "Guidelines for the Early Audiological Assessment and Management of Babies Referred from the Newborn Hearing Screening Programme",
     "https://www.thebsa.org.uk/guidance-documents/guidelines-for-the-early-audiological-assessment-and-management-of-babies-referred-from-the-newborn-hearing-screening-programme-2022/",
-    "The newborn referral page says October 2022. The PDF says December 2021 with review due December 2026. Verify edition and check the current newborn ABR procedure.",
+    "The newborn referral page says October 2022. The PDF says December 2021 with review due December 2026. Verify edition and check the current newborn ABR procedure. The document is on the current BSA list. The differing dates remain unresolved.",
     true,
     "https://www.thebsa.org.uk/wp-content/uploads/2022/10/OD104-98-BSA-Practice-Guidance-Early-Assessment-Management.pdf",
   ],
@@ -303,8 +303,8 @@ const decemberChecks = [
   [
     "Taking an aural impression: children under 5 years of age",
     "https://www.thebsa.org.uk/guidance-documents/taking-an-aural-impression-children-under-5-years-of-age/",
-    "Development, comfort and involvement of the responsible adult matter for a child’s impression. Review due December 2026. Recheck the under-five edition.",
-    true,
+    "Development, comfort and involvement of the responsible adult matter for a child’s impression. Review due December 2026. BSA confirms the document remains current until replaced.",
+    false,
     "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-97-BSA-Recommended-Procedure-Aural-Impression-taking-children-under-5-years-Final.pdf",
   ],
   [
@@ -317,8 +317,8 @@ const decemberChecks = [
   [
     "Tinnitus in Adults",
     "https://www.thebsa.org.uk/guidance-documents/tinnitus-in-adults/",
-    "Assessment includes distress and impact. The October 2026 review date has passed. Check for an update and follow current NHS and NICE escalation advice.",
-    true,
+    "Assessment includes distress and impact. The October 2026 review date has passed. Check for an update and follow current NHS and NICE escalation advice. BSA confirms the document remains current until replaced.",
+    false,
     "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-95-BSA-practice-guidance-Tinnitus-in-adults-Publication-Nov-2021-1.pdf",
   ],
   [

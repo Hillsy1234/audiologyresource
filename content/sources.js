@@ -328,7 +328,7 @@ Object.assign(sources, {
     "IQIPS accreditation overview (PDF)",
     "https://www.ukas.com/wp-content/uploads/2022/12/UKAS-IQIPS-accreditation.pdf",
   ],
-  rnid: ["RNID", "Hearing loss and deafness support", "https://rnid.org.uk/"],
+  rnid: ["RNID", "Hearing loss and deafness support", "https://rnid.org.uk/information-and-support/"],
   ndcs: [
     "National Deaf Children’s Society",
     "Support for deaf children and families",
