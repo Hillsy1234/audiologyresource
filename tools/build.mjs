@@ -1,5 +1,11 @@
 import { catalogue } from "./evidence.mjs";
-import { writeFileSync, mkdirSync, copyFileSync, readFileSync } from "node:fs";
+import {
+  readdirSync,
+  writeFileSync,
+  mkdirSync,
+  copyFileSync,
+  readFileSync,
+} from "node:fs";
 import vm from "node:vm";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
@@ -31,7 +37,7 @@ const {
   principles,
   procedureStudy,
   bodies,
-  decemberChecks,
+  readingNotes,
   lessons,
   checkedSources,
   additions,
@@ -56,7 +62,7 @@ const {
   deepDive,
 } = vm.runInNewContext(
   data.map((p) => readFileSync(p, "utf8")).join("\n") +
-    ";({examBank,advanced,visualCases,chapters,principles,procedureStudy,bodies,decemberChecks,lessons,checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
+    ";({examBank,advanced,visualCases,chapters,principles,procedureStudy,bodies,readingNotes,lessons,checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
 );
 assert.equal(topics.length, 20);
 assert.equal(procedures.length, 18);
@@ -228,15 +234,11 @@ for (const [, n, , , , , keys, p, s] of chapters)
 for (const [, , , k] of bodies)
   assert(k.split(" ").every((key) => sources[key]));
 const registry = JSON.parse(readFileSync("tools/registry.json", "utf8"));
-assert.equal(new Set(decemberChecks.map((r) => r[1])).size, 47);
-assert.equal(decemberChecks.filter((r) => r[3]).length, 3);
-for (const [, url, note, pending, pdf] of decemberChecks)
+assert.equal(new Set(readingNotes.map((r) => r[1])).size, 47);
+for (const [, url, note, pdf] of readingNotes)
   assert(
-    note &&
-      registry.find((r) => r.url === url)?.review === pending &&
-      (!pdf || urls.includes(pdf)),
+    note && registry.some((r) => r.url === url) && (!pdf || urls.includes(pdf)),
   );
-assert.equal(registry.filter((r) => r.review).length, 3);
 const chartSpec = vm.runInNewContext(
   readFileSync("phase9.js", "utf8").split("function clinicalGraphic")[0] +
     ";chartSpec",
@@ -276,7 +278,7 @@ const evidence = catalogue(registry, {
   practiceDocs,
   procedures,
   procedureStudy,
-  decemberChecks,
+  readingNotes,
   review,
   law,
   anatomy,
@@ -286,14 +288,24 @@ const evidence = catalogue(registry, {
   professional,
 });
 assert.equal(evidence.length, 135);
-assert.equal(evidence.filter((r) => r.relatedFlag).length, 2);
-assert(
-  evidence.every(
-    (r) =>
-      r.links.length > 0 &&
+const publicFields = ["title", "url", "label", "links", "notes", "page", "pdf"];
+for (const r of evidence) {
+  assert(
+    r.links.length &&
       r.url.startsWith("https://") &&
-      r.notes.every((n) => typeof n === "string") &&
-      (!r.pending || r.notes.length > 0),
+      r.notes.every((n) => typeof n === "string"),
+  );
+  assert(Object.keys(r).every((k) => publicFields.includes(k)));
+}
+writeFileSync(
+  "dist/sources.json",
+  JSON.stringify(
+    evidence.map(({ title, url, label, links }) => ({
+      title,
+      url,
+      label,
+      links,
+    })),
   ),
 );
 writeFileSync(
@@ -311,3 +323,15 @@ publish({
   procedures,
   practiceDocs,
 });
+
+// Guard all generated pages and data against accidentally republishing operational records.
+for (const path of readdirSync("dist", { recursive: true })) {
+  if (!/\.(js|html|json|csv)$/.test(path)) continue;
+  const body = readFileSync("dist/" + path, "utf8");
+  assert(
+    !/source-status|scheduled alerts?|open editorial checks|follow-up needed|release baselines|review flags|editorial status|page and PDF dates differ|review date discrepancy|source-review\.csv|"relatedFlag":|"pending":|"baseline":/i.test(
+      body,
+    ),
+    path,
+  );
+}

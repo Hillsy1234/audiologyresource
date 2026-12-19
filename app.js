@@ -79,9 +79,8 @@ const groups = {
   ],
   Library: [
     ["downloads", "Downloads", "folder"],
-    ["watch", "Evidence register", "check"],
+    ["watch", "Find a reference", "check"],
     ["updates", "What’s changed", "list"],
-    ["checks", "Source checks", "list"],
     ["sources", "Source library", "folder"],
     ["about", "About Us", "info"],
     ["contact", "Contact Us", "info"],
@@ -556,24 +555,18 @@ function home() {
       "Explore 17 organisations",
       icon("case"),
     ) +
-    heading("Guidance watch") +
+    heading("Sources and updates") +
     item(
       "updates",
       "What’s changed",
-      "19 December 2026 · Release notes and review decisions",
+      "19 December 2026 · Learning resource updates",
       icon("list"),
     ) +
     item(
       "watch",
-      "Evidence register",
-      "Search 135 sources, find related lessons or download a report",
+      "Find a reference",
+      "Search 135 sources and find related lessons",
       icon("search"),
-    ) +
-    item(
-      "checks",
-      "December source review",
-      "17 flags revisited · 3 require follow-up",
-      icon("list"),
     ) +
     item(
       "p0",
@@ -1009,7 +1002,7 @@ function aboutUs() {
       "<p>We use fictional cases so you can practise without sharing patient information. Keep names and identifying details out of your reflections, especially when using a shared device.</p>" +
         "<p>This is an independent UK learning resource with some England-specific pathways. Links to professional bodies do not imply endorsement.</p>" +
         '<div class="flex">' +
-        btn("sources", "Sources and review status") +
+        btn("sources", "Source library") +
         btn("privacy", "Privacy Policy") +
         "</div>",
     ) +
@@ -1039,7 +1032,7 @@ function view(id) {
     return procedure(+id.slice(1));
   const [mode, v] = id.split("-"),
     n = +v;
-  if (["specialist", "theory", "bodies", "checks"].includes(mode))
+  if (["specialist", "theory", "bodies"].includes(mode))
     return phaseView(mode, n);
   if (id === "advanced") return advancedPage();
   if (mode === "visual") return visuals(n);
@@ -1047,7 +1040,7 @@ function view(id) {
   if (id === "deaf") return deafPage();
   if (id === "access") return accessPage();
   if (id === "updates") return updatesPage();
-  if (id === "watch-open") return sourceWatch();
+  if (mode === "checks" || id === "watch-open") return view("sources");
   if (mode === "placement") return placementPage(n);
   if (id === "review") return reviewPlan();
   if (mode === "routes") return routePage(n);
@@ -1135,17 +1128,13 @@ function view(id) {
       );
     case "sources":
       return (
-        btn("checks", "47 December source checks") +
-        btn("watch", "Search the evidence register") +
+        btn("watch", "Find a reference") +
         title(
           "Source library",
           Object.keys(sources).length +
             " professional and background links plus 18 BSA procedures and 21 practice guidance entries. Two documents appear in both collections. Follow the original links for current versions.",
         ) +
-        panel(
-          "19 December 2026 · Link check",
-          "<p>135 distinct links reached. The December log covers 47 flagged pages. Earlier notes below cover the 21 original flags and three further pages. Link checks alone cannot establish clinical accuracy.</p>",
-        ) +
+        tag("Sources last reviewed 19 December 2026") +
         panel("Educational use only", "<p>" + educationalDisclaimer + "</p>") +
         btn("practice", "Practice Guidance library") +
         reviewNotes() +
@@ -1408,7 +1397,7 @@ function render(move = false) {
     .join("");
   main.dataset.route = id;
   main.innerHTML = view(id);
-  if (id === "watch" || id === "watch-open") loadWatch();
+  if (id === "watch") loadWatch();
   if (active === "contact" && $("#contact-slot")) {
     $("#contact-slot").append(enquiry);
     if (id === "contact-correction") selectCorrection();

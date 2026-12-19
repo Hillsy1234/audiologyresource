@@ -247,7 +247,7 @@ function visuals(n) {
     mod(m) +
     (p === null ? "" : proc(p)) +
     refs(keys) +
-    btn("checks", "Review notes") +
+    btn("sources","Source library") +
     " " +
     btn(
       n < visualCases.length ? "visual-" + (n + 1) : "visual",

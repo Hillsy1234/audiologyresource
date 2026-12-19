@@ -28,11 +28,9 @@ The seven- and thirty-day plans, latest result per question and spaced card sche
 
 [Reading settings](https://ultimate-audiology-resource.netlify.app/#access) use separate browser storage shared by the app and the learning index. The mobile menu opens at the first group and Escape returns to the menu button. Run tools/reading-check.js through Playwright CLI in a disposable profile. Review Easy Read drafts with readers before claiming suitability.
 
-## Phase 8 · 19 December 2026
+## References
 
-Open [the evidence register](https://ultimate-audiology-resource.netlify.app/#watch) or [the open checks](https://ultimate-audiology-resource.netlify.app/#watch-open). Search by source, document or related lesson. CSV downloads contain the current selection and public evidence only. The register uses a generated catalogue from tools/evidence.mjs and overlays scheduled results. It remains searchable if the scheduled service fails. tools/register-check.js exercises simulated outages and recovery in an isolated Playwright session.
-
-The release check time in tools/registry.json records the last verified manual scan for each URL. Never advance it on a failed request. Do not change the baseline to clear a scheduled difference without reviewing the source. The linked PDFs for disputed dates point back to the editorial issues on their publication pages.
+[Find a reference](https://ultimate-audiology-resource.netlify.app/#watch) searches the bibliography and related lessons. The public sources.json contains citations and lesson links only. Keep operational records outside public builds and version control.
 
 ## Phase 7 · 19 December 2026
 
@@ -40,31 +38,13 @@ Specialist reading, revision flags, answers, placement tasks and OSCE observatio
 
 Install with Node 24 and npm ci. Run npm test to generate dist, then npm run preview on localhost port 8774. Production deploys from main on Netlify. The live source monitor needs Netlify Functions and Blobs. No patient records, diagnostic decisions or simulators.
 
-The site generates 40 static lessons (20 core and 20 specialist) from the same content as the interactive app. Use a separate disposable browser for tools/browser-check.js, tools/accessibility.js and tools/index-check.js through Playwright CLI run-code. The tests clear learning data on the test origin. Never use a personal profile.
+The site generates 60 static lessons (20 core, 20 specialist and 20 advanced) from the same content as the interactive app. Use a separate disposable browser for tools/browser-check.js, tools/accessibility.js and tools/index-check.js through Playwright CLI run-code. The tests clear learning data on the test origin. Never use a personal profile.
 
 ## Source monitoring
 
-The scheduled function checks one of 24 batches at minute 05 of each UTC hour. Each link is checked daily. The UTC schedule does not shift for British Summer Time. The public source-status function returns only publisher checks. Scheduled snapshots and dated history are stored in the site-wide source-watch store. Netlify static headers apply to CDN files only. The function sets its own response headers.
+The scheduled function checks one of 24 batches at minute 05 of each UTC hour. Each link is checked daily. The UTC schedule does not shift for British Summer Time. Scheduled snapshots and dated history are kept in Netlify Blobs.
 
-Review /#watch for changes, failed requests and overdue checks. No teaching content is changed automatically. For a manual check, run npm run monitor and inspect reports/scan.json. The registry holds the initial 19 December text or PDF hashes. The review flag preserves editorial concerns separately from automated differences. See /#checks for the 47 decisions, seven additional procedures and three unresolved checks. The 122 monitored URLs include 18 linked BSA PDFs. Compare the publisher text with the relevant teaching points before changing a baseline or clearing a review flag. Update the dated editorial record and registry together. Add new source URLs to the registry before building. Test all changes before publishing.
-
-## Fourth preview
-
-The 20 modules now have 25 terms and 25 cards each. There are 75 fictional cases, five diagrams and 25 OSCE stations. The separate BSA Practice Guidance library links 21 entries to reading tasks and modules. Eleven guides cover clinical and professional pathways. The 200 revision questions share explanations with the glossary. Quiz answers last until a reload or reset. No patient information is needed.
-
-The 17 December follow-up for 0.4.1 reached 86 URLs. The Source Library records targeted checks for the original 21 flags and three further pages. The current cochlear chapter replaces archived NBK531483. See REVIEW.md for scope.
-
-## Third preview
-
-All 20 modules now include a clinical reasoning exercise. The learning workspace includes three original SVG teaching diagrams with text alternatives, 12 OSCE stations with local self-assessment, seven legal topics and 16 professional topics. Run node tools/anatomy.mjs from the project root to regenerate the diagrams, then npm test. Clinical examples are independent study prompts, not clinical instructions or formal examination criteria.
-
-The 16 December 2026 follow-up reached 61 links. See docs/source-review.md for the 16 targeted checks and their limits. The in-app review is a dated editorial record, separate from HTTP monitoring.
-
-## Second preview
-
-The 20 modules now include applied explanations, recording exercises, 15 terms each and related guidance. The 18 BSA reading companions include document review tasks and practice examples. There are nine professional guidance topics, 300 definitions, 325 flashcards and 50 fictional cases. See content/depth.js and content/terms.js for the new material. content/catalogue.js connects these entries to the original module order.
-
-The 16 December check reached all 49 URLs. Eleven page fingerprints changed and are identified in the Source Library. The third preview records targeted checks of these pages. The figures shown in the app are a dated editorial snapshot. Check the new report and update the snapshot when repeating the review.
+Use npm run monitor for a manual check. Keep reports in the ignored reports directory. The scheduled checker writes directly to private Netlify storage. No public status API is required.
 
 ## Editorial workflow
 

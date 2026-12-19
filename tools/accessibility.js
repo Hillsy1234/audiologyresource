@@ -16,7 +16,7 @@ async (page) => {
     "#visual-3",
     "#visual-13",
     "#visual-14",
-    "#watch-open",
+    "#sources",
     "#specialist-21",
     "#specialist-22",
     "#specialist-39",

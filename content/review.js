@@ -1,4 +1,4 @@
-// Point-in-time checks, independent of the automated link status. Keys match content/sources.js.
+// Teaching notes keyed by source.
 const review = {
   ahcs: "AHCS directs audiologists to its Clinical Physiology (Audiology) register, a separate part created in November 2024. Check individual eligibility with the Academy.",
   had: "Standards effective September 2023. Sections 13.13 and 13.14 cover ear and hearing assessment and evaluation of appropriate hearing aid systems.",
@@ -18,7 +18,7 @@ const review = {
     "For devices, MHRA distinguishes the Yellow Card route in England, Wales and Northern Ireland from Scottish reporting arrangements, including a private-care exception.",
   ear: "NIDCD describes transmission through the drum and three ossicles, cochlear fluid movement, hair cells and neural signalling. Used for anatomy background.",
   privacy:
-    "Keep information adequate, relevant and limited to the purpose. The ICO marks this page under review following the Data (Use and Access) Act. Recheck before changing policy.",
+    "Keep information adequate, relevant and limited to the purpose. Check current ICO guidance before changing policy.",
 };
 const professional = [
   [
@@ -108,7 +108,7 @@ const law = [
     "Health information",
     "UK · UK GDPR Articles 5, 6 and 9 and Data Protection Act 2018",
     "Health information is special category data. Identify the purpose, an Article 6 lawful basis and an applicable Article 9 condition. Check additional domestic requirements, confidentiality and the secure sharing route. Consent to an examination does not settle the basis for processing records.",
-    "An employer asks for an entire audiogram history. Confirm authority with the information governance lead, limit disclosure to the justified purpose and document the decision. The ICO updated its special category guidance in October 2026. Its separate data minimisation guidance remains under review.",
+    "An employer asks for an entire audiogram history. Confirm authority with the information governance lead, limit disclosure to the justified purpose and document the decision. The ICO updated its special category guidance in October 2026.",
     "healthdata privacy dpa",
     19,
   ],

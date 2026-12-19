@@ -1,66 +1,59 @@
 async (page) => {
   const base = "http://127.0.0.1:8774/";
-  const assert = (v, name) => {
-    if (!v) throw Error(name);
-  };
-  await page.goto(base + "#watch-open");
-  await page.locator("#refreshStatus:enabled").waitFor();
-  const data = await page.evaluate(() =>
-    evidenceRows.map(({ url, checked }, i) => ({
-      url,
-      checked: i === 0 ? "2020-01-01T00:00:00.000Z" : checked,
-      status: i === 0 ? "changed" : i === 1 ? "unresolved" : "initial",
-      scheduled: i < 2,
-    })),
-  );
-  const endpoint = base + ".netlify/functions/source-status";
-  let offline = true;
-  await page.route(endpoint, (r) =>
-    r.fulfill(offline ? { status: 503, body: "Unavailable" } : { json: data }),
-  );
-  const refresh = async () => {
-    await page.locator("#refreshStatus").click();
-    await page.locator("#refreshStatus:enabled").waitFor();
-  };
-  await refresh();
-  assert(await page.locator("#showAlerts").isDisabled(), "monitor outage");
-  assert(
-    (await page.locator("#sourceResults details").count()) === 3,
-    "open checks retained",
-  );
-  offline = false;
-  await refresh();
-  await page.locator("#showAlerts").click();
-  assert(
-    (await page.locator("#sourceResults details").count()) === 2,
-    "two alerts",
-  );
-  await page.locator("#sourceGroup").selectOption("stale");
-  assert(
-    (await page.locator("#sourceResults details").count()) === 1,
-    "overdue",
-  );
-  await page.locator("#showOpen").click();
-  await page.locator("#publisher").selectOption("BSA");
-  await page.locator("#sourceText").fill("OD104-91");
-  const csv = await page.evaluate(() =>
-    reportCsv(evidenceRows.filter((r) => r.pending)),
-  );
-  assert(
-    csv.split("\r\n").length === 4 &&
-      csv.includes("OD104-98") &&
-      csv.includes("OD104-91") &&
-      !csv.includes("baseline"),
-    "CSV scope",
-  );
-  await page.setViewportSize({ width: 320, height: 840 });
-  await page.locator("#sourceResults summary").click();
-  assert(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
-    "open result overflow",
-  );
-  await page.unroute(endpoint);
-  return "Outage, recovery, alerts, stale status, CSV and mobile filters passed";
+  const requests = [];
+  page.on("request", (r) => {
+    if (r.url().includes("/.netlify/functions/")) requests.push(r.url());
+  });
+  for (const id of [
+    "home",
+    "checks",
+    "watch-open",
+    "sources",
+    "updates",
+    "specialist-22",
+    "specialist-33",
+    "watch",
+  ]) {
+    await page.goto(base + "#" + id);
+    await page.locator('main[data-route="' + id + '"] h1').waitFor();
+    const visible = await page.locator("main").innerText();
+    if (
+      /scheduled alerts?|editorial flags?|open checks?|follow-up needed|difference detected|could not verify|release baselines|dates differ|require follow-up|source review notes/i.test(
+        visible,
+      )
+    )
+      throw Error(id);
+    if (
+      await page
+        .locator(
+          '#showAlerts,#exportSources,#showOpen,a[href="#checks"],a[href="#watch-open"]',
+        )
+        .count()
+    )
+      throw Error("Status controls: " + id);
+  }
+  if (requests.length) throw Error("Browser requested private data");
+  if (
+    !(await page.evaluate(
+      () =>
+        evidenceRows.length === 135 &&
+        evidenceRows.every((r) =>
+          Object.keys(r).every((k) =>
+            ["url", "label", "title", "links", "notes", "page", "pdf"].includes(
+              k,
+            ),
+          ),
+        ),
+    ))
+  )
+    throw Error("Unexpected fields");
+  await page.locator("#sourceText").fill("OD104-98");
+  await page.locator("#sourceResults summary").first().click();
+  if (
+    !(await page
+      .locator('#sourceResults details[open] a[href$=".pdf"]')
+      .count())
+  )
+    throw Error("PDF link");
+  return "Public references and former monitoring routes passed";
 }

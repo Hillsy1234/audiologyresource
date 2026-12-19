@@ -12,7 +12,7 @@ export function catalogue(
     practiceDocs,
     procedures,
     procedureStudy,
-    decemberChecks,
+    readingNotes,
     review,
     law,
     anatomy,
@@ -23,9 +23,9 @@ export function catalogue(
   },
 ) {
   const rows = new Map(
-    registry.map(({ title, url, label, review: pending, checked }) => [
+    registry.map(({ title, url, label }) => [
       url,
-      { title, url, label, pending, checked, links: [], notes: [] },
+      { title, url, label, links: [], notes: [] },
     ]),
   );
   const add = (url, route, title) => {
@@ -78,7 +78,7 @@ export function catalogue(
     cite(keys, "standards", "Professional standards");
   for (const [k, note] of Object.entries(review))
     rows.get(sources[k][2]).notes.push(note);
-  for (const [, url, note, pending, pdf] of decemberChecks) {
+  for (const [, url, note, pdf] of readingNotes) {
     const r = rows.get(url);
     r.notes.unshift(note);
     if (pdf) {
@@ -86,7 +86,6 @@ export function catalogue(
       const linked = rows.get(pdf);
       linked.page = url;
       linked.notes.push(note);
-      if (pending) linked.relatedFlag = true;
     }
   }
   for (const [group, prefix, start] of [

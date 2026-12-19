@@ -1,12 +1,12 @@
 function readingUpdate(url) {
-  const row = decemberChecks.find((r) => r[1] === url);
+  const row = readingNotes.find((r) => r[1] === url);
   return row
     ? '<div class="notice"><strong>' +
-        (row[3] ? "Follow-up needed" : "Reading note") +
+        "Reading note" +
         "</strong><p>" +
         esc(row[2]) +
         "</p>" +
-        (row[4] ? ext(row[4], "Read linked PDF") : "") +
+        (row[3] ? ext(row[3], "Read linked PDF") : "") +
         "</div>"
     : "";
 }
@@ -70,58 +70,6 @@ function phaseMatches(match) {
 }
 function phaseView(mode, n) {
   const i = n - 1;
-  if (mode === "checks") {
-    const rows = (pending) =>
-      decemberChecks
-        .filter((r) => r[3] === pending)
-        .map(([name, url, note, , pdf]) =>
-          fold(
-            esc(name),
-            "<p>" +
-              esc(note) +
-              "</p>" +
-              ext(url, "Publisher") +
-              (pdf ? " · " + ext(pdf, "Linked PDF") : ""),
-          ),
-        )
-        .join("");
-    return (
-      title(
-        "Source checks · 19 December 2026",
-        "47 flagged pages checked against selected teaching points. A changed page does not establish a change to a recommendation.",
-      ) +
-      panel("Educational use only", "<p>" + educationalDisclaimer + "</p>") +
-      btn("watch-open", "Open checks and related lessons") +
-      " " +
-      btn("updates", "What’s changed") +
-      panel(
-        "17 editorial flags revisited",
-        "<p>14 resolved. All 16 BSA documents remain on its current lists. BSA keeps listed documents current during review until a replacement is published. Two page and PDF dates still differ. ICO data minimisation guidance is also under review.</p>" +
-          refs("bsa practiceIndex"),
-      ) +
-      panel(
-        "Additional link checks",
-        "<p>The Equality Act section 20 and Mental Capacity Act section 4 matched the release baselines on recheck. Scheduled alerts remain visible separately. The teaching points on reasonable adjustments, participation and wishes were retained. The BDA page responded on retry. RNID now links directly to its information and support directory.</p>" +
-          refs("equality bestinterests bda rnid"),
-      ) +
-      heading("Follow-up needed · 3") +
-      rows(true) +
-      heading("Current BSA procedures under review · 7") +
-      "<p>These additional procedures are outside the original 47 checks. Dates below are the printed review dates.</p>" +
-      procedureStudy
-        .slice(11)
-        .map((r, j) =>
-          item(
-            "p" + (j + 11),
-            esc(procedures[j + 11][0]),
-            "Review due " + r[1],
-          ),
-        )
-        .join("") +
-      heading("Teaching points checked · 44") +
-      rows(false)
-    );
-  }
   if (mode === "bodies")
     return (
       title(
@@ -216,15 +164,8 @@ function phaseView(mode, n) {
     (p === null ? "" : proc(p)) +
     item("osce-" + station, "OSCE practice", esc(stations[station - 1][1])) +
     heading("Further reading") +
-    (n === 22 || n === 33
-      ? '<div class="notice">The publication page and PDF give different dates for ' +
-        (n === 22 ? "OD104-98" : "OD104-91") +
-        ". Check the edition before applying it. " +
-        btn("watch-open", "Open checks") +
-        "</div>"
-      : "") +
     refs(keys) +
-    btn("checks", "Source review notes") +
+    btn("sources", "Source library") +
     "</div>"
   );
 }
@@ -260,6 +201,6 @@ function advancedPage() {
           ),
       )
       .join("") +
-    btn("checks", "Source checks")
+    btn("sources", "Source library")
   );
 }

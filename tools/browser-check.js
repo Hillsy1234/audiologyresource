@@ -26,7 +26,7 @@ async (page) => {
     "updates",
     "sources",
     "terms",
-    "checks",
+    "watch-open",
   ]) {
     await go(route);
     for (const area of ["main", "footer"]) {
@@ -286,40 +286,10 @@ async (page) => {
     (await page.locator("main").innerText()).includes("Previous attempt"),
     "practice feedback",
   );
-  await go("watch-open");
-  await page.locator("#refreshStatus:enabled").waitFor();
-  assert(
-    (await page.locator("#sourceResults details").count()) === 3,
-    "open publisher checks",
-  );
-  await page.locator("#publisher").selectOption({ label: "BSA" });
-  assert(
-    (await page.locator("#sourceResults details").count()) === 2,
-    "two BSA checks",
-  );
-  await page.locator("#sourceText").fill("OD104-98");
-  assert(
-    (await page.locator("#sourceResults details").count()) === 1,
-    "document search",
-  );
-  await page.locator("#sourceResults summary").click();
-  assert(
-    (await page.locator('#sourceResults a[href$=".pdf"]').count()) === 1,
-    "publisher PDF",
-  );
-  const report = page.waitForEvent("download");
-  await page.locator("#exportSources").click();
-  assert(
-    (await report).suggestedFilename() === "audiology-source-review.csv",
-    "filtered report",
-  );
-  await page.locator('#sourceResults a[href^="#practice-"]').click();
-  await page.locator('main[data-route^="practice-"] details[open]').waitFor();
   await go("watch");
-  await page.locator("#refreshStatus:enabled").waitFor();
   assert(
     (await page.locator("#sourceResults details").count()) === 135,
-    "all monitored links",
+    "references",
   );
   assert(
     await page.evaluate(
@@ -327,21 +297,23 @@ async (page) => {
         evidenceRows.every((r) => r.links.every(([id]) => ids.includes(id))),
       routes,
     ),
-    "related learning routes",
+    "reference routes",
   );
-  await go("checks");
+  await page.locator("#publisher").selectOption({ label: "BSA" });
+  await page.locator("#sourceText").fill("OD104-98");
   assert(
-    (await page.locator("main").innerText()).includes("Follow-up needed · 3"),
-    "open checks",
+    (await page.locator("#sourceResults details").count()) >= 1,
+    "document search",
   );
+  await page.locator("#clearSources").click();
   assert(
-    (await page.locator("main details").count()) === 47,
-    "December checks",
+    (await page.locator("#sourceResults details").count()) === 135,
+    "clear filter",
   );
   await go("bodies");
   assert((await page.locator("main details").count()) === 17, "bodies");
   await go("sources");
-  assert((await page.locator("main details").count()) === 24, "source checks");
+  assert((await page.locator("main details").count()) === 24, "reading notes");
   assert(
     (await page.locator("main details a[href^='https:']").count()) === 24,
     "source notes linked",
