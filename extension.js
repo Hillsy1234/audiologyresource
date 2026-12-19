@@ -159,7 +159,7 @@ function practiceLibrary(n) {
   return (
     title(
       "BSA Practice Guidance",
-      "21 documents from the British Society of Audiology index, checked 17 December 2026. The years are index entries. Check the publisher for amendments before applying guidance.",
+      "21 documents from the British Society of Audiology index, checked 19 December 2026. The years are index entries. Check the publisher for amendments before applying guidance.",
     ) +
     refs("practiceIndex") +
     btn("bsa", "Recommended procedures") +
@@ -174,6 +174,7 @@ function practiceLibrary(n) {
                 readingTasks[i][1] +
                 "</p>" +
                 ext(u, "Read BSA guidance") +
+                readingUpdate(u) +
                 mod(readingTasks[i][0]),
               n === i + 1,
             ),

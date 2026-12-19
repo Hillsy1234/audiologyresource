@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" role="img" aria-labelledby="title desc">
+<title id="title">Auditory projections</title><desc id="desc">Both sides of the brain receive signals from each ear.</desc>
+<defs>
+<linearGradient id="bone" x2="0" y2="1"><stop stop-color="#fff3ce"/><stop offset="1" stop-color="#e4ac71"/></linearGradient>
+<linearGradient id="blue" x2=".5" y2="1"><stop stop-color="#cff7ee"/><stop offset="1" stop-color="#63bbb8"/></linearGradient>
+<linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#ffe4c9"/><stop offset="1" stop-color="#f6a790"/></linearGradient>
+</defs>
+<rect width="820" height="460" rx="18" fill="#f4fafb"/>
+<g stroke="#23455c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path fill="url(#skin)" d="M410 147C92 235 147 -18 306 37Q390 8 410 58Q443 10 530 39C708 1 713 224 410 147Z"/>
+<path d="M410 58V145"/><rect x="306" y="214" width="208" height="115" rx="47" fill="url(#blue)"/>
+<g transform="translate(0 0)"><path d="M157 337C92 270 221 241 220 319C218 401 83 387 99 298C118 197 265 252 256 311L345 282L295 115M345 282L525 115" stroke="#984421" stroke-width="7"/><circle cx="345" cy="282" r="12" fill="#fff"/></g><g transform="translate(820 0) scale(-1 1)"><path d="M157 337C92 270 221 241 220 319C218 401 83 387 99 298C118 197 265 252 256 311L345 282L295 115M345 282L525 115" stroke="#135371" stroke-width="7"/><circle cx="345" cy="282" r="12" fill="#fff"/></g></g>
+<g font-family="Arial,sans-serif" font-size="19" font-weight="600" fill="#15354c">
+<path d="M79 100 V103 L292 115" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="292" cy="115" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="79" y="91" text-anchor="middle">Cortex</text><path d="M412 382 V350.5 L399 298" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="399" cy="298" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="412" y="403" text-anchor="middle">Brainstem</text><path d="M130 412 V400.5 L161 368" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="161" cy="368" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="130" y="433" text-anchor="middle">Cochlea</text><path d="M660 406 V365 L538 303" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="538" cy="303" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="660" y="427" text-anchor="middle">Auditory nerve</text>
+</g></svg>

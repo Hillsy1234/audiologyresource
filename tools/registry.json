@@ -5,7 +5,7 @@
     "label": "AHCS",
     "checked": "2026-12-19T19:56:33.637Z",
     "baseline": "0cc34d23f21b7c515e3e4e9e9190c57b42b3fd080c60bf04db042ce068890214",
-    "review": true
+    "review": false
   },
   {
     "url": "https://bshaa.org/patients/client_mediation_services.aspx",
@@ -13,7 +13,7 @@
     "label": "BSHAA",
     "checked": "2026-12-19T19:56:35.552Z",
     "baseline": "262aec075ba736594c684707f7e40633a8df5109ddbc80ee98d5e226f69fd36e",
-    "review": true
+    "review": false
   },
   {
     "url": "https://bshaa.org/resources.aspx",
@@ -21,7 +21,7 @@
     "label": "BSHAA",
     "checked": "2026-12-19T19:56:33.641Z",
     "baseline": "962425ac7cb8734fba682a36b8f6d61d960e825272bc3e17cfbfc07fbf3d2ae9",
-    "review": true
+    "review": false
   },
   {
     "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/",
@@ -37,7 +37,7 @@
     "label": "ICO",
     "checked": "2026-12-19T19:56:34.500Z",
     "baseline": "1cf6b376f310d47395979d36a31ff28be1525b882a1e83dc3fddbeb997717e41",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.alzheimers.org.uk/sites/default/files/2020-03/communicating_500.pdf",
@@ -53,7 +53,7 @@
     "label": "ASHA",
     "checked": "2026-12-19T19:56:35.536Z",
     "baseline": "a759fd3813868b834b659b4649e38cc5946583e72f6a5a5899c7406012541876",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.asha.org/practice-portal/clinical-topics/hearing-loss-in-children/",
@@ -61,7 +61,7 @@
     "label": "ASHA",
     "checked": "2026-12-19T19:56:35.281Z",
     "baseline": "0f761718b547a2da6116606b54f4fd47ab0561bb97c3c1c405d31325f4ab02ba",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.asha.org/practice-portal/clinical-topics/hearing-loss/",
@@ -69,7 +69,7 @@
     "label": "ASHA",
     "checked": "2026-12-19T19:56:33.639Z",
     "baseline": "f3e6e1aaad0d57511c6619a39f20721c3a17591dc859f2d340377dbd101db7f9",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.asha.org/Practice-Portal/Professional-Issues/Hearing-Aids-For-Adults/",
@@ -77,7 +77,7 @@
     "label": "ASHA",
     "checked": "2026-12-19T19:56:35.744Z",
     "baseline": "5d60ed5dc6eb88c1a9712c5123ec3d1631018ebd2ae8f2a0d9d6a4fdae262f94",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.baaudiology.org/wp-content/uploads/2023/04/Onward-Referral-Guidance-for-Adult-Audiology-Service-Users-Sept-23.pdf",
@@ -93,7 +93,7 @@
     "label": "CQC",
     "checked": "2026-12-19T19:56:33.640Z",
     "baseline": "4cf32be764053d86e9ea0fcfd573aa7aa7bfd95f857a001455d85510dca1cf42",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.england.nhs.uk/long-read/paediatric-hearing-services-improvement-programme-system-recommendations-for-immediate-action/",
@@ -125,7 +125,7 @@
     "label": "MHRA",
     "checked": "2026-12-19T19:56:34.000Z",
     "baseline": "dc20d0adcbdfa8cf403259c5fa3c51803369e7037552bcc786863e41efcf96d8",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.gov.uk/government/publications/mental-capacity-act-code-of-practice",
@@ -133,7 +133,7 @@
     "label": "GOV.UK",
     "checked": "2026-12-19T19:56:33.860Z",
     "baseline": "d369ae576baead82614ea7badf2b0498dd2d874364eb3f8c40bc3eb76216ecd2",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.gov.uk/government/publications/surveillance-and-audiological-referral-guidelines",
@@ -141,7 +141,7 @@
     "label": "GOV.UK",
     "checked": "2026-12-19T19:56:33.638Z",
     "baseline": "4052d256bbdbe2a515aa8c46a60ba06dc7ddb635fbfe0b39275416fa93e77815",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.gov.uk/guidance/the-yellow-card-scheme-guidance-for-healthcare-professionals-patients-and-the-public",
@@ -149,7 +149,7 @@
     "label": "MHRA",
     "checked": "2026-12-19T19:56:34.209Z",
     "baseline": "b5a4fcfd519714c6a25e224113e79112b0c6a1d304b51217938fde9792969c67",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.gov.uk/unfair-terms-in-sales-contracts/implied-rights",
@@ -157,7 +157,7 @@
     "label": "GOV.UK",
     "checked": "2026-12-19T19:56:34.395Z",
     "baseline": "a926bd42bb28583bc15c0acff573347214068e85cc50f3d526c21cdb654f8415",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.hcpc-uk.org/about-us/who-we-regulate/the-professions/protected-function/",
@@ -165,7 +165,7 @@
     "label": "HCPC",
     "checked": "2026-12-19T19:56:33.852Z",
     "baseline": "0c58dd103af74cfb0773f81f2f191dd4fd52ff398bf6df79e28e4c5f75fcb515",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.hcpc-uk.org/standards/standards-of-conduct-performance-and-ethics/",
@@ -173,7 +173,7 @@
     "label": "HCPC",
     "checked": "2026-12-19T19:56:34.069Z",
     "baseline": "263c9dea15184a4f4ce20c39a6a590a756d4adfa520f3baebfca34bda38be709",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.hcpc-uk.org/standards/standards-of-continuing-professional-development/",
@@ -181,7 +181,7 @@
     "label": "HCPC",
     "checked": "2026-12-19T19:56:33.993Z",
     "baseline": "d83c830e5aefa94417f8acd1d0572ae904696557b6089cfbd8b47cb639492574",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.hcpc-uk.org/standards/standards-of-proficiency/clinical-scientists/",
@@ -189,7 +189,7 @@
     "label": "HCPC",
     "checked": "2026-12-19T19:56:33.798Z",
     "baseline": "3ffe33666e564b90049e0de2898ab21a82bcf9d78ea091cb6cec377e7588c0a5",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.hcpc-uk.org/standards/standards-of-proficiency/hearing-aid-dispensers/",
@@ -197,7 +197,7 @@
     "label": "HCPC",
     "checked": "2026-12-19T19:56:33.636Z",
     "baseline": "12a7638a3b8ad2401501253e4e6cd30db39f4ea733374c989a3ba59ccad8d8e2",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.hse.gov.uk/noise/healthsurveillance.htm",
@@ -221,7 +221,7 @@
     "label": "UK legislation",
     "checked": "2026-12-19T19:56:34.387Z",
     "baseline": "c7eaaaadd87315baeb93a6c06cfd6a59c63b054bc9363e5addacbba36c287bc6",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.legislation.gov.uk/ukpga/2005/9/contents",
@@ -229,7 +229,7 @@
     "label": "UK legislation",
     "checked": "2026-12-19T19:56:34.405Z",
     "baseline": "9298900f1d29e782f338db30d8e214af62bb65d03643f24f6be7705e45de2046",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/20",
@@ -237,7 +237,7 @@
     "label": "UK legislation",
     "checked": "2026-12-19T19:56:33.640Z",
     "baseline": "79208d3da9bcf0cd34fd9ba86674803c3ecc916996d073317314c352797e2415",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/29",
@@ -245,7 +245,7 @@
     "label": "UK legislation",
     "checked": "2026-12-19T19:56:34.349Z",
     "baseline": "53c2209a6fef2dab7264cf1cf6b73ca35cb57462316920f9fae928873f97f458",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.legislation.gov.uk/ukpga/2014/23/section/42",
@@ -253,7 +253,7 @@
     "label": "UK legislation",
     "checked": "2026-12-19T19:56:34.371Z",
     "baseline": "ddcf648ae725f492d59244c5495ddcac1bf6e0d11efbd5989612db45fbd77f86",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.legislation.gov.uk/ukpga/2018/12/contents",
@@ -269,7 +269,7 @@
     "label": "NCBI Bookshelf",
     "checked": "2026-12-19T19:56:33.640Z",
     "baseline": "a08eb67b277cdbaeaaea1026779ec4ce103a95213cd80eab849b956c01a2c0ab",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.nhs.uk/conditions/hearing-loss/",
@@ -341,7 +341,7 @@
     "label": "NIDCD",
     "checked": "2026-12-19T19:56:34.497Z",
     "baseline": "e5609f909ffad1ab5760055ceb402f6c2cf9495bdd830ee657b2618a1c7bef38",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.nidcd.nih.gov/health/how-do-we-hear",
@@ -349,7 +349,7 @@
     "label": "NIDCD",
     "checked": "2026-12-19T19:56:33.639Z",
     "baseline": "9dffab0531f07f157d1020ea44d3fb32384d88bcee0d73a7d7631bb3e298f3bc",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-and-resources/current-guidance/",
@@ -357,7 +357,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:35.590Z",
     "baseline": "1cdd9c13888eaf4d932bf7730eb8b6cd6171bf630b5144ba64b327eaaa5c708e",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-and-resources/current-guidance/?resource=practice-guidance",
@@ -389,7 +389,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:40.164Z",
     "baseline": "6c79717f95ada43e25df8b940193de1ddda0a6d3394a04cd60670a24a999f0f6",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/audiological-assessment-and-hearing-aid-provision-for-patients-with-a-programmable-ventriculo-peritoneal-pvp-shunt/",
@@ -429,7 +429,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:37.892Z",
     "baseline": "81ad3557b9b8d96a4e48880de59d0e2fd1953cdcc91cecd8fc13f2b233a7be4e",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/ear-examination/",
@@ -437,7 +437,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.015Z",
     "baseline": "b38d5789ae631c328cd82791a1f76b9361fa5ebb13ee1e7e9f1c9a8511e9ef53",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/fitting-of-combination-hearing-aids-for-subjects-with-tinnitus/",
@@ -461,7 +461,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:40.285Z",
     "baseline": "a7589c0d45452a66f2301788ad6b50db9d5dbacdf9a51511cc83335cf1b8de0b",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/principles-and-application-of-clinical-peer-review-in-audiology/",
@@ -469,7 +469,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.943Z",
     "baseline": "e747a962b970e1cd34899d40411139c1ae0b482c982b8d6201e71690f1d0a578",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/rinne-and-weber-tuning-fork-tests/",
@@ -477,7 +477,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:37.993Z",
     "baseline": "c7fa19ff6aef6ad5db5f98703d63b5625da7cd8b1e63783ace03d8cd12860784",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/surveillance-audiometry/",
@@ -485,7 +485,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:37.235Z",
     "baseline": "84b495abba857b315be4fa430753c5769c1b001e63d9cb57df82744c4f466719",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/taking-an-aural-impression-children-under-5-years-of-age/",
@@ -501,7 +501,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:37.213Z",
     "baseline": "6b751f9bdb6dae22c4d41a282080c05720d28e8f95e6a632c6a38cbdeec16783",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/guidance-documents/tinnitus-in-adults/",
@@ -517,7 +517,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:37.185Z",
     "baseline": "4a25e34fcc2bec25251234af6c9d1067958720856ba00ce1474e3e9286d4e7f2",
-    "review": true
+    "review": false
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2019/10/Vestibular-Rehabilitation.pdf",
@@ -533,7 +533,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.270Z",
     "baseline": "620df1d896606a1195c2453fbb87f325fb0a2899227de3adbbf59dcda5b671e2",
-    "review": false
+    "review": true
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/Current-APD-Management-2.pdf",
@@ -565,7 +565,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.430Z",
     "baseline": "cded6b6f7aa8ecfd69a1f549baf0a568f70e66303ec3661a2fc8e0d4667228c1",
-    "review": false
+    "review": true
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-38-Recommended-Procedure-Vestibular-Assessment-Eye-Movement.pdf",
@@ -573,7 +573,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.854Z",
     "baseline": "9dc9fad83d69d152d8d92edf530b544bcd0f710beabbc98789ab8d42fe416669",
-    "review": false
+    "review": true
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-40-BSA-Recommended-Procedure-CAEP.pdf",
@@ -589,7 +589,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.747Z",
     "baseline": "ac3ed58a04b437acc160f0bb464a0c2256efa0a00e9a29d7f5f7e26b451dcce4",
-    "review": false
+    "review": true
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-52-Practice-Guidance-Common-Principles-of-Rehabilitation-for-Adults-in-Audiology-Services-2016.pdf",
@@ -613,7 +613,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.153Z",
     "baseline": "dc8d273d06397c5e68bc26ec26c5019fc219cc96ca5ab943595c9643e4ccfe82",
-    "review": false
+    "review": true
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-86-Practice-Guidance-Distraction-Test-for-Hearing-Final-copy-August-2018.pdf",
@@ -629,7 +629,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.060Z",
     "baseline": "9a2146795e270528685c2abffc05371c7d5dd782687c0a79587208acb5d2ebed",
-    "review": false
+    "review": true
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/Recommended-procedure-for-the-Caloric-test.pdf",
@@ -637,7 +637,7 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:38.922Z",
     "baseline": "576b63bd7c264a3bd0fab6ff69721f42b7cfc9d7e30b00ad84c80e402b411da6",
-    "review": false
+    "review": true
   },
   {
     "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/REMS-2018.pdf",
@@ -685,6 +685,294 @@
     "label": "BSA",
     "checked": "2026-12-19T19:56:36.927Z",
     "baseline": "95a999521b655759a48d38fa7ecfd03d6b22893e93f9c4b014905c8e4f9d068a",
+    "review": false
+  },
+  {
+    "label": "RNID",
+    "title": "Hearing loss and deafness support",
+    "url": "https://rnid.org.uk/",
+    "checked": "2026-12-19T20:14:58.230Z",
+    "baseline": "36b32de5e3cc3963df0b6720c264ef5d051287b4fa61a4b9ef55d0c5ab896809",
+    "review": false
+  },
+  {
+    "label": "National Deaf Children’s Society",
+    "title": "Support for deaf children and families",
+    "url": "https://www.ndcs.org.uk/",
+    "checked": "2026-12-19T20:14:58.230Z",
+    "baseline": "27b9c6828f9206a9f706746eb606c6d0ed7f4b5cd049b01811976ac5da74dca6",
+    "review": false
+  },
+  {
+    "label": "NSHCS",
+    "title": "Healthcare science training",
+    "url": "https://nshcs.hee.nhs.uk/",
+    "checked": "2026-12-19T20:14:58.229Z",
+    "baseline": "f0027ba546b2afe3ec0b715a81174541c3c1ec784169aa7ccfea88dc7fb01bb3",
+    "review": false
+  },
+  {
+    "label": "Tinnitus UK",
+    "title": "How we can help",
+    "url": "https://tinnitus.org.uk/how-we-can-help-qr/",
+    "checked": "2026-12-19T20:14:58.230Z",
+    "baseline": "ede65361e3fc823e1139dc686db551d39aecb28972c2bdf2b8945afc3d23e178",
+    "review": false
+  },
+  {
+    "label": "UKAS",
+    "title": "IQIPS accreditation overview (PDF)",
+    "url": "https://www.ukas.com/wp-content/uploads/2022/12/UKAS-IQIPS-accreditation.pdf",
+    "checked": "2026-12-19T20:14:58.229Z",
+    "baseline": "6a1ff6628eb0f7170ed5347ad91a8d4ea29ff38970ff3425aea8df10e018b182",
+    "review": false
+  },
+  {
+    "label": "British Deaf Association",
+    "title": "Deaf equality and sign language",
+    "url": "https://bda.org.uk/",
+    "checked": "2026-12-19T20:14:58.230Z",
+    "baseline": "bd9875686c8abbe269159dc2e6afb522b2ed9808e014c72b3a037799ebf1e219",
+    "review": false
+  },
+  {
+    "label": "UK legislation",
+    "title": "Consumer Rights Act 2015 · section 49",
+    "url": "https://www.legislation.gov.uk/ukpga/2015/15/section/49",
+    "checked": "2026-12-19T20:14:58.678Z",
+    "baseline": "26ddbbfc16173ca733c5927e20e685e352d9df466c49959bf93dfc667df6dfe4",
+    "review": false
+  },
+  {
+    "label": "UK legislation",
+    "title": "Consumer Rights Act 2015 · section 9",
+    "url": "https://www.legislation.gov.uk/ukpga/2015/15/section/9",
+    "checked": "2026-12-19T20:14:58.700Z",
+    "baseline": "7d076aaa5ba378a8e3c6e72a81f374d75c8806a04e15b0e50b5308498babe03e",
+    "review": false
+  },
+  {
+    "label": "Rotherham NHS",
+    "title": "Eustachian tube function",
+    "url": "https://www.therotherhamft.nhs.uk/patients-and-visitors/patient-information/etd",
+    "checked": "2026-12-19T20:14:58.230Z",
+    "baseline": "d50b397dbde2a871b49eea2ad478d0ec62bee0e05992366a71b0e0d7ffbdc087",
+    "review": false
+  },
+  {
+    "label": "UK legislation",
+    "title": "Equality Act 2010 · section 39",
+    "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/39",
+    "checked": "2026-12-19T20:14:58.717Z",
+    "baseline": "48dd2bcc6d34126998e916942ba71334b6051556de854d16ab4de77d6c1e81e2",
+    "review": false
+  },
+  {
+    "label": "UK legislation",
+    "title": "Mental Capacity Act 2005 · section 4",
+    "url": "https://www.legislation.gov.uk/ukpga/2005/9/section/4",
+    "checked": "2026-12-19T20:14:58.732Z",
+    "baseline": "a9454f480f7267e45a84ae7d70889bb4879962254994b24515d8f1db02cbc248",
+    "review": false
+  },
+  {
+    "label": "UK legislation",
+    "title": "Mental Capacity Act 2005 · section 3",
+    "url": "https://www.legislation.gov.uk/ukpga/2005/9/section/3",
+    "checked": "2026-12-19T20:14:58.746Z",
+    "baseline": "018cf3f8ee833ee9baacf002a8b7861d1219183271d2d60dcd9824e6591e1844",
+    "review": false
+  },
+  {
+    "label": "NIDCD",
+    "title": "Auditory neuropathy · background",
+    "url": "https://www.nidcd.nih.gov/health/auditory-neuropathy",
+    "checked": "2026-12-19T20:14:58.762Z",
+    "baseline": "b6c34bc3297d857e661bb4a5cd5403333cbfe14588464a0eaf3131e0a0c1f44d",
+    "review": false
+  },
+  {
+    "label": "NIDCD",
+    "title": "Cochlear implants · background",
+    "url": "https://www.nidcd.nih.gov/health/cochlear-implants",
+    "checked": "2026-12-19T20:14:58.846Z",
+    "baseline": "4e0b20ec80d524951935585cc0535662f667ae84b89d634ddb8685e571b023ed",
+    "review": false
+  },
+  {
+    "label": "British Cochlear Implant Group",
+    "title": "Implant professional network",
+    "url": "https://www.bcig.org.uk/",
+    "checked": "2026-12-19T20:14:58.230Z",
+    "baseline": "6a3199ee6f735c9459361ce0b6bb86a66e3888e66faa7b9854140ecd4ac54105",
+    "review": false
+  },
+  {
+    "label": "NIDCD",
+    "title": "Noise and hair cells · background",
+    "url": "https://www.nidcd.nih.gov/health/noise-induced-hearing-loss",
+    "checked": "2026-12-19T20:14:58.929Z",
+    "baseline": "e7d25f002e7f360785ad7f7da72db0eee07be594570d89788d1f9a2b1f069400",
+    "review": false
+  },
+  {
+    "label": "NIDCD",
+    "title": "Hearing aids · background",
+    "url": "https://www.nidcd.nih.gov/health/hearing-aids",
+    "checked": "2026-12-19T20:14:59.014Z",
+    "baseline": "8d8a7192de9fe811a0e79912cad8e7f0edb2fc881b9ca0582d604dec374b0452",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Access to Audiology Services for Adults with Intellectual Disabilities · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-92-Practice-Guidance-Access-to-Audiology-Services-for-Adults-with-Intellectual-Disabilities.pdf",
+    "checked": "2026-12-19T20:14:59.438Z",
+    "baseline": "75b5f56a30f0f55361d87f85e63e9236ddd4d1771471c0cae7da887e870bead5",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Acoustic Considerations for Audiology Clinics · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2025/07/Practice-Guidance-Acoustic-Considerations-update-July-2025.pdf",
+    "checked": "2026-12-19T20:14:59.508Z",
+    "baseline": "ba007d45d523265628c4ee574c36665267d9da2670c994db479922ab393e1423",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Audiological assessment and hearing aid provision for patients with a programmable ventriculo-peritoneal (PVP) shunt · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-94-BSA-Position-Statement-on-Programmable-VP-Shunts-2.pdf",
+    "checked": "2026-12-19T20:15:00.039Z",
+    "baseline": "1bdf2241fd37a8ca7eefe1502aff1dbd8692f2503ddf0f16c05f9524b2c3af74",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Audiological Assessment for Adults with Intellectual Disabilities. · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-90-Practice-Guidance-Audiological-Assessment-for-Adults-with-Intellectual-Disabilities.pdf",
+    "checked": "2026-12-19T20:15:00.107Z",
+    "baseline": "2c4443677f1bc09fe7f17f7deba9d6c14568c97290283ed5fb0e756985ab8358",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Audiological Rehabilitation for Adults with Intellectual Disabilities · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-91-Practice-Guidance-Audiological-Rehabilitation-for-Adults-with-Intellectual-Disabilities.pdf",
+    "checked": "2026-12-19T20:15:00.440Z",
+    "baseline": "35559bf8a95f8f3676dc9f18c107680ee42dae4ec1c309ebd01f369f4150870b",
+    "review": false
+  },
+  {
+    "label": "NCBI Bookshelf",
+    "title": "Auditory pathway · anatomy background",
+    "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK532311/",
+    "checked": "2026-12-19T20:14:59.511Z",
+    "baseline": "641e897ffaecb98e730e571d807f5f6ee5ff7daef9c29e0f8aea167a5b51e475",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Aural Care (Ear Wax Removal) · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2025/09/OD104-93-BSA-Aural-Care-Ear-Wax-Removal-July-2025.pdf",
+    "checked": "2026-12-19T20:15:00.512Z",
+    "baseline": "2e60cbaa5325f304ecc3e39e3bd6db8f2d9be105a4e8c6c36b8394acb9d3931f",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Determination of uncomfortable loudness levels · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-36-Recommeded-Procedure-Unconfortable-Loudness-2.pdf",
+    "checked": "2026-12-19T20:15:00.602Z",
+    "baseline": "70ebbe98f75bf556191eb5503de2c207e79bf69a6317d65d4dee4cba972db11e",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Ear Examination · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-54-BSA-Recommended-Procedure-Ear-Examiniation-February-2022.pdf",
+    "checked": "2026-12-19T20:15:00.668Z",
+    "baseline": "f3fa4f116bdd65f5c761df98f6cc52126367e2a5a7232e0beae50b3b3e79d177",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Fitting of combination hearing aids for subjects with tinnitus · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2020/10/Fitting-of-combination-hearing-aids-for-subjects-with-tinnitus.pdf",
+    "checked": "2026-12-19T20:15:00.798Z",
+    "baseline": "dd28ed73e4b83e9c3c5966fd1fe65cfa5793cc6b2c12598ce19d58990b31a21e",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Guidelines for the Early Audiological Assessment and Management of Babies Referred from the Newborn Hearing Screening Programme · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2022/10/OD104-98-BSA-Practice-Guidance-Early-Assessment-Management.pdf",
+    "checked": "2026-12-19T20:15:00.872Z",
+    "baseline": "24013359e74368e2d3be51a5f893af111e854d51d8882069b2c5414dc0eb4d19",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Guiding Principles for Person-Centred Care in Adult Hearing Rehabilitation · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2025/04/Guiding-Principles-of-Person-Centred-Care-in-Adult-Hearing-Rehabilitation.pdf",
+    "checked": "2026-12-19T20:15:01.048Z",
+    "baseline": "4f653f0340c784333a0b28a332bf57975d4f6c04bec723b139c83d33dd7f91f3",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Principles and Application of Clinical Peer Review in Audiology · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2026/05/BSA-Practice-Guidance-Principles-of-Peer-Review-in-Audiology-May-2026.pdf",
+    "checked": "2026-12-19T20:15:01.088Z",
+    "baseline": "c2a627105d040122b1630fb793496a8072dab3226f936f844c9d0785bce5415b",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Rinne and Weber tuning fork tests · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-51-BSA-Recommended-Procedure-Rinne-Weber-Tuning-Fork-Tests-February-2022.pdf",
+    "checked": "2026-12-19T20:15:01.165Z",
+    "baseline": "1e83f4e77c24c2b6c31a03a340062a3015e72945918de3204d0d56f589e3502c",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Surveillance Audiometry · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-65-Surveillance-Audiometry.pdf",
+    "checked": "2026-12-19T20:15:01.209Z",
+    "baseline": "9917bf5ca82b5ca76659491791b2aa45b59e52f6837b7708b4b9c162927318e4",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Taking an aural impression: children under 5 years of age · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-97-BSA-Recommended-Procedure-Aural-Impression-taking-children-under-5-years-Final.pdf",
+    "checked": "2026-12-19T20:15:01.420Z",
+    "baseline": "a9df652385903a3e967bda3b81ff346bb8282b3f9ab3b71a6cbe0e5d0fe9af93",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Taking an Aural Impression · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2024/08/OD104-33-Taking-an-Aural-Impression.pdf",
+    "checked": "2026-12-19T20:15:01.470Z",
+    "baseline": "29f0d87b1da8208a070774ad532d960626feb7696bba66c716b694406e3bcc74",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Tinnitus in Adults · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-95-BSA-practice-guidance-Tinnitus-in-adults-Publication-Nov-2021-1.pdf",
+    "checked": "2026-12-19T20:15:01.618Z",
+    "baseline": "e19becb1fee8d5144e107401e4a1ccc27c8a3ebc7a2fb9523d6b7e9b1bb8021c",
+    "review": false
+  },
+  {
+    "label": "BSA",
+    "title": "Visual Reinforcement Audiometry · linked PDF",
+    "url": "https://www.thebsa.org.uk/wp-content/uploads/2025/09/OD104-37-BSA-RP-Visual-Reinforcement-Audiometry-v1.2-June-2025-.pdf",
+    "checked": "2026-12-19T20:15:01.698Z",
+    "baseline": "b009a823300036f2ce395220c23e47dbfdabffb4f7733f51b6ec2133bbec63fa",
     "review": false
   }
 ]

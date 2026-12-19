@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" role="img" aria-labelledby="title desc">
+<title id="title">Middle ear ventilation</title><desc id="desc">The tube slopes from the middle ear towards the nasopharynx.</desc>
+<defs>
+<linearGradient id="bone" x2="0" y2="1"><stop stop-color="#fff3ce"/><stop offset="1" stop-color="#e4ac71"/></linearGradient>
+<linearGradient id="blue" x2=".5" y2="1"><stop stop-color="#cff7ee"/><stop offset="1" stop-color="#63bbb8"/></linearGradient>
+<linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#ffe4c9"/><stop offset="1" stop-color="#f6a790"/></linearGradient>
+</defs>
+<rect width="820" height="460" rx="18" fill="#f4fafb"/>
+<g stroke="#23455c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path fill="url(#skin)" d="M80 113H245Q348 64 355 191L590 311V175Q645 115 730 155V227H656V398H586V363L312 231Q276 261 236 226H80Z"/>
+<path fill="url(#blue)" d="M80 140H250Q323 94 325 200L608 337L596 347L294 212Q268 228 240 200H80"/>
+<path d="M250 140L240 200M617 390V207Q617 171 730 188" stroke-width="8"/></g>
+<g font-family="Arial,sans-serif" font-size="19" font-weight="600" fill="#15354c">
+<path d="M124 69 V115 L146 170" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="146" cy="170" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="124" y="60" text-anchor="middle">Ear canal</text><path d="M302 57 V107 L284 166" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="284" cy="166" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="302" y="48" text-anchor="middle">Middle ear</text><path d="M177 316 V254.5 L245 172" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="245" cy="172" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="177" y="337" text-anchor="middle">Drum</text><path d="M479 126 V198.5 L474 280" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="474" cy="280" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="479" y="117" text-anchor="middle">Auditory tube</text><path d="M718 376 V366.5 L619 336" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="619" cy="336" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="718" y="397" text-anchor="middle">Upper throat</text>
+</g></svg>

@@ -1,3 +1,11 @@
+# Audiology review • 19 December 2026
+
+Phase 6 compared 47 previous flags with the teaching points. See content/december.js and /#checks for each decision, original link and linked document. 37 checks closed within that scope. The ICO review and nine BSA document checks remain open, including the two edition discrepancies. Seven additional procedures have passed printed review dates. Keep all 17 editorial flags until publisher confirmation or a reviewed replacement. A review deadline alone does not establish withdrawal.
+
+The manual scan reached 122 URLs. Automated differences remain separate from editorial findings. The 20 specialist lessons and 20 case discussions use the same worked examples. Core progress remains out of 20. The ten-page atlas uses simplified teaching diagrams. No independent clinical sign-off is implied.
+
+Local checks covered 234 routes at two widths, automated accessibility on selected pages, the 40 public lessons and search. Form tests intercepted submissions locally.
+
 # Audiology review • 17 December 2026
 
 Version 0.4.1 is a local learning preview. This targeted editorial review compares teaching points with source material. Independent clinical sign-off remains outstanding. Hashes identify files and cannot establish which wording changed.

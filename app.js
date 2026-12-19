@@ -41,6 +41,9 @@ const groups = {
   ],
   "Clinical learning": [
     ["modules", "Core modules", "book"],
+    ["specialist", "Specialist modules", "book"],
+    ["theory", "Theory into practice", "path"],
+    ["bodies", "Professional bodies", "case"],
     ["anatomy", "Anatomy atlas", "wave"],
     ["law", "Legislation", "book"],
     ["bsa", "BSA procedures", "list"],
@@ -62,6 +65,7 @@ const groups = {
   Library: [
     ["downloads", "Downloads", "folder"],
     ["watch", "Source monitor", "check"],
+    ["checks", "Source checks", "list"],
     ["sources", "Source library", "folder"],
     ["about", "About Us", "info"],
     ["contact", "Contact Us", "info"],
@@ -433,13 +437,13 @@ function home() {
     tile(
       "anatomy",
       "Anatomy atlas",
-      "5 labelled diagrams with study questions.",
+      "10 labelled diagrams with study questions.",
       "wave",
     ) +
     tile(
       "law",
       "Legislation",
-      "7 legal topics with clinical examples.",
+      "11 legal topics with clinical examples.",
       "book",
     ) +
     tile(
@@ -453,7 +457,7 @@ function home() {
     item(
       "standards",
       "Standards and guidance",
-      "16 topics · HCPC, BSA, NICE, NHS and professional practice",
+      "20 topics · HCPC, BSA, NICE, NHS and professional practice",
       icon("case"),
     ) +
     item(
@@ -462,7 +466,32 @@ function home() {
       "500 terms · Search by keyword or module",
       icon("book"),
     ) +
+    heading("Further study") +
+    item(
+      "specialist",
+      "20 specialist modules",
+      "From masking to ethical dispensing",
+      icon("book"),
+    ) +
+    item(
+      "theory",
+      "Theory into practice",
+      "Work through 20 fictional cases",
+      icon("path"),
+    ) +
+    item(
+      "bodies",
+      "Professional bodies and guidance",
+      "Explore 17 organisations",
+      icon("case"),
+    ) +
     heading("Guidance watch") +
+    item(
+      "checks",
+      "December source review",
+      "47 checks · 10 require follow-up",
+      icon("list"),
+    ) +
     item(
       "p0",
       "Tympanometry and acoustic reflex thresholds",
@@ -471,7 +500,7 @@ function home() {
     item(
       "sources",
       "Review the evidence",
-      "Selected clinical and source checks 17 December 2026 · Independent clinical review pending",
+      "Selected clinical and source checks 19 December 2026 · Independent clinical review pending",
     )
   );
 }
@@ -495,6 +524,7 @@ function moduleView(n) {
     panel("Key ideas", "<p>" + lesson + "</p>") +
     panel(aim, "<p>" + explanation + "</p>") +
     clinical(n) +
+    chapters.map((r, i) => (r[1] === n ? chapterLink(i) : "")).join("") +
     '<div class="notice"><strong>Recording exercise</strong><br>' +
     exercise +
     "</div>" +
@@ -550,7 +580,7 @@ function procedure(i) {
     '<div class="reader">' +
     title(
       esc(t),
-      "BSA listing year · " + y + " · Link checked 17 December 2026",
+      "BSA listing year · " + y + " · Link checked 19 December 2026",
       "Recommended procedure · Guided reading",
     ) +
     '<div class="flex">' +
@@ -568,6 +598,7 @@ function procedure(i) {
       "<p>" + read + "</p><strong>" + note + "</strong>",
     ) +
     panel("Practice example", "<p>" + example + "</p>") +
+    procedureExtra(i, url) +
     btn("cards-" + n, "Related flashcards") +
     " " +
     btn("cases-" + n, "Case discussions") +
@@ -602,7 +633,9 @@ function finder(q = "") {
           " " +
           procedureNotes[i][1] +
           " " +
-          companions[i].join(" "),
+          companions[i].join(" ") +
+          " " +
+          procedureStudy[i].join(" "),
       )
         ? proc(i)
         : "",
@@ -633,7 +666,9 @@ function finder(q = "") {
           )
           .join("")
       : "") +
-      (text ? learningMatches(match) + termMatches(text, 8) : "") +
+      (text
+        ? phaseMatches(match) + learningMatches(match) + termMatches(text, 8)
+        : "") +
       (text
         ? cases
             .map(([id, body], i) =>
@@ -905,6 +940,8 @@ function view(id) {
     return procedure(+id.slice(1));
   const [mode, v] = id.split("-"),
     n = +v;
+  if (["specialist", "theory", "bodies", "checks"].includes(mode))
+    return phaseView(mode, n);
   if (mode === "routes") return routePage(n);
   if (mode === "cards" || mode === "cases")
     return practice(mode, topics[n - 1] ? n : mode === "cases" ? 1 : 0);
@@ -982,7 +1019,7 @@ function view(id) {
       return (
         title(
           "BSA procedures",
-          "18 guided reading pages. Dates reflect the British Society of Audiology index checked on 17 December 2026. An older listing may still be current. Check amendments in the original document.",
+          "18 guided reading pages. Dates reflect the British Society of Audiology index checked on 19 December 2026. An older listing may still be current. Check amendments in the original document.",
         ) +
         btn("practice", "BSA Practice Guidance") +
         refs("bsa guide") +
@@ -990,14 +1027,15 @@ function view(id) {
       );
     case "sources":
       return (
+        btn("checks", "47 December source checks") +
         btn("watch", "Automated source checks") +
         title(
           "Source library",
-          "49 professional and background links plus 18 BSA procedures and 21 practice guidance entries. Two documents appear in both collections. Follow the original links for current versions.",
+          "85 professional and background links plus 18 BSA procedures and 21 practice guidance entries. Two documents appear in both collections. Follow the original links for current versions.",
         ) +
         panel(
-          "17 December 2026 · Link check",
-          "<p>86 distinct links checked. Review notes below cover the 21 original flags and three further pages. Link checks alone cannot establish clinical accuracy.</p>",
+          "19 December 2026 · Link check",
+          "<p>122 distinct links reached. The December log covers 47 flagged pages. Earlier notes below cover the 21 original flags and three further pages. Link checks alone cannot establish clinical accuracy.</p>",
         ) +
         btn("practice", "Practice Guidance library") +
         reviewNotes() +
@@ -1016,7 +1054,7 @@ function view(id) {
       return (
         title(
           "Professional standards",
-          "Sixteen guided topics for UK practice. England service examples are labelled in the linked sources. Check the original standards and local procedures.",
+          "Twenty guided topics for UK practice. England service examples are labelled in the linked sources. Check the original standards and local procedures.",
         ) +
         btn("law", "Explore legislation") +
         [...professional, ...guidance]
@@ -1082,7 +1120,7 @@ function view(id) {
         '<div class="reader">' +
         title(
           "Privacy Policy",
-          "Updated 19 December 2026 · Daily Mindset Moments CIC",
+          "Updated 17 December 2026 · Daily Mindset Moments CIC",
         ) +
         panel(
           "Who handles your information",
@@ -1124,7 +1162,7 @@ function view(id) {
         '<div class="reader">' +
         title(
           "Terms of Service",
-          "Updated 19 December 2026 · Daily Mindset Moments CIC",
+          "Updated 17 December 2026 · Daily Mindset Moments CIC",
         ) +
         panel(
           "Using the resource",

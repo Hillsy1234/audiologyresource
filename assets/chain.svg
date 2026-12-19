@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" role="img" aria-labelledby="title desc">
+<title id="title">Ossicular chain</title><desc id="desc">The malleus, incus and stapes transmit vibration.</desc>
+<defs>
+<linearGradient id="bone" x2="0" y2="1"><stop stop-color="#fff3ce"/><stop offset="1" stop-color="#e4ac71"/></linearGradient>
+<linearGradient id="blue" x2=".5" y2="1"><stop stop-color="#cff7ee"/><stop offset="1" stop-color="#63bbb8"/></linearGradient>
+<linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#ffe4c9"/><stop offset="1" stop-color="#f6a790"/></linearGradient>
+</defs>
+<rect width="820" height="460" rx="18" fill="#f4fafb"/>
+<g stroke="#23455c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path fill="url(#skin)" d="M151 96Q221 180 180 360Q255 270 151 96"/>
+<path fill="url(#bone)" d="M202 295L229 176C172 110 277 73 310 131L292 171L257 184L218 304Z"/>
+<path fill="url(#bone)" d="M310 131Q342 90 393 146L444 141L389 174L425 261H451V277L404 281L346 183L292 171Z"/>
+<path fill="url(#blue)" d="M598 115Q735 157 691 334L598 361Z"/>
+<path fill="url(#bone)" fill-rule="evenodd" d="M449 256Q514 186 585 194V344Q510 350 449 283ZM478 269Q521 222 568 218V320Q516 312 478 269Z"/>
+<ellipse cx="596" cy="269" rx="13" ry="91" fill="url(#skin)"/></g>
+<g font-family="Arial,sans-serif" font-size="19" font-weight="600" fill="#15354c">
+<path d="M98 369 V329 L193 268" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="193" cy="268" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="98" y="390" text-anchor="middle">Eardrum</text><path d="M212 63 V98 L257 142" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="257" cy="142" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="212" y="54" text-anchor="middle">Malleus</text><path d="M385 63 V101.5 L349 149" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="349" cy="149" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="385" y="54" text-anchor="middle">Incus</text><path d="M486 395 V367 L511 318" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="511" cy="318" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="486" y="416" text-anchor="middle">Stapes</text><path d="M666 84 V155.5 L596 236" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="596" cy="236" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="666" y="75" text-anchor="middle">Footplate</text>
+</g></svg>

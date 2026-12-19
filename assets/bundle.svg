@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" role="img" aria-labelledby="title desc">
+<title id="title">Inner hair cell</title><desc id="desc">Stereocilia at the top of a hair cell and a synapse at the base.</desc>
+<defs>
+<linearGradient id="bone" x2="0" y2="1"><stop stop-color="#fff3ce"/><stop offset="1" stop-color="#e4ac71"/></linearGradient>
+<linearGradient id="blue" x2=".5" y2="1"><stop stop-color="#cff7ee"/><stop offset="1" stop-color="#63bbb8"/></linearGradient>
+<linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#ffe4c9"/><stop offset="1" stop-color="#f6a790"/></linearGradient>
+</defs>
+<rect width="820" height="460" rx="18" fill="#f4fafb"/>
+<g stroke="#23455c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M313 157H503Q520 222 477 294C428 377 268 314 313 157Z" fill="url(#skin)"/>
+<path stroke-width="13" stroke="#18746f" d="M335 151l22 -29"/><path stroke-width="13" stroke="#18746f" d="M358 151l22 -39"/><path stroke-width="13" stroke="#18746f" d="M381 151l22 -49"/><path stroke-width="13" stroke="#18746f" d="M404 151l22 -59"/><path stroke-width="13" stroke="#18746f" d="M427 151l22 -69"/><path stroke-width="13" stroke="#18746f" d="M450 151l22 -79"/><path stroke-width="13" stroke="#18746f" d="M473 151l22 -89"/>
+<ellipse cx="393" cy="228" rx="39" ry="32" fill="url(#bone)"/>
+<path fill="url(#blue)" d="M354 334Q405 358 453 328Q460 364 419 379L430 437H391L382 377Q349 368 354 334Z"/>
+<path d="M385 314h37M392 329h1m11 3h1m9 -3h1" stroke-width="7"/></g>
+<g font-family="Arial,sans-serif" font-size="19" font-weight="600" fill="#15354c">
+<path d="M182 83 V97.5 L383 121" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="383" cy="121" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="182" y="74" text-anchor="middle">Stereocilia</text><path d="M641 153 V171 L469 198" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="469" cy="198" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="641" y="144" text-anchor="middle">Inner hair cell</text><path d="M187 225 V236.5 L386 227" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="386" cy="227" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="187" y="246" text-anchor="middle">Nucleus</text><path d="M207 368 V359 L393 329" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="393" cy="329" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="207" y="389" text-anchor="middle">Synapse</text><path d="M618 386 V402 L409 397" stroke="#33536b" stroke-width="1.6" fill="none"/><circle cx="409" cy="397" r="4" fill="#143b56" stroke="white" stroke-width="1.5"/><text x="618" y="407" text-anchor="middle">Nerve fibre</text>
+</g></svg>

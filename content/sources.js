@@ -320,3 +320,178 @@ Object.assign(sources, {
 
 const checkedSources =
   "had screen cs capacity scope devices cpd equality candour services adultcare conduct yellow childlaw capacitylaw privacy ear balance healthdata ahcs cochlea consumer bshaa mediation";
+
+Object.assign(sources, {
+  school: ["NSHCS", "Healthcare science training", "https://nshcs.hee.nhs.uk/"],
+  iqips: [
+    "UKAS",
+    "IQIPS accreditation overview (PDF)",
+    "https://www.ukas.com/wp-content/uploads/2022/12/UKAS-IQIPS-accreditation.pdf",
+  ],
+  rnid: ["RNID", "Hearing loss and deafness support", "https://rnid.org.uk/"],
+  ndcs: [
+    "National Deaf Children’s Society",
+    "Support for deaf children and families",
+    "https://www.ndcs.org.uk/",
+  ],
+  tUK: [
+    "Tinnitus UK",
+    "How we can help",
+    "https://tinnitus.org.uk/how-we-can-help-qr/",
+  ],
+  bda: [
+    "British Deaf Association",
+    "Deaf equality and sign language",
+    "https://bda.org.uk/",
+  ],
+  bcig: [
+    "British Cochlear Implant Group",
+    "Implant professional network",
+    "https://www.bcig.org.uk/",
+  ],
+  cra49: [
+    "UK legislation",
+    "Consumer Rights Act 2015 · section 49",
+    "https://www.legislation.gov.uk/ukpga/2015/15/section/49",
+  ],
+  cra9: [
+    "UK legislation",
+    "Consumer Rights Act 2015 · section 9",
+    "https://www.legislation.gov.uk/ukpga/2015/15/section/9",
+  ],
+  jobadjust: [
+    "UK legislation",
+    "Equality Act 2010 · section 39",
+    "https://www.legislation.gov.uk/ukpga/2010/15/section/39",
+  ],
+  bestinterests: [
+    "UK legislation",
+    "Mental Capacity Act 2005 · section 4",
+    "https://www.legislation.gov.uk/ukpga/2005/9/section/4",
+  ],
+  capacitytest: [
+    "UK legislation",
+    "Mental Capacity Act 2005 · section 3",
+    "https://www.legislation.gov.uk/ukpga/2005/9/section/3",
+  ],
+  neural: [
+    "NCBI Bookshelf",
+    "Auditory pathway · anatomy background",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK532311/",
+  ],
+  neuropathy: [
+    "NIDCD",
+    "Auditory neuropathy · background",
+    "https://www.nidcd.nih.gov/health/auditory-neuropathy",
+  ],
+  implant: [
+    "NIDCD",
+    "Cochlear implants · background",
+    "https://www.nidcd.nih.gov/health/cochlear-implants",
+  ],
+  hearingnoise: [
+    "NIDCD",
+    "Noise and hair cells · background",
+    "https://www.nidcd.nih.gov/health/noise-induced-hearing-loss",
+  ],
+  aidparts: [
+    "NIDCD",
+    "Hearing aids · background",
+    "https://www.nidcd.nih.gov/health/hearing-aids",
+  ],
+  etube: [
+    "Rotherham NHS",
+    "Eustachian tube function",
+    "https://www.therotherhamft.nhs.uk/patients-and-visitors/patient-information/etd",
+  ],
+  reading29: [
+    "BSA",
+    "Access to Audiology Services for Adults with Intellectual Disabilities · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-92-Practice-Guidance-Access-to-Audiology-Services-for-Adults-with-Intellectual-Disabilities.pdf",
+  ],
+  reading30: [
+    "BSA",
+    "Acoustic Considerations for Audiology Clinics · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2025/07/Practice-Guidance-Acoustic-Considerations-update-July-2025.pdf",
+  ],
+  reading31: [
+    "BSA",
+    "Audiological assessment and hearing aid provision for patients with a programmable ventriculo-peritoneal (PVP) shunt · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-94-BSA-Position-Statement-on-Programmable-VP-Shunts-2.pdf",
+  ],
+  reading32: [
+    "BSA",
+    "Audiological Assessment for Adults with Intellectual Disabilities. · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-90-Practice-Guidance-Audiological-Assessment-for-Adults-with-Intellectual-Disabilities.pdf",
+  ],
+  reading33: [
+    "BSA",
+    "Audiological Rehabilitation for Adults with Intellectual Disabilities · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-91-Practice-Guidance-Audiological-Rehabilitation-for-Adults-with-Intellectual-Disabilities.pdf",
+  ],
+  reading34: [
+    "BSA",
+    "Aural Care (Ear Wax Removal) · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2025/09/OD104-93-BSA-Aural-Care-Ear-Wax-Removal-July-2025.pdf",
+  ],
+  reading35: [
+    "BSA",
+    "Determination of uncomfortable loudness levels · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-36-Recommeded-Procedure-Unconfortable-Loudness-2.pdf",
+  ],
+  reading36: [
+    "BSA",
+    "Ear Examination · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-54-BSA-Recommended-Procedure-Ear-Examiniation-February-2022.pdf",
+  ],
+  reading37: [
+    "BSA",
+    "Fitting of combination hearing aids for subjects with tinnitus · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2020/10/Fitting-of-combination-hearing-aids-for-subjects-with-tinnitus.pdf",
+  ],
+  reading38: [
+    "BSA",
+    "Guidelines for the Early Audiological Assessment and Management of Babies Referred from the Newborn Hearing Screening Programme · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2022/10/OD104-98-BSA-Practice-Guidance-Early-Assessment-Management.pdf",
+  ],
+  reading39: [
+    "BSA",
+    "Guiding Principles for Person-Centred Care in Adult Hearing Rehabilitation · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2025/04/Guiding-Principles-of-Person-Centred-Care-in-Adult-Hearing-Rehabilitation.pdf",
+  ],
+  reading40: [
+    "BSA",
+    "Principles and Application of Clinical Peer Review in Audiology · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2026/05/BSA-Practice-Guidance-Principles-of-Peer-Review-in-Audiology-May-2026.pdf",
+  ],
+  reading41: [
+    "BSA",
+    "Rinne and Weber tuning fork tests · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-51-BSA-Recommended-Procedure-Rinne-Weber-Tuning-Fork-Tests-February-2022.pdf",
+  ],
+  reading42: [
+    "BSA",
+    "Surveillance Audiometry · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-65-Surveillance-Audiometry.pdf",
+  ],
+  reading43: [
+    "BSA",
+    "Taking an aural impression: children under 5 years of age · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-97-BSA-Recommended-Procedure-Aural-Impression-taking-children-under-5-years-Final.pdf",
+  ],
+  reading44: [
+    "BSA",
+    "Taking an Aural Impression · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2024/08/OD104-33-Taking-an-Aural-Impression.pdf",
+  ],
+  reading45: [
+    "BSA",
+    "Tinnitus in Adults · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-95-BSA-practice-guidance-Tinnitus-in-adults-Publication-Nov-2021-1.pdf",
+  ],
+  reading46: [
+    "BSA",
+    "Visual Reinforcement Audiometry · linked PDF",
+    "https://www.thebsa.org.uk/wp-content/uploads/2025/09/OD104-37-BSA-RP-Visual-Reinforcement-Audiometry-v1.2-June-2025-.pdf",
+  ],
+});

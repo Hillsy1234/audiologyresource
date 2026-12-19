@@ -17,7 +17,7 @@ export async function inspect(row, timeout = 11000) {
   try {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(timeout),
-      headers: { "user-agent": "AudiologyResource/0.5 editorial link check" },
+      headers: { "user-agent": "AudiologyResource/0.6 editorial link check" },
     });
     if (res.status !== 200) throw Error("HTTP " + res.status);
     const pdf = /\.pdf$/i.test(url),
@@ -50,7 +50,7 @@ export async function inspect(row, timeout = 11000) {
     };
   }
 }
-// Spread each publisher across the day. At most four requests run in one hourly slot.
+// Spread each publisher across the day. At most six requests run in one hourly slot.
 export function batch(rows, hour) {
   const hosts = Map.groupBy(rows, (r) => new URL(r.url).hostname);
   return [...hosts.values()]

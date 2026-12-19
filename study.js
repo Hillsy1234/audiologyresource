@@ -331,7 +331,7 @@ function downloads() {
       [
         "anatomy-atlas",
         "Anatomy atlas",
-        "Five labelled diagrams with explanations and reflection prompts.",
+        "Ten labelled diagrams with explanations and reflection prompts.",
         "anatomy",
       ],
       [
@@ -635,7 +635,8 @@ function sourceWatch() {
       "Automated checks compare page text or PDF files. A difference can be a website edit. Only editorial review can establish a change in guidance.",
     ) +
     '<div id="watch" role="status">Loading the latest checks…</div>' +
-    btn("sources", "Editorial review notes")
+    btn("checks", "Editorial follow-up") +
+    btn("sources", "Source library")
   );
 }
 async function loadWatch() {
@@ -657,7 +658,7 @@ async function loadWatch() {
       esc(r.label) +
       " · " +
       esc(r.status) +
-      (r.review ? " · Earlier file change awaiting review" : "") +
+      (r.review ? " · Editorial follow-up needed" : "") +
       "<br><small>" +
       esc(new Date(r.checked).toUTCString()) +
       "</small></div></div>";

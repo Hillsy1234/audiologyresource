@@ -15,8 +15,16 @@ const data = [
   "content/catalogue.js",
   "content/review.js",
   "content/osce.js",
+  "content/specialist.js",
+  "content/december.js",
+  "content/phase6.js",
 ];
 const {
+  chapters,
+  principles,
+  procedureStudy,
+  bodies,
+  decemberChecks,
   lessons,
   checkedSources,
   additions,
@@ -41,7 +49,7 @@ const {
   deepDive,
 } = vm.runInNewContext(
   data.map((p) => readFileSync(p, "utf8")).join("\n") +
-    ";({lessons,checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
+    ";({chapters,principles,procedureStudy,bodies,decemberChecks,lessons,checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
 );
 assert.equal(topics.length, 20);
 assert.equal(procedures.length, 18);
@@ -74,11 +82,11 @@ for (let n = 1; n <= 20; n++) {
   );
 }
 for (const row of [...terms, ...deck, ...cases]) assert(row.every(Boolean));
-assert.equal(law.length, 7);
+assert.equal(law.length, 11);
 assert.equal(stations.length, 25);
 assert.equal(deepDive.length, 20);
-assert.equal(anatomy.length, 5);
-assert.equal(professional.length, 7);
+assert.equal(anatomy.length, 10);
+assert.equal(professional.length, 11);
 assert.equal(Object.keys(review).length, 24);
 assert.deepEqual(Object.keys(review).sort(), checkedSources.split(" ").sort());
 for (const key of Object.keys(review)) assert(sources[key]);
@@ -105,7 +113,7 @@ for (const [id, task] of readingTasks) assert(topics[id - 1] && task);
 for (const [name, year, url] of practiceDocs)
   assert(name && year && new URL(url).protocol === "https:");
 assert.equal(readingTasks.length, practiceDocs.length);
-assert.equal(new Set([...urls, ...practiceDocs.map((r) => r[2])]).size, 86);
+assert.equal(new Set([...urls, ...practiceDocs.map((r) => r[2])]).size, 122);
 assert.equal(new Set(additions.flat().map((r) => r[2])).size, 200);
 assert.equal(new Set(terms.map(([t]) => t.toLowerCase())).size, 500);
 for (const [i, group] of additions.entries()) {
@@ -126,6 +134,7 @@ for (const path of [
   "learning.js",
   "extension.js",
   "study.js",
+  "phase6.js",
   ...anatomy.map(([name]) => "assets/" + name + ".svg"),
 ]) {
   const content = readFileSync(path, "utf8");
@@ -147,12 +156,37 @@ for (const path of [
   copyFileSync(path, "dist/" + path);
 }
 console.log(
-  "Validated 20 modules, 18 procedure companions and " +
+  "Validated 20 core and 20 specialist modules, 18 procedure companions and " +
     new Set([...urls, ...practiceDocs.map((r) => r[2])]).size +
     " sources. Static preview in dist.",
 );
 import { publish } from "./publish.mjs";
+assert.equal(chapters.length, 20);
+assert.equal(principles.length, chapters.length);
+assert.equal(bodies.length, 17);
+assert.equal(procedureStudy.length, procedures.length);
+for (const r of procedureStudy) assert(r.length === 6 && r.every(Boolean));
+for (const [, n, , , , , keys, p, s] of chapters)
+  assert(
+    topics[n - 1] &&
+      stations[s - 1] &&
+      (p === null || procedures[p]) &&
+      keys.split(" ").every((k) => sources[k]),
+  );
+for (const [, , , k] of bodies)
+  assert(k.split(" ").every((key) => sources[key]));
+const registry = JSON.parse(readFileSync("tools/registry.json", "utf8"));
+assert.equal(new Set(decemberChecks.map((r) => r[1])).size, 47);
+assert.equal(decemberChecks.filter((r) => r[3]).length, 10);
+for (const [, url, note, pending, pdf] of decemberChecks)
+  assert(
+    note &&
+      registry.find((r) => r.url === url)?.review === pending &&
+      (!pdf || urls.includes(pdf)),
+  );
+for (const [,,url] of procedures.slice(11)) assert(registry.find(r=>r.url===url)?.review);
 publish({
+  chapters,
   topics,
   lessons,
   deepDive,

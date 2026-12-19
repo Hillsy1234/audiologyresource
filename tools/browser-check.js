@@ -133,9 +133,12 @@ async (page) => {
       ["osce", 25],
       ["practice", 21],
       ["pathways", 11],
-      ["law", 7],
+      ["law", 11],
+      ["specialist", 20],
+      ["theory", 20],
+      ["bodies", 17],
       ["routes", 10],
-      ["anatomy", 5],
+      ["anatomy", 10],
     ].flatMap(([prefix, size]) =>
       Array.from({ length: size }, (_, i) => prefix + "-" + (i + 1)),
     ),
@@ -185,12 +188,27 @@ async (page) => {
       if (/^p\d/.test(id))
         assert(
           (await page
+            .locator("main summary")
+            .filter({ hasText: "Viva" })
+            .count()) === 1,
+          id + " viva",
+        );
+      if (/^p\d/.test(id))
+        assert(
+          (await page
             .locator('main .flex a[href^="https://www.thebsa.org.uk/"]')
             .count()) >= 1,
           id + " document",
         );
     }
   }
+  await go("checks");
+  assert(
+    (await page.locator("main details").count()) === 47,
+    "December checks",
+  );
+  await go("bodies");
+  assert((await page.locator("main details").count()) === 17, "bodies");
   await go("sources");
   assert((await page.locator("main details").count()) === 24, "source checks");
   assert(
@@ -212,7 +230,7 @@ async (page) => {
     "BSA terminology",
   );
   await go("law");
-  assert((await page.locator("main details").count()) === 7, "law");
+  assert((await page.locator("main details").count()) === 11, "law");
   await go("exam");
   const result = await page.evaluate(() => {
     document.querySelector('[data-paper="all"]').click();
@@ -254,7 +272,7 @@ async (page) => {
     "term query",
   );
   await go("standards");
-  assert((await page.locator("main details").count()) === 16, "standards");
+  assert((await page.locator("main details").count()) === 20, "standards");
   await go("cases-1");
   const seen = new Set();
   for (let i = 1; i <= 75; i++) {

@@ -4,7 +4,7 @@ async (page) => {
   const links = await page
     .locator("[data-index]")
     .evaluateAll((links) => links.map((a) => a.href));
-  if (links.length !== 20) throw Error("missing lessons");
+  if (links.length !== 40) throw Error("missing lessons");
   await page.locator("#index-search").fill("masking");
   if (!(await page.locator("[data-index]:visible").count()))
     throw Error("no search result");
@@ -25,5 +25,5 @@ async (page) => {
     )
       throw Error(url);
   }
-  return "20 lesson pages and search passed";
+  return "40 lesson pages and search passed";
 }

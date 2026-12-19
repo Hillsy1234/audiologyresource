@@ -103,3 +103,83 @@ draw(
     ["Cochlea", 646, 408, 643, 324],
   ],
 );
+draw(
+  "tube",
+  "Middle ear ventilation",
+  "The tube slopes from the middle ear towards the nasopharynx.",
+  `<path fill="url(#skin)" d="M80 113H245Q348 64 355 191L590 311V175Q645 115 730 155V227H656V398H586V363L312 231Q276 261 236 226H80Z"/>
+<path fill="url(#blue)" d="M80 140H250Q323 94 325 200L608 337L596 347L294 212Q268 228 240 200H80"/>
+<path d="M250 140L240 200M617 390V207Q617 171 730 188" stroke-width="8"/>`,
+  [
+    ["Ear canal", 124, 60, 146, 170],
+    ["Middle ear", 302, 48, 284, 166],
+    ["Drum", 177, 337, 245, 172],
+    ["Auditory tube", 479, 117, 474, 280],
+    ["Upper throat", 718, 397, 619, 336],
+  ],
+);
+draw(
+  "chain",
+  "Ossicular chain",
+  "The malleus, incus and stapes transmit vibration.",
+  `<path fill="url(#skin)" d="M151 96Q221 180 180 360Q255 270 151 96"/>
+<path fill="url(#bone)" d="M202 295L229 176C172 110 277 73 310 131L292 171L257 184L218 304Z"/>
+<path fill="url(#bone)" d="M310 131Q342 90 393 146L444 141L389 174L425 261H451V277L404 281L346 183L292 171Z"/>
+<path fill="url(#blue)" d="M598 115Q735 157 691 334L598 361Z"/>
+<path fill="url(#bone)" fill-rule="evenodd" d="M449 256Q514 186 585 194V344Q510 350 449 283ZM478 269Q521 222 568 218V320Q516 312 478 269Z"/>
+<ellipse cx="596" cy="269" rx="13" ry="91" fill="url(#skin)"/>`,
+  [
+    ["Eardrum", 98, 390, 193, 268],
+    ["Malleus", 212, 54, 257, 142],
+    ["Incus", 385, 54, 349, 149],
+    ["Stapes", 486, 416, 511, 318],
+    ["Footplate", 666, 75, 596, 236],
+  ],
+);
+draw(
+  "place",
+  "Frequency map",
+  "An unrolled basilar membrane from base to apex.",
+  `<path d="M95 208Q462 205 724 118V342Q462 255 95 252Z" fill="url(#blue)"/>
+<path d="M95 230H724" stroke-dasharray="5 8"/>
+${[175, 382, 616].map((x, i) => '<path d="M' + (x - 66) + ' 230q30 0 42 -25t24 -48q10 0 22 48t44 25" stroke="' + ["#994720", "#135371", "#176853"][i] + '" stroke-width="6"/>').join("")}`,
+  [
+    ["Base", 94, 369, 98, 247],
+    ["High frequency", 173, 72, 175, 157],
+    ["Mid frequency", 382, 72, 382, 157],
+    ["Low frequency", 616, 72, 616, 157],
+    ["Apex", 719, 402, 720, 321],
+    ["Basilar membrane", 395, 373, 392, 263],
+  ],
+);
+draw(
+  "bundle",
+  "Inner hair cell",
+  "Stereocilia at the top of a hair cell and a synapse at the base.",
+  `<path d="M313 157H503Q520 222 477 294C428 377 268 314 313 157Z" fill="url(#skin)"/>
+${[0, 1, 2, 3, 4, 5, 6].map((i) => '<path stroke-width="13" stroke="#18746f" d="M' + (335 + 23 * i) + " 151l22 -" + (29 + 10 * i) + '"/>').join("")}
+<ellipse cx="393" cy="228" rx="39" ry="32" fill="url(#bone)"/>
+<path fill="url(#blue)" d="M354 334Q405 358 453 328Q460 364 419 379L430 437H391L382 377Q349 368 354 334Z"/>
+<path d="M385 314h37M392 329h1m11 3h1m9 -3h1" stroke-width="7"/>`,
+  [
+    ["Stereocilia", 182, 74, 383, 121],
+    ["Inner hair cell", 641, 144, 469, 198],
+    ["Nucleus", 187, 246, 386, 227],
+    ["Synapse", 207, 389, 393, 329],
+    ["Nerve fibre", 618, 407, 409, 397],
+  ],
+);
+draw(
+  "relay",
+  "Auditory projections",
+  "Both sides of the brain receive signals from each ear.",
+  `<path fill="url(#skin)" d="M410 147C92 235 147 -18 306 37Q390 8 410 58Q443 10 530 39C708 1 713 224 410 147Z"/>
+<path d="M410 58V145"/><rect x="306" y="214" width="208" height="115" rx="47" fill="url(#blue)"/>
+${[0, 1].map((i) => '<g transform="' + (i ? "translate(820 0) scale(-1 1)" : "translate(0 0)") + '"><path d="M157 337C92 270 221 241 220 319C218 401 83 387 99 298C118 197 265 252 256 311L345 282L295 115M345 282L525 115" stroke="' + (i ? "#135371" : "#984421") + '" stroke-width="7"/><circle cx="345" cy="282" r="12" fill="#fff"/></g>').join("")}`,
+  [
+    ["Cortex", 79, 91, 292, 115],
+    ["Brainstem", 412, 403, 399, 298],
+    ["Cochlea", 130, 433, 161, 368],
+    ["Auditory nerve", 660, 427, 538, 303],
+  ],
+);

@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync, copyFileSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { batch } from "./source-check.mjs";
 export function publish({
+  chapters,
   topics,
   lessons,
   deepDive,
@@ -67,13 +68,43 @@ export function publish({
       "</span></span></a>"
     );
   });
+  chapters.forEach(
+    ([name, core, concept, situation, reason, task, keys], i) => {
+      const path = "/learning/specialist-" + (i + 1) + "/";
+      urls.push(path);
+      mkdirSync("dist" + path, { recursive: true });
+      const links = keys
+        .split(" ")
+        .map(
+          (k) =>
+            '<li><a href="' +
+            e(sources[k][2]) +
+            '">' +
+            e(sources[k][1]) +
+            "</a></li>",
+        )
+        .join("");
+      write(
+        path.slice(1) + "index.html",
+        page(
+          path,
+          name,
+          concept,
+          `<a href="/#specialist-${i + 1}">Open specialist module</a><h2>Fictional case</h2><p>${e(situation)}</p><h2>Clinical reasoning</h2><p>${e(reason)}</p><h2>Recording exercise</h2><p>${e(task)}</p><a href="/#m${core}">Related core lesson</a> · <a href="/#theory-${i + 1}">Theory into practice</a><h2>Further reading</h2><ul>${links}</ul><a href="/#checks">Source review notes</a>`,
+        ),
+      );
+      pages.push(
+        `<a class="item" data-index="specialist ${e(name + " " + concept + " " + situation)}" href="${path}"><span class="badge">${i + 21}</span><span><strong>${e(name)}</strong><span class="quiet">Specialist module ${i + 1}</span></span></a>`,
+      );
+    },
+  );
   write(
     "learning/index.html",
     page(
       "/learning/",
       "Audiology learning index",
-      "Explore 20 free UK audiology lessons, from hearing science to professional practice.",
-      '<label>Search lessons<input type="search" id="index-search" class="field" placeholder="Try masking or consent"></label><p role="status">20 lessons</p>' +
+      "Explore 20 core and 20 specialist UK audiology lessons, from hearing science to professional practice.",
+      '<label>Search lessons<input type="search" id="index-search" class="field" placeholder="Try masking or consent"></label><p role="status">40 lessons</p>' +
         pages.join(""),
     ),
   );
@@ -109,6 +140,6 @@ export function publish({
     ].sort(),
   );
   const slots = Array.from({ length: 24 }, (_, h) => batch(registry, h));
-  assert(slots.every((s) => s.length <= 4));
+  assert(slots.every((s) => s.length <= 6));
   assert.equal(new Set(slots.flat()).size, registry.length);
 }
