@@ -260,6 +260,12 @@ function dashboard() {
       "Stations attempted",
       "list",
     ) +
+    tile(
+      "portfolio",
+      "Professional portfolio",
+      state.development.filter((r) => !r[6]).length + " open actions",
+      "folder",
+    ) +
     tile("cpd", state.log.length + " reflections", "Open CPD Log", "pen") +
     tile(
       "exam",
@@ -320,7 +326,7 @@ function dashboard() {
     ) +
     panel(
       "Backup and restore",
-      '<p>Includes CPD notes and goals in an unencrypted file. Keep it private. Restoring replaces the learning record on this browser.</p><button id="backup">Download backup</button><label class="rating">Restore a backup<input class="field" type="file" id="restore" accept=".json"></label>',
+      '<p>Includes CPD notes, portfolio drafts, supervision records and goals in an unencrypted file. Keep it private. Restoring replaces the learning record on this browser.</p><button id="backup">Download backup</button><label class="rating">Restore a backup<input class="field" type="file" id="restore" accept=".json"></label>',
     )
   );
 }
@@ -432,7 +438,9 @@ async function restore(file) {
       Object.entries(value).every(
         ([k, v]) => String(+k) === k && index(+k, 1, size) && index(v, 0, max),
       );
-    if (version !== "audiology-11")
+    if (version !== "audiology-12")
+      Object.assign(r, { development: [], profileDraft: ["", "", "", ""] });
+    if (!["audiology-11", "audiology-12"].includes(version))
       Object.assign(r, { results: {}, plan: {}, due: {}, levels11: {} });
     if (version === "audiology-5")
       Object.assign(r, {
@@ -443,7 +451,10 @@ async function restore(file) {
         observed: {},
       });
     if (
-      !["audiology-5", "audiology-7", "audiology-11"].includes(version) ||
+      !["audiology-5", "audiology-7", "audiology-11", "audiology-12"].includes(
+        version,
+      ) ||
+      !validPortfolio(r) ||
       !dict(r.results, 500, 2) ||
       !dict(r.plan, 37, 1) ||
       !dict(r.due, 500, 8640000000000000) ||
@@ -493,6 +504,8 @@ async function restore(file) {
       return;
     const next = Object.fromEntries(
       [
+        "development",
+        "profileDraft",
         "results",
         "plan",
         "due",
@@ -572,6 +585,8 @@ function portfolio() {
       "Keep anonymous notes only. Anyone using this browser profile can read them. Use evidence references instead of personal records.",
     ) +
     '<div class="no-print">' +
+    btn("portfolio", "Prepare a CPD profile") +
+    btn("supervision", "Supervision & goals") +
     refs("cpd") +
     '<form class="panel" id="log"><h2>' +
     (row.length ? "Edit reflection" : "New reflection") +

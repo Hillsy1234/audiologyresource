@@ -133,7 +133,7 @@ for (const [id, task] of readingTasks) assert(topics[id - 1] && task);
 for (const [name, year, url] of practiceDocs)
   assert(name && year && new URL(url).protocol === "https:");
 assert.equal(readingTasks.length, practiceDocs.length);
-assert.equal(new Set([...urls, ...practiceDocs.map((r) => r[2])]).size, 134);
+assert.equal(new Set([...urls, ...practiceDocs.map((r) => r[2])]).size, 135);
 assert.equal(new Set(additions.flat().map((r) => r[2])).size, 200);
 assert.equal(new Set(terms.map(([t]) => t.toLowerCase())).size, 500);
 for (const [i, group] of additions.entries()) {
@@ -160,6 +160,7 @@ for (const path of [
   "reading.js",
   "phase9.js",
   "phase11.js",
+  "phase12.js",
   ...anatomy.map(([name]) => "assets/" + name + ".svg"),
 ]) {
   const content = readFileSync(path, "utf8");
@@ -284,7 +285,7 @@ const evidence = catalogue(registry, {
   guidance,
   professional,
 });
-assert.equal(evidence.length, 134);
+assert.equal(evidence.length, 135);
 assert.equal(evidence.filter((r) => r.relatedFlag).length, 2);
 assert(
   evidence.every(

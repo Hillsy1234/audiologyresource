@@ -1,3 +1,11 @@
+# Phase 12 review • 19 December 2026
+
+All 134 existing monitored links matched. Added the [HCPC profile preparation guidance](https://www.hcpc-uk.org/cpd/completing-a-cpd-profile-for-audit/putting-your-cpd-profile-together/) and repeated the scan with 135 matches. Checked the summary and statement word limits, dated activity list, explanation of gaps and selection of supporting evidence. Counts and prompts are for self-review only.
+
+BSA OD104-91 still shows October 2021 online and April 2021 on the PDF cover. OD104-98 shows October 2022 online and December 2021 on the cover. The ICO data minimisation notice still says the guidance is under review. All three remain flagged.
+
+The two scheduled alerts remain separate. Rechecked Equality Act 2010 section 20 and Mental Capacity Act 2005 section 4 against the published provisions. No change to the teaching points identified. Independent clinical review remains outstanding.
+
 # Phase 11 review • 19 December 2026
 
 The source scan matched all 134 saved fingerprints. OD104-91 and OD104-98 still have conflicting page and PDF dates. The ICO data minimisation review notice remains open. Checked the scheduled alerts on Equality Act section 20 and Mental Capacity Act section 4. No teaching change established. Retain the alerts separately from editorial flags. Link monitoring does not certify clinical accuracy.

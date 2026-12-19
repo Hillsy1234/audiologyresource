@@ -2,7 +2,12 @@ function updatesPage() {
   return (
     title(
       "What’s changed",
-      "19 December 2026 · Version 0.11.0 · Independent clinical review pending.",
+      "19 December 2026 · Version 0.12.0 · Independent clinical review pending.",
+    ) +
+    panel(
+      "Professional portfolio",
+      "<p>Plan supervision, track development actions and use dated reflections to prepare a personal CPD profile with evidence references.</p>" +
+        btn("portfolio", "Open portfolio"),
     ) +
     panel(
       "Student & exam hub",
@@ -23,7 +28,7 @@ function updatesPage() {
     ) +
     panel(
       "Source review",
-      "<p>All 134 links matched the release baselines on the final scan. We checked three outstanding questions against the publishers again. The two BSA documents are still listed as current. Their dates remain inconsistent. The ICO still marks its data minimisation guidance as under review.</p>" +
+      "<p>All 135 links matched the release baselines on the final scan. We checked three outstanding questions against the publishers again. The two BSA documents are still listed as current. Their dates remain inconsistent. The ICO still marks its data minimisation guidance as under review.</p>" +
         btn("watch-open", "See the three open checks") +
         " " +
         btn("checks", "Read the December review"),

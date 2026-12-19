@@ -291,7 +291,7 @@ async (page) => {
   await go("watch");
   await page.locator("#refreshStatus:enabled").waitFor();
   assert(
-    (await page.locator("#sourceResults details").count()) === 134,
+    (await page.locator("#sourceResults details").count()) === 135,
     "all monitored links",
   );
   assert(

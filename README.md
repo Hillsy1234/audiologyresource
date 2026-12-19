@@ -2,6 +2,12 @@
 
 [Live site](https://ultimate-audiology-resource.netlify.app/) · [Learning index](https://ultimate-audiology-resource.netlify.app/learning/)
 
+## Phase 12 · 19 December 2026
+
+[Professional portfolio](https://ultimate-audiology-resource.netlify.app/#portfolio) uses dated CPD log entries, evidence references and a locally saved draft. [Supervision and goals](https://ultimate-audiology-resource.netlify.app/#supervision) includes eight discussion prompts and an action tracker. Save edits before navigating. Version 12 backups include these records and accept versions 5, 7 and 11. Use anonymous learning notes only. The profile export is a working draft with no automatic submission or attachment storage.
+
+Run tools/portfolio-check.js via Playwright run-code in a clean disposable browser profile alongside the existing suites.
+
 ## Phase 11 · 19 December 2026
 
 [Student and exam hub](https://ultimate-audiology-resource.netlify.app/#hub) includes 500 single-best-answer questions, 150 fictional cases, 50 OSCE stations in ten circuits, 45 written exercises and 12 calculations. Both 40-question mocks sample the same bank with no overlap between A and B. Each includes two questions per core module. No external exam board or pass standard is implied.

@@ -46,6 +46,8 @@ export function catalogue(
   chapters.forEach(([title, , , , , , , p], i) => {
     if (p !== null) add(procedures[p][2], "specialist-" + (i + 1), title);
   });
+  cite("cpd profile12", "portfolio", "CPD portfolio");
+  cite("conduct", "supervision", "Supervision and development");
   cite("practiceIndex", "practice", "BSA Practice Guidance");
   topics.forEach(([title], i) =>
     cite(

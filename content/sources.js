@@ -24,6 +24,11 @@ const sources = {
     "Hearing aid dispensing • protected function",
     "https://www.hcpc-uk.org/about-us/who-we-regulate/the-professions/protected-function/",
   ],
+  profile12: [
+    "HCPC",
+    "Putting your CPD profile together",
+    "https://www.hcpc-uk.org/cpd/completing-a-cpd-profile-for-audit/putting-your-cpd-profile-together/",
+  ],
   cpd: [
     "HCPC",
     "Continuing professional development",

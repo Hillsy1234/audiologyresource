@@ -70,6 +70,8 @@ const groups = {
     ["cards", "Flashcards", "card"],
     ["cases", "Case discussions", "case"],
     ["templates", "Printable tools", "folder"],
+    ["portfolio", "Professional portfolio", "folder"],
+    ["supervision", "Supervision & goals", "pen"],
     ["cpd", "CPD & reflection", "pen"],
   ],
   Library: [
@@ -87,6 +89,8 @@ const groups = {
 const pages = Object.values(groups).flat();
 const key = "ultimate-audiology-v1";
 let state = {
+  development: [],
+  profileDraft: ["", "", "", ""],
   results: {},
   due: {},
   levels11: {},
@@ -473,6 +477,12 @@ function home() {
         "case",
       ],
       [
+        "portfolio",
+        "Professional portfolio",
+        "Plan supervision, review evidence and prepare a CPD profile.",
+        "folder",
+      ],
+      [
         "cpd",
         "CPD & reflection",
         "Keep a learning log on this browser.",
@@ -553,7 +563,7 @@ function home() {
     item(
       "watch",
       "Evidence register",
-      "Search 134 sources, find related lessons or download a report",
+      "Search 135 sources, find related lessons or download a report",
       icon("search"),
     ) +
     item(
@@ -1014,6 +1024,8 @@ function aboutUs() {
   );
 }
 function view(id) {
+  if (id === "portfolio") return profilePage();
+  if (id === "supervision") return supervisionPage();
   if (Object.hasOwn(hubViews, id)) return hubViews[id]();
   if (/^m\d+$/.test(id) && topics[+id.slice(1) - 1])
     return moduleView(+id.slice(1));
@@ -1125,7 +1137,7 @@ function view(id) {
         ) +
         panel(
           "19 December 2026 · Link check",
-          "<p>134 distinct links reached. The December log covers 47 flagged pages. Earlier notes below cover the 21 original flags and three further pages. Link checks alone cannot establish clinical accuracy.</p>",
+          "<p>135 distinct links reached. The December log covers 47 flagged pages. Earlier notes below cover the 21 original flags and three further pages. Link checks alone cannot establish clinical accuracy.</p>",
         ) +
         btn("practice", "Practice Guidance library") +
         reviewNotes() +
@@ -1218,7 +1230,7 @@ function view(id) {
         ) +
         panel(
           "Learning records on this device",
-          '<p>Your browser stores progress, the last module, bookmarks, theme, reading settings, confidence ratings, saved card references, goals, OSCE checklist counts, up to 50 completed quiz scores and CPD reflections locally. Reading settings stay on this device. Downloaded backups contain your learning records in plain text. Keep them private. The learning tools do not send these records to us or to a regulator. Latest question results, revision plans and spaced card schedules are also stored locally. Individual quiz answers last until you reset the paper or reload the page.</p><p>Anyone using this browser profile may see your notes. Keep patient information out of them. Clearing site data, closing a private session or resetting a device may erase your work. Export your reflections first and keep the file secure.</p><p>Clearing local data leaves downloaded files and submitted enquiries intact.</p><div class="flex">' +
+          '<p>Your browser stores progress, the last module, bookmarks, theme, reading settings, confidence ratings, saved card references, goals, OSCE checklist counts, up to 50 completed quiz scores and CPD reflections, portfolio drafts and supervision actions locally. Reading settings stay on this device. Downloaded backups contain your learning records in plain text. Keep them private. The learning tools do not send these records to us or to a regulator. Latest question results, revision plans and spaced card schedules are also stored locally. Individual quiz answers last until you reset the paper or reload the page.</p><p>Anyone using this browser profile may see your notes. Keep patient information out of them. Clearing site data, closing a private session or resetting a device may erase your work. Export your reflections first and keep the file secure.</p><p>Clearing local data leaves downloaded files and submitted enquiries intact.</p><div class="flex">' +
             btn("cpd", "Open CPD Log") +
             '<button id="reset">Clear local learning data</button></div>',
         ) +
@@ -1526,7 +1538,7 @@ document.addEventListener("click", (e) => {
   } else if (b.id === "backup") {
     downloadFile(
       "audiology-backup.json",
-      JSON.stringify({ version: "audiology-11", record: state }),
+      JSON.stringify({ version: "audiology-12", record: state }),
       "application/json",
     );
     return;
