@@ -7,6 +7,7 @@ async (page) => {
     .evaluateAll((a) => a.map((x) => x.hash));
   for (const id of [
     ...paths,
+    "#watch-open",
     "#m7",
     "#placement-3",
     "#specialist-1",

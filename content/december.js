@@ -23,7 +23,7 @@ const decemberChecks = [
   [
     "Data minimisation",
     "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/",
-    "Data minimisation still applies. The ICO labels this guidance under review following the Data (Use and Access) Act. Recheck when revised.",
+    "The ICO still marks this page under review after the Data (Use and Access) Act. Use only information needed for the stated purpose. Keep patient identifiers out of learning records. Recheck the publisher notice before revising local procedures.",
     true,
     "",
   ],
@@ -156,7 +156,7 @@ const decemberChecks = [
   [
     "Equality Act 2010 · section 20",
     "https://www.legislation.gov.uk/ukpga/2010/15/section/20",
-    "Section 20 covers practices, physical features and auxiliary aids. Accessible information can form part of an adjustment.",
+    "Section 20 covers practices, physical features and auxiliary aids. Accessible information can form part of an adjustment. Subsections 5 and 6 were rechecked against the published text after a scheduled alert. No change to this teaching point was identified.",
     false,
     "",
   ],
@@ -233,7 +233,7 @@ const decemberChecks = [
   [
     "Audiological Rehabilitation for Adults with Intellectual Disabilities",
     "https://www.thebsa.org.uk/guidance-documents/audiological-rehabilitation-for-adults-with-intellectual-disabilities/",
-    "Rehabilitation planning includes support beyond fitting. The page says October 2021, the PDF April 2021. April 2026 review date passed. Edition needs confirmation. The document is on the current BSA list. The differing dates remain unresolved.",
+    "Rehabilitation planning includes support beyond fitting. BSA OD104-91 remains listed as current. The page header says October 2021 and the PDF cover says April 2021. The suggested citation gives only the year. The April 2026 review date has passed. The reason for the date difference remains unconfirmed.",
     true,
     "https://www.thebsa.org.uk/wp-content/uploads/2023/10/OD104-91-Practice-Guidance-Audiological-Rehabilitation-for-Adults-with-Intellectual-Disabilities.pdf",
   ],
@@ -268,7 +268,7 @@ const decemberChecks = [
   [
     "Guidelines for the Early Audiological Assessment and Management of Babies Referred from the Newborn Hearing Screening Programme",
     "https://www.thebsa.org.uk/guidance-documents/guidelines-for-the-early-audiological-assessment-and-management-of-babies-referred-from-the-newborn-hearing-screening-programme-2022/",
-    "The newborn referral page says October 2022. The PDF says December 2021 with review due December 2026. Verify edition and check the current newborn ABR procedure. The document is on the current BSA list. The differing dates remain unresolved.",
+    "BSA OD104-98 is listed as current. The page header says October 2022, but the suggested citation uses 2021 and the PDF cover says December 2021. Review due December 2026. Cite the document you read and check the newborn ABR procedure separately. The reason for the date difference remains unconfirmed.",
     true,
     "https://www.thebsa.org.uk/wp-content/uploads/2022/10/OD104-98-BSA-Practice-Guidance-Early-Assessment-Management.pdf",
   ],

@@ -1,3 +1,11 @@
+# Phase 8 review • 19 December 2026
+
+The manual scan matched all 122 baselines. The earlier scheduled difference on [Equality Act section 20](https://www.legislation.gov.uk/ukpga/2010/15/section/20) remains visible until a later scheduled observation. Subsections 5 and 6 still support the teaching point on auxiliary aids and accessible information. The cause of the earlier difference is unknown.
+
+Three editorial checks remain open. BSA OD104-91 has an October 2021 header, an April 2021 PDF and a year-only suggested citation. OD104-98 has an October 2022 header and a December 2021 PDF with a 2021 suggested citation. Both remain listed and neither date mismatch establishes an amendment. The ICO data minimisation page retains its review notice. Check the original pages and PDFs from [open checks](https://ultimate-audiology-resource.netlify.app/#watch-open). No new clinical recommendation was inferred. Independent clinical review remains pending.
+
+The register connects all 122 URLs to learning routes. The final browser suite exercised 243 routes at two widths, all 40 static lessons and the selected accessibility checks. Separate tests covered the outage fallback, recovery, overdue records and CSV scope. Contact form submissions were intercepted.
+
 # Phase 7 review • 19 December 2026
 
 All 16 flagged BSA URLs were present in the [current guidance directory](https://www.thebsa.org.uk/guidance-and-resources/current-guidance/). Eight also matched the practice guidance filter and eight the recommended procedure filter. BSA confirms listed documents remain current while under review. This resolves seven original flags and seven additional procedure flags concerning current status only. Keep the underlying review dates visible.

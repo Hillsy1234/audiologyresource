@@ -66,7 +66,8 @@ const groups = {
   ],
   Library: [
     ["downloads", "Downloads", "folder"],
-    ["watch", "Source monitor", "check"],
+    ["watch", "Evidence register", "check"],
+    ["updates", "What’s changed", "list"],
     ["checks", "Source checks", "list"],
     ["sources", "Source library", "folder"],
     ["about", "About Us", "info"],
@@ -495,6 +496,18 @@ function home() {
       icon("case"),
     ) +
     heading("Guidance watch") +
+    item(
+      "updates",
+      "What’s changed",
+      "19 December 2026 · Release notes and review decisions",
+      icon("list"),
+    ) +
+    item(
+      "watch",
+      "Evidence register",
+      "Search 122 sources, find related lessons or download a report",
+      icon("search"),
+    ) +
     item(
       "checks",
       "December source review",
@@ -951,6 +964,8 @@ function view(id) {
     n = +v;
   if (["specialist", "theory", "bodies", "checks"].includes(mode))
     return phaseView(mode, n);
+  if (id === "updates") return updatesPage();
+  if (id === "watch-open") return sourceWatch();
   if (mode === "placement") return placementPage(n);
   if (id === "review") return reviewPlan();
   if (mode === "routes") return routePage(n);
@@ -1039,7 +1054,7 @@ function view(id) {
     case "sources":
       return (
         btn("checks", "47 December source checks") +
-        btn("watch", "Automated source checks") +
+        btn("watch", "Search the evidence register") +
         title(
           "Source library",
           "85 professional and background links plus 18 BSA procedures and 21 practice guidance entries. Two documents appear in both collections. Follow the original links for current versions.",
@@ -1291,7 +1306,7 @@ function render(move = false) {
     .join("");
   main.dataset.route = id;
   main.innerHTML = view(id);
-  if (id === "watch") loadWatch();
+  if (id === "watch" || id === "watch-open") loadWatch();
   if (active === "contact" && $("#contact-slot")) {
     $("#contact-slot").append(enquiry);
     if (id === "contact-correction") selectCorrection();

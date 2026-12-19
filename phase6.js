@@ -90,7 +90,9 @@ function phaseView(mode, n) {
         "Source checks · 19 December 2026",
         "47 flagged pages checked against selected teaching points. A changed page does not establish a change to a recommendation. Independent clinical review remains pending.",
       ) +
-      btn("watch", "Live link monitor") +
+      btn("watch-open", "Open checks and related lessons") +
+      " " +
+      btn("updates", "What’s changed") +
       panel(
         "17 editorial flags revisited",
         "<p>14 resolved. All 16 BSA documents remain on its current lists. BSA keeps listed documents current during review until a replacement is published. Two page and PDF dates still differ. ICO data minimisation guidance is also under review.</p>" +

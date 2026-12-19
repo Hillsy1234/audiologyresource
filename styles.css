@@ -1104,3 +1104,32 @@ html {
   outline: 2px solid var(--teal);
   outline-offset: 1px;
 }
+.registerFilters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+  margin: 22px 0;
+  font-weight: 600;
+}
+.registerFilters select,
+.registerFilters input {
+  width: 100%;
+  min-width: 0;
+  margin-top: 6px;
+  font-weight: 400;
+}
+.registerFilters label {
+  min-width: 0;
+}
+#sourceResults summary .quiet {
+  display: block;
+  margin-top: 6px;
+  font-weight: 400;
+}
+#sourceResults summary {
+  overflow-wrap: anywhere;
+}
+#watch button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}

@@ -172,7 +172,7 @@ const chapters = [
     "Several staff in one area show poorer results after a shift. The testing room also changed.",
     "Review test conditions and exposure information before treating the pattern as confirmed change. Arrange individual clinical review where indicated. Consider what the occupational health team needs to investigate at group level without circulating individual records.",
     "Draft separate clinical and workplace summaries. Identify who will review exposure controls and when findings will be revisited.",
-    "noise work privacy",
+    "noise work privacy hearingnoise",
     5,
     25,
   ],

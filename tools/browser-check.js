@@ -100,7 +100,7 @@ async (page) => {
       const group = groups.nth(i);
       if (width === 320) await group.locator("summary").click();
       assert(
-        (await group.locator("a").count()) === 6 &&
+        (await group.locator("a").count()) === (i === 2 ? 8 : 6) &&
           (await group.locator("a").last().isVisible()),
         "footer group " + i,
       );
@@ -129,6 +129,7 @@ async (page) => {
     .evaluateAll((links) => links.map((a) => a.hash.slice(1)));
   const routes = [
     ...sections,
+    "watch-open",
     ...[
       ["osce", 25],
       ["placement", 5],
@@ -231,6 +232,49 @@ async (page) => {
   assert(
     (await page.locator("main").innerText()).includes("Previous attempt"),
     "practice feedback",
+  );
+  await go("watch-open");
+  await page.locator("#refreshStatus:enabled").waitFor();
+  assert(
+    (await page.locator("#sourceResults details").count()) === 3,
+    "open publisher checks",
+  );
+  await page.locator("#publisher").selectOption({ label: "BSA" });
+  assert(
+    (await page.locator("#sourceResults details").count()) === 2,
+    "two BSA checks",
+  );
+  await page.locator("#sourceText").fill("OD104-98");
+  assert(
+    (await page.locator("#sourceResults details").count()) === 1,
+    "document search",
+  );
+  await page.locator("#sourceResults summary").click();
+  assert(
+    (await page.locator('#sourceResults a[href$=".pdf"]').count()) === 1,
+    "publisher PDF",
+  );
+  const report = page.waitForEvent("download");
+  await page.locator("#exportSources").click();
+  assert(
+    (await report).suggestedFilename() === "audiology-source-review.csv",
+    "filtered report",
+  );
+  await page.locator('#sourceResults a[href^="#practice-"]').click();
+  await page.locator('main[data-route^="practice-"] details[open]').waitFor();
+  await go("watch");
+  await page.locator("#refreshStatus:enabled").waitFor();
+  assert(
+    (await page.locator("#sourceResults details").count()) === 122,
+    "all monitored links",
+  );
+  assert(
+    await page.evaluate(
+      (ids) =>
+        evidenceRows.every((r) => r.links.every(([id]) => ids.includes(id))),
+      routes,
+    ),
+    "related learning routes",
   );
   await go("checks");
   assert(

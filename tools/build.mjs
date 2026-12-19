@@ -1,4 +1,5 @@
-import { mkdirSync, copyFileSync, readFileSync } from "node:fs";
+import { catalogue } from "./evidence.mjs";
+import { writeFileSync, mkdirSync, copyFileSync, readFileSync } from "node:fs";
 import vm from "node:vm";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
@@ -136,6 +137,7 @@ for (const path of [
   "study.js",
   "phase6.js",
   "phase7.js",
+  "phase8.js",
   ...anatomy.map(([name]) => "assets/" + name + ".svg"),
 ]) {
   const content = readFileSync(path, "utf8");
@@ -201,6 +203,40 @@ for (const [, url, note, pending, pdf] of decemberChecks)
       (!pdf || urls.includes(pdf)),
   );
 assert.equal(registry.filter((r) => r.review).length, 3);
+const evidence = catalogue(registry, {
+  sources,
+  sourceKeys,
+  topics,
+  deepDive,
+  chapters,
+  stations,
+  practiceDocs,
+  procedures,
+  procedureStudy,
+  decemberChecks,
+  review,
+  law,
+  anatomy,
+  bodies,
+  fieldGuides,
+  guidance,
+  professional,
+});
+assert.equal(evidence.length, 122);
+assert.equal(evidence.filter((r) => r.relatedFlag).length, 2);
+assert(
+  evidence.every(
+    (r) =>
+      r.links.length > 0 &&
+      r.url.startsWith("https://") &&
+      r.notes.every((n) => typeof n === "string") &&
+      (!r.pending || r.notes.length > 0),
+  ),
+);
+writeFileSync(
+  "dist/content/evidence.js",
+  "const evidenceRows=" + JSON.stringify(evidence) + ";\n",
+);
 publish({
   chapters,
   topics,

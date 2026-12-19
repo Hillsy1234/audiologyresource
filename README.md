@@ -2,6 +2,12 @@
 
 [Live site](https://ultimate-audiology-resource.netlify.app/) · [Learning index](https://ultimate-audiology-resource.netlify.app/learning/)
 
+## Phase 8 · 19 December 2026
+
+Open [the evidence register](https://ultimate-audiology-resource.netlify.app/#watch) or [the open checks](https://ultimate-audiology-resource.netlify.app/#watch-open). Search by source, document or related lesson. CSV downloads contain the current selection and public evidence only. The register uses a generated catalogue from tools/evidence.mjs and overlays scheduled results. It remains searchable if the scheduled service fails. tools/register-check.js exercises simulated outages and recovery in an isolated Playwright session.
+
+The release check time in tools/registry.json records the last verified manual scan for each URL. Never advance it on a failed request. Do not change the baseline to clear a scheduled difference without reviewing the source. The linked PDFs for disputed dates point back to the editorial issues on their publication pages.
+
 ## Phase 7 · 19 December 2026
 
 Specialist reading, revision flags, answers, placement tasks and OSCE observations are stored on this browser. The revision plan uses the latest attempt. The five placement circuits cover the 25 existing stations. Older audiology-5 backups restore with empty new fields. New backups use audiology-7. Use tools/legacy-check.js in a separate disposable profile to test migration.
