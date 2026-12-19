@@ -126,11 +126,14 @@ for (const path of [
   "extension.js",
   ...anatomy.map(([name]) => "assets/" + name + ".svg"),
 ]) {
-  assert(
-    !/social[_ -]?work|social-work-resource.netlify|simulator/i.test(
-      readFileSync(path, "utf8"),
-    ),
-  );
+  const content = readFileSync(path, "utf8");
+  // Founder biography mentions his profession and earlier resource.
+  const teachingContent =
+    path === "app.js"
+      ? content.replace(/function aboutUs\(\) \{[\s\S]*?\n\}/, "")
+      : content;
+  assert(!/social[_ -]?work/i.test(teachingContent), path);
+  assert(!/social-work-resource.netlify|simulator/i.test(content), path);
   copyFileSync(path, "dist/" + path);
 }
 console.log(

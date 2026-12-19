@@ -14,6 +14,10 @@ async (page) => {
       id,
     );
     await page.waitForTimeout(25);
+    if (id.startsWith("anatomy"))
+      await page
+        .locator(".diagram img")
+        .evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
   };
   await go("home");
   const sections = await page
@@ -217,6 +221,13 @@ async (page) => {
   await page.locator("[data-delete]").click();
   await page.locator("#export").waitFor({ state: "detached" });
   await go("about");
+  assert((await page.locator("main h1").innerText()) === "About Us", "about");
+  assert(
+    (await page.locator('main .reader a[href^="https://"]').count()) === 6,
+    "project links",
+  );
+  await page.locator('main .reader a[href="#privacy"]').click();
+  await page.locator("#reset").waitFor();
   await page.evaluate(() => (window.confirm = () => true));
   await page.locator("#reset").click();
   await page.waitForTimeout(300);

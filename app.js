@@ -57,7 +57,8 @@ const groups = {
   ],
   Library: [
     ["sources", "Source library", "folder"],
-    ["about", "About & privacy", "info"],
+    ["about", "About Us", "info"],
+    ["privacy", "Privacy & data", "folder"],
   ],
 };
 const pages = Object.values(groups).flat();
@@ -821,6 +822,89 @@ function cpd() {
       .join("")
   );
 }
+function aboutUs() {
+  const projects = [
+    [
+      "Daily Mindset Moments",
+      "https://daily-mindset-moments.com/",
+      "Digital tools and AI software for work, care and learning.",
+    ],
+    [
+      "Amplify You",
+      "https://amplify-you.ai/",
+      "Tools for planning and sharing marketing content.",
+    ],
+    [
+      "Vent It Out",
+      "https://vent-it-out.org/",
+      "Space for reflection, voice journalling and wellbeing.",
+    ],
+    [
+      "Grace Companion",
+      "https://grace-companion.com/",
+      "Support for older people and families with everyday routines and connection.",
+    ],
+    [
+      "Nexus Historia",
+      "https://nexus-historia.co.uk/",
+      "Interactive stories and timelines for exploring history.",
+    ],
+    [
+      "My Civic Circles",
+      "https://mycivic-circles.com/",
+      "Local meetups and community connections.",
+    ],
+  ];
+  return (
+    '<div class="reader">' +
+    title(
+      "About Us",
+      "Daily Mindset Moments CIC created the Ultimate Audiology Resource as a free place to study, prepare for placements and reflect on practice.",
+      "Ultimate Audiology Resource",
+    ) +
+    panel(
+      "Our mission",
+      "<p>We want to make it easier to find, understand and use the information that matters in everyday work. In audiology, that means leaving more time to listen to the person in front of you and understand what they want from their care.</p>",
+    ) +
+    panel(
+      "Why we built this resource",
+      "<p>When you’re preparing for a placement, it can take several open tabs to get from a question to the guidance you need. We brought the lessons, practice questions and original sources together so you can move between them as you learn.</p>" +
+        "<p>Take a question that often comes up in hearing tests. How do you know which ear responded? You can explore masking in the lesson, check the British Society of Audiology procedure and practise explaining the result to a colleague.</p>" +
+        '<div class="flex">' +
+        btn("m7", "Read the lesson") +
+        btn("p14", "Explore the BSA procedure") +
+        btn("osce-3", "Try the OSCE station") +
+        "</div>",
+    ) +
+    panel(
+      "Meet Raymond Hill",
+      "<p>Raymond Hill is a social worker and the founder of Daily Mindset Moments CIC. After creating the Social Worker Resource, Raymond wanted to bring the same approach to audiology. His work combines social work values with software development, with a particular interest in making complex information easier to use under pressure.</p>",
+    ) +
+    panel(
+      "Responsible technology",
+      "<p>We use fictional cases so you can practise without sharing patient information. Keep names and identifying details out of your reflections, especially when using a shared device.</p>" +
+        "<p>This is an independent UK learning resource with some England-specific pathways. Independent clinical review is pending. For patient care, check the original guidance, local procedures and professional supervision. Links to professional bodies do not imply endorsement.</p>" +
+        '<div class="flex">' +
+        btn("sources", "Sources and review status") +
+        btn("privacy", "Privacy & data") +
+        "</div>",
+    ) +
+    panel(
+      "More from Daily Mindset Moments CIC",
+      projects
+        .map(
+          ([name, url, description]) =>
+            '<div class="item"><div class="grow"><strong>' +
+            ext(url, name) +
+            '</strong><span class="quiet">' +
+            esc(description) +
+            "</span></div></div>",
+        )
+        .join(""),
+    ) +
+    "</div>"
+  );
+}
 function view(id) {
   if (/^m\d+$/.test(id) && topics[+id.slice(1) - 1])
     return moduleView(+id.slice(1));
@@ -973,14 +1057,12 @@ function view(id) {
         "</div>"
       );
     case "about":
+      return aboutUs();
+    case "privacy":
       return (
         title(
-          "About & privacy",
-          "Independent learning preview · 17 December 2026",
-        ) +
-        panel(
-          "Using this resource",
-          "<p>Original introductions and study prompts for students and professionals. UK professional context with England-specific service examples. Check local pathways, the full source and professional supervision for live work. No endorsement or clinical sign-off is claimed.</p>",
+          "Privacy & data",
+          "Your learning records are saved in the browser you use on this device.",
         ) +
         panel(
           "Your information",
@@ -1043,8 +1125,10 @@ function render(move = false) {
   main.dataset.route = id;
   main.innerHTML =
     view(id) +
-    "<footer>Independent learning preview · Clinical review pending · " +
-    btn("about", "About & privacy") +
+    "<footer>Independent learning resource · Clinical review pending · " +
+    btn("about", "About Us") +
+    " " +
+    btn("privacy", "Privacy & data") +
     "</footer>";
   document.title =
     main.querySelector("h1").innerText.replaceAll("\n", " ") + " | Audiology";
