@@ -3,3 +3,8 @@ reports/
 output/
 .DS_Store
 dist/
+
+.netlify/
+node_modules/
+.env
+.env.*
