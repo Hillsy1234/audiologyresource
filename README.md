@@ -2,6 +2,12 @@
 
 [Live site](https://ultimate-audiology-resource.netlify.app/) · [Learning index](https://ultimate-audiology-resource.netlify.app/learning/)
 
+## Phase 11 · 19 December 2026
+
+[Student and exam hub](https://ultimate-audiology-resource.netlify.app/#hub) includes 500 single-best-answer questions, 150 fictional cases, 50 OSCE stations in ten circuits, 45 written exercises and 12 calculations. Both 40-question mocks sample the same bank with no overlap between A and B. Each includes two questions per core module. No external exam board or pass standard is implied.
+
+The seven- and thirty-day plans, latest result per question and spaced card schedule stay in this browser. Version 11 backups accept versions 5 and 7. Preserve question IDs and deck order across future releases or migrate progress. Run tools/hub-check.js via Playwright run-code in a clean browser alongside the regression suite.
+
 ## Phase 10 · 19 December 2026
 
 [Advanced specialist modules](https://ultimate-audiology-resource.netlify.app/#advanced) add 20 worked cases, theory discussions, supervision questions and knowledge checks. The 60 public lessons comprise 20 core, 20 specialist and 20 advanced modules. IDs 21–40 in the specialist and theory routes correspond to advanced lessons 1–20. The original IDs remain stable. The specialist and advanced sets share the revision plan and store separate reading records. Use content/advanced.js for both public and interactive versions.

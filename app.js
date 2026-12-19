@@ -65,6 +65,7 @@ const groups = {
     ["osce", "OSCE preparation", "list"],
     ["student", "Student pathway", "path"],
     ["placement", "Placement preparation", "list"],
+    ["hub", "Student & exam hub", "check"],
     ["exam", "Knowledge checks", "check"],
     ["cards", "Flashcards", "card"],
     ["cases", "Case discussions", "case"],
@@ -86,6 +87,10 @@ const groups = {
 const pages = Object.values(groups).flat();
 const key = "ultimate-audiology-v1";
 let state = {
+  results: {},
+  due: {},
+  levels11: {},
+  plan: {},
   ratings: {},
   stations: {},
   special: {},
@@ -410,9 +415,15 @@ function home() {
     heading("Study and assessment") +
     '<div class="grid">' +
     tile(
+      "hub",
+      "Student & exam hub",
+      "Mock papers, written answers, calculations and revision plans.",
+      "check",
+    ) +
+    tile(
       "exam",
       "Knowledge checks",
-      "200 questions with feedback and retries.",
+      "500 questions with feedback and retries.",
       "check",
     ) +
     tile(
@@ -458,7 +469,7 @@ function home() {
       [
         "cases",
         "Case discussions",
-        "75 fictional scenarios for reflection and supervision.",
+        "150 fictional scenarios for reflection and supervision.",
         "case",
       ],
       [
@@ -490,7 +501,7 @@ function home() {
     tile(
       "osce",
       "OSCE preparation",
-      "25 stations with marking checklists.",
+      "50 stations with marking checklists.",
       "list",
     ) +
     "</div>" +
@@ -834,7 +845,7 @@ function practice(mode, n) {
       '<div class="reader">' +
       title(
         "Case discussions",
-        "75 fictional scenarios for independent study or supervision. Use the discussion to compare reasoning, not as a clinical decision rule.",
+        "150 fictional scenarios for independent study or supervision. Use the discussion to compare reasoning, not as a clinical decision rule.",
       ) +
       select +
       '<div class="flex heading">' +
@@ -887,6 +898,7 @@ function practice(mode, n) {
       "Flashcards",
       "500 cards covering 475 key terms and 25 applied questions. Choose a module or revise the full deck.",
     ) +
+    btn("spaced", "Spaced revision") +
     select +
     '<div class="row heading"><strong>' +
     topics[id - 1][0] +
@@ -1002,6 +1014,7 @@ function aboutUs() {
   );
 }
 function view(id) {
+  if (Object.hasOwn(hubViews, id)) return hubViews[id]();
   if (/^m\d+$/.test(id) && topics[+id.slice(1) - 1])
     return moduleView(+id.slice(1));
   if (/^p\d+$/.test(id) && procedures[+id.slice(1)])
@@ -1205,7 +1218,7 @@ function view(id) {
         ) +
         panel(
           "Learning records on this device",
-          '<p>Your browser stores progress, the last module, bookmarks, theme, reading settings, confidence ratings, saved card references, goals, OSCE checklist counts, up to 50 completed quiz scores and CPD reflections locally. Reading settings stay on this device. Downloaded backups contain your learning records in plain text. Keep them private. The learning tools do not send these records to us or to a regulator. Individual quiz answers last until you reset the paper or reload the page.</p><p>Anyone using this browser profile may see your notes. Keep patient information out of them. Clearing site data, closing a private session or resetting a device may erase your work. Export your reflections first and keep the file secure.</p><p>Clearing local data leaves downloaded files and submitted enquiries intact.</p><div class="flex">' +
+          '<p>Your browser stores progress, the last module, bookmarks, theme, reading settings, confidence ratings, saved card references, goals, OSCE checklist counts, up to 50 completed quiz scores and CPD reflections locally. Reading settings stay on this device. Downloaded backups contain your learning records in plain text. Keep them private. The learning tools do not send these records to us or to a regulator. Latest question results, revision plans and spaced card schedules are also stored locally. Individual quiz answers last until you reset the paper or reload the page.</p><p>Anyone using this browser profile may see your notes. Keep patient information out of them. Clearing site data, closing a private session or resetting a device may erase your work. Export your reflections first and keep the file secure.</p><p>Clearing local data leaves downloaded files and submitted enquiries intact.</p><div class="flex">' +
             btn("cpd", "Open CPD Log") +
             '<button id="reset">Clear local learning data</button></div>',
         ) +
@@ -1513,7 +1526,7 @@ document.addEventListener("click", (e) => {
   } else if (b.id === "backup") {
     downloadFile(
       "audiology-backup.json",
-      JSON.stringify({ version: "audiology-7", record: state }),
+      JSON.stringify({ version: "audiology-11", record: state }),
       "application/json",
     );
     return;

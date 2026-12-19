@@ -140,6 +140,7 @@ const routes5 = [
 ];
 function studentPage() {
   return (
+    btn("hub", "Student & exam hub") +
     title(
       "Student pathway",
       "Choose a suggested route for your role. Follow your programme and supervisor’s requirements for practice.",
@@ -255,7 +256,7 @@ function dashboard() {
     ) +
     tile(
       "osce",
-      Object.keys(state.stations).length + " of 25 stations",
+      Object.keys(state.stations).length + " of 50 stations",
       "Stations attempted",
       "list",
     ) +
@@ -339,7 +340,7 @@ function downloads() {
       [
         "osce-workbook",
         "OSCE workbook",
-        "25 fictional stations with checklists and worked discussion.",
+        "50 fictional stations with checklists and worked discussion.",
         "osce",
       ],
     ]
@@ -376,8 +377,9 @@ function confidenceSave(target) {
 }
 function recordQuiz() {
   const { paper, chosen } = attempt;
-  const label =
-    paper.length === 10 && paper.every((q) => q.module === paper[0].module)
+  const label = attempt.mock
+    ? "Mock " + attempt.mock
+    : paper.length === 25 && paper.every((q) => q.module === paper[0].module)
       ? topics[paper[0].module - 1][0]
       : "Mixed or retry";
   state.history.unshift([
@@ -430,6 +432,8 @@ async function restore(file) {
       Object.entries(value).every(
         ([k, v]) => String(+k) === k && index(+k, 1, size) && index(v, 0, max),
       );
+    if (version !== "audiology-11")
+      Object.assign(r, { results: {}, plan: {}, due: {}, levels11: {} });
     if (version === "audiology-5")
       Object.assign(r, {
         special: {},
@@ -439,12 +443,16 @@ async function restore(file) {
         observed: {},
       });
     if (
-      !["audiology-5", "audiology-7"].includes(version) ||
+      !["audiology-5", "audiology-7", "audiology-11"].includes(version) ||
+      !dict(r.results, 500, 2) ||
+      !dict(r.plan, 37, 1) ||
+      !dict(r.due, 500, 8640000000000000) ||
+      !dict(r.levels11, 500, 5) ||
       !dict(r.special, 40, 1) ||
       !dict(r.flagged, 40, 1) ||
-      !dict(r.prep, 15, 1) ||
+      !dict(r.prep, 30, 1) ||
       !dict(r.answers, 40, 2) ||
-      !dict(r.observed, 25, 15) ||
+      !dict(r.observed, 50, 15) ||
       [r.special, r.flagged, r.prep, r.answers].some((o) =>
         Object.values(o).includes(0),
       ) ||
@@ -455,7 +463,7 @@ async function restore(file) {
       !index(r.last, 1, 20) ||
       typeof r.dark !== "boolean" ||
       !dict(r.ratings, 20, 3) ||
-      !dict(r.stations, 25, 4) ||
+      !dict(r.stations, 50, 4) ||
       ![r.read, r.saved, r.log, r.history, r.revise].every(Array.isArray) ||
       !r.read.every((i) => index(i, 1, 20)) ||
       !r.saved.every(
@@ -473,7 +481,7 @@ async function restore(file) {
         (row) =>
           Array.isArray(row) &&
           str(row[0]) &&
-          index(row[2], 1, 200) &&
+          index(row[2], 1, 500) &&
           index(row[1], 0, row[2]) &&
           str(row[3]),
       )
@@ -485,6 +493,10 @@ async function restore(file) {
       return;
     const next = Object.fromEntries(
       [
+        "results",
+        "plan",
+        "due",
+        "levels11",
         "goal",
         "history",
         "ratings",

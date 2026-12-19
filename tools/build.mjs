@@ -21,8 +21,10 @@ const data = [
   "content/phase6.js",
   "content/advanced.js",
   "content/visual.js",
+  "content/exam.js",
 ];
 const {
+  examBank,
   advanced,
   visualCases,
   chapters,
@@ -54,7 +56,7 @@ const {
   deepDive,
 } = vm.runInNewContext(
   data.map((p) => readFileSync(p, "utf8")).join("\n") +
-    ";({advanced,visualCases,chapters,principles,procedureStudy,bodies,decemberChecks,lessons,checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
+    ";({examBank,advanced,visualCases,chapters,principles,procedureStudy,bodies,decemberChecks,lessons,checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
 );
 assert.equal(topics.length, 20);
 assert.equal(procedures.length, 18);
@@ -67,9 +69,9 @@ topics.forEach((t) => {
 procedureNotes.forEach(([n, t]) => assert(topics[n - 1] && t));
 assert.equal(terms.length, 500);
 assert.equal(deck.length, 500);
-assert.equal(cases.length, 75);
+assert.equal(cases.length, 150);
 assert.equal(new Set(deck.map((r) => r[0].toLowerCase())).size, 500);
-assert.equal(new Set(cases.map((r) => r[1])).size, 75);
+assert.equal(new Set(cases.map((r) => r[1])).size, 150);
 assert.equal(companions.length, 18);
 assert.equal(guidance.length, 9);
 for (const [t, d, q, keys, n] of guidance)
@@ -88,7 +90,20 @@ for (let n = 1; n <= 20; n++) {
 }
 for (const row of [...terms, ...deck, ...cases]) assert(row.every(Boolean));
 assert.equal(law.length, 11);
-assert.equal(stations.length, 25);
+assert.equal(stations.length, 50);
+assert.equal(examBank.length, 500);
+assert.equal(
+  new Set(examBank.map((q) => q.prompt.trim().toLowerCase())).size,
+  500,
+);
+for (const q of examBank)
+  assert(
+    q.reason && q.options.includes(q.answer) && new Set(q.options).size === 4,
+    q.prompt,
+  );
+topics.forEach((_, i) =>
+  assert.equal(examBank.filter((q) => q.module === i + 1).length, 25),
+);
 assert.equal(deepDive.length, 20);
 assert.equal(anatomy.length, 10);
 assert.equal(professional.length, 11);
@@ -144,6 +159,7 @@ for (const path of [
   "phase8.js",
   "reading.js",
   "phase9.js",
+  "phase11.js",
   ...anatomy.map(([name]) => "assets/" + name + ".svg"),
 ]) {
   const content = readFileSync(path, "utf8");
@@ -174,8 +190,8 @@ const { placements, reviewPrompts } = vm.runInNewContext(
   readFileSync("phase7.js", "utf8") + ";({placements,reviewPrompts})",
   { advanced },
 );
-assert.equal(placements.length, 5);
-assert.equal(new Set(placements.flatMap((r) => r[1])).size, 25);
+assert.equal(placements.length, 10);
+assert.equal(new Set(placements.flatMap((r) => r[1])).size, 50);
 for (const r of placements)
   assert(
     r.length === 6 &&

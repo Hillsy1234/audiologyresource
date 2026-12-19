@@ -1,20 +1,21 @@
-const examBank = additions.flatMap((group, i) =>
-  group.map(([answer, reason, prompt], j) => {
-    const options = [0, 1, 4, 7].map((d) => group[(j + d) % 10][0]);
-    const swap = (i * 7 + j * 3 + Math.floor(j / 3)) % 4;
-    [options[0], options[swap]] = [options[swap], options[0]];
-    return { prompt, answer, reason, options, module: i + 1 };
-  }),
-);
 let attempt = null;
 function exam() {
   if (!attempt)
     return (
       title(
         "Knowledge checks",
-        "200 single-best-answer questions. Choose a ten-question module or a mixed paper. Answers and explanations follow each choice. Leaving a paper pauses it until you reload.",
+        "500 single-best-answer questions. Practice gives immediate feedback. Mock papers use two different sets of 40 questions and reveal answers after submission. Reloading ends an unfinished paper.",
       ) +
-      '<div class="flex"><button class="primary" data-paper="0">20 questions · mixed</button><button data-paper="all">Full paper · 200</button></div>' +
+      btn("hub", "Student & exam hub") +
+      btn("stats", "Subject results") +
+      panel(
+        "Mock examinations",
+        '<div class="flex"><button data-paper="A">Mock A · 40</button><button data-paper="B">Mock B · 40</button></div><p>Allow 40 minutes if useful. Each paper covers all 20 subjects. These are independent revision exercises without a pass mark.</p>',
+      ) +
+      heading("Practice") +
+      '<div class="flex"><button class="primary" data-paper="0">20 questions · mixed</button><button data-paper="all">Full paper · 500</button>' +
+      retrySaved() +
+      "</div>" +
       heading("Study by module") +
       '<div class="grid">' +
       topics
@@ -26,7 +27,7 @@ function exam() {
             tag("Module " + num(i + 1)) +
             "<strong>" +
             esc(t) +
-            "</strong>10 questions</button>",
+            "</strong>25 questions</button>",
         )
         .join("") +
       "</div>"
@@ -50,11 +51,14 @@ function exam() {
         ? '<button data-paper="retry">Retry missed questions</button>'
         : "") +
       '<button data-paper="reset">Choose another paper</button></div>' +
-      missed
+      subjectReport(paper, chosen) +
+      (attempt.mock ? paper : missed)
         .map((q) =>
           panel(
-            q.prompt,
-            "<strong>" +
+            esc(q.prompt),
+            "<p>Your choice · " +
+              esc(chosen[paper.indexOf(q)]) +
+              "</p><strong>Answer · " +
               esc(q.answer) +
               "</strong><p>" +
               esc(q.reason) +
@@ -73,9 +77,7 @@ function exam() {
         (pos + 1) +
         " of " +
         paper.length +
-        " · " +
-        score +
-        " correct",
+        (attempt.mock ? " · Mock " + attempt.mock : " · " + score + " correct"),
     ) +
     title(esc(topics[q.module - 1][0])) +
     '<button data-paper="reset">End paper</button>' +
@@ -95,17 +97,21 @@ function exam() {
           "</button>",
       )
       .join("") +
-    (pick
-      ? '<div role="status" class="notice"><strong>' +
-        (pick === q.answer ? "Correct" : "Answer · " + esc(q.answer)) +
-        "</strong><p>" +
-        esc(q.reason) +
-        '</p></div><div class="row">' +
-        btn("m" + q.module, "Review lesson") +
-        '<button class="primary" id="advance">' +
-        (pos === paper.length - 1 ? "See results" : "Next question →") +
-        "</button></div>"
-      : "") +
+    (pick && attempt.mock
+      ? '<button class="primary" id="advance">' +
+        (pos === paper.length - 1 ? "Submit mock paper" : "Next question →") +
+        "</button>"
+      : pick
+        ? '<div role="status" class="notice"><strong>' +
+          (pick === q.answer ? "Correct" : "Answer · " + esc(q.answer)) +
+          "</strong><p>" +
+          esc(q.reason) +
+          '</p></div><div class="row">' +
+          btn("m" + q.module, "Review lesson") +
+          '<button class="primary" id="advance">' +
+          (pos === paper.length - 1 ? "See results" : "Next question →") +
+          "</button></div>"
+        : "") +
     "</section></div>"
   );
 }
@@ -129,17 +135,25 @@ document.querySelector("main").addEventListener("click", (e) => {
       return;
     attempt = null;
   } else if (p) {
-    const paper =
-      p === "retry"
-        ? attempt.paper.filter((q, i) => q.answer !== attempt.chosen[i])
-        : p === "all"
-          ? [...examBank]
-          : p === "0"
-            ? topics.map(
-                (_, i) => examBank[10 * i + Math.floor(Math.random() * 10)],
-              )
-            : examBank.filter((q) => q.module === Number(p));
+    const mock = ["A", "B"].includes(p) ? p : null;
+    const group = (n) => examBank.filter((q) => q.module === n);
+    const paper = mock
+      ? topics.flatMap((_, i) => {
+          const bank = group(i + 1),
+            k = mock === "A" ? 0 : 1;
+          return [bank[(i * 3 + k) % 10], bank[10 + ((i * 7 + k) % 15)]];
+        })
+      : p === "saved"
+        ? savedErrors()
+        : p === "retry"
+          ? attempt.paper.filter((q, i) => q.answer !== attempt.chosen[i])
+          : p === "all"
+            ? [...examBank]
+            : p === "0"
+              ? topics.map((_, i) => mix(group(i + 1))[0])
+              : group(Number(p));
     attempt = {
+      mock,
       paper: mix(paper).map((q) => ({ ...q, options: mix([...q.options]) })),
       chosen: [],
       position: 0,
@@ -147,9 +161,16 @@ document.querySelector("main").addEventListener("click", (e) => {
   } else if (b.dataset.option !== undefined) {
     attempt.chosen[attempt.position] =
       attempt.paper[attempt.position].options[+b.dataset.option];
+    if (!attempt.mock) {
+      storeAnswer(attempt.position);
+      save();
+    }
   } else if (b.id === "advance") {
     attempt.position++;
-    if (attempt.position === attempt.paper.length) recordQuiz();
+    if (attempt.position === attempt.paper.length) {
+      if (attempt.mock) attempt.paper.forEach((_, i) => storeAnswer(i));
+      recordQuiz();
+    }
   } else return;
   render(b.dataset.option === undefined);
   if (b.dataset.option !== undefined)

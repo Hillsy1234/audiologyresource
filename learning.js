@@ -126,7 +126,7 @@ function study(mode, index) {
       ? osce(i)
       : title(
           "OSCE preparation",
-          "25 fictional objective structured clinical examination stations. Practise explaining your decisions aloud, then use the checklist with a peer. These are independent exercises, not official examination criteria.",
+          "50 fictional objective structured clinical examination stations. Practise explaining your decisions aloud, then use the checklist with a peer. These are independent exercises, not official examination criteria.",
         ) +
           btn("placement", "Practise in circuits") +
           stations

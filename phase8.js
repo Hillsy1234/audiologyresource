@@ -2,7 +2,12 @@ function updatesPage() {
   return (
     title(
       "What’s changed",
-      "19 December 2026 · Version 0.10.0 · Independent clinical review pending.",
+      "19 December 2026 · Version 0.11.0 · Independent clinical review pending.",
+    ) +
+    panel(
+      "Student & exam hub",
+      "<p>500 knowledge questions, two mock papers, 150 cases and 50 OSCE stations. Practise calculations and written answers or follow a revision plan.</p>" +
+        btn("hub", "Start revising"),
     ) +
     panel(
       "20 advanced modules",

@@ -40,6 +40,46 @@ const placements = [
     "Observe how uncertainty and responsibility for follow-up are communicated.",
     "Present a fictional handover and suggest one measurable improvement for the team.",
   ],
+  [
+    "Communication support",
+    [26, 27, 28, 29, 30],
+    5,
+    "Identify a communication barrier.",
+    "Watch how the person indicates their preference.",
+    "How would you confirm consent if access changes?",
+  ],
+  [
+    "Interpreting results",
+    [31, 32, 33, 34, 35],
+    7,
+    "Identify a test limitation.",
+    "Watch how uncertainty is recorded.",
+    "What would prompt a repeat measurement?",
+  ],
+  [
+    "Paediatric decisions",
+    [36, 37, 38, 39, 40],
+    14,
+    "Choose an age-appropriate task.",
+    "Observe how responses are cross-checked.",
+    "How would you explain an inconclusive visit to a family?",
+  ],
+  [
+    "Devices and rehabilitation",
+    [41, 42, 43, 44, 45],
+    10,
+    "Agree a listening goal.",
+    "Observe a device demonstration.",
+    "What evidence of benefit would you seek at follow-up?",
+  ],
+  [
+    "Escalation and governance",
+    [46, 47, 48, 49, 50],
+    18,
+    "Locate your local escalation route.",
+    "Observe a structured handover.",
+    "Who confirms that the receiving team has taken responsibility?",
+  ],
 ];
 const reviewPrompts = [
   [
@@ -237,6 +277,9 @@ function reviewPlan() {
       "Revision plan",
       "Your latest answers and personal flags guide this list. Correct a missed question to clear it. A manual flag stays until you remove it.",
     ) +
+    btn("plan-7", "7-day plan") +
+    btn("plan-30", "30-day plan") +
+    btn("stats", "Subject results") +
     panel(
       "Specialist and advanced checks",
       "<p>" +
@@ -299,7 +342,7 @@ function placementPage(n) {
     return (
       title(
         "Placement preparation",
-        "Five practice circuits cover all 25 stations. Prepare with fictional cases, then use the discussion prompts with your supervisor. Your checklist records study activity only.",
+        "Ten practice circuits cover all 50 stations. Prepare with fictional cases, then use the discussion prompts with your supervisor. Your checklist records study activity only.",
       ) +
       panel(
         "Before any placement",

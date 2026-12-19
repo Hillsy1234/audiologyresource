@@ -129,11 +129,17 @@ async (page) => {
     .evaluateAll((links) => links.map((a) => a.hash.slice(1)));
   const routes = [
     ...sections,
+    "stats",
+    "maths",
+    "written",
+    "plan-7",
+    "plan-30",
+    "spaced",
     "watch-open",
     ...[
       ["visual", 14],
-      ["osce", 25],
-      ["placement", 5],
+      ["osce", 50],
+      ["placement", 10],
       ["practice", 21],
       ["pathways", 11],
       ["law", 11],
@@ -332,7 +338,7 @@ async (page) => {
   await go("exam");
   const result = await page.evaluate(() => {
     document.querySelector('[data-paper="all"]').click();
-    for (let j = 0; j < 200; j++) {
+    for (let j = 0; j < 500; j++) {
       let q = attempt.paper[j],
         opts = [...document.querySelectorAll("[data-option]")];
       if (opts.length !== 4 || new Set(q.options).size !== 4)
@@ -351,7 +357,7 @@ async (page) => {
     return [t.slice(0, 150), attempt.paper.length];
   });
   assert(
-    result[0].includes("199 correct") && result[1] === 1,
+    result[0].includes("499 correct") && result[1] === 1,
     "score and retry " + result,
   );
   await go("glossary");
@@ -373,17 +379,18 @@ async (page) => {
   assert((await page.locator("main details").count()) === 20, "standards");
   await go("cases-1");
   const seen = new Set();
-  for (let i = 1; i <= 75; i++) {
+  for (let i = 1; i <= 150; i++) {
     await page.locator("main details summary").click();
     seen.add(await page.locator("main .panel p").innerText());
     await page.getByText("Next case →", { exact: true }).click();
     await page.waitForFunction(
       (i) =>
-        document.querySelector("main .row small")?.textContent === i + " of 75",
-      (i % 75) + 1,
+        document.querySelector("main .row small")?.textContent ===
+        i + " of 150",
+      (i % 150) + 1,
     );
   }
-  assert(seen.size === 75, "case loop");
+  assert(seen.size === 150, "case loop");
   await go("cards");
   const count = await page.evaluate(() => {
     const items = new Set();
@@ -446,8 +453,8 @@ async (page) => {
     await page.evaluate(
       () =>
         state.history.length === 1 &&
-        state.history[0][1] === 199 &&
-        Object.keys(state.stations).length === 25,
+        state.history[0][1] === 499 &&
+        Object.keys(state.stations).length === 50,
     ),
     "practice records",
   );

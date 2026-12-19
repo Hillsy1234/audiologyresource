@@ -1,3 +1,9 @@
+# Phase 11 review • 19 December 2026
+
+The source scan matched all 134 saved fingerprints. OD104-91 and OD104-98 still have conflicting page and PDF dates. The ICO data minimisation review notice remains open. Checked the scheduled alerts on Equality Act section 20 and Mental Capacity Act section 4. No teaching change established. Retain the alerts separately from editorial flags. Link monitoring does not certify clinical accuracy.
+
+New knowledge checks use existing module terminology and explanations. Fictional OSCE material includes reference links. The workbook has one station per page with a checklist and worked discussion. Mock scores, marking guides and revision intervals are for independent study. Clinical review remains pending.
+
 # Phase 10 review • 19 December 2026
 
 All 134 monitored URLs matched release fingerprints. Nine additions cover NICE recommendations on adult hearing loss, tinnitus, glue ear and dizziness, specialist vestibular testing, CROS and BiCROS, auditory processing, music exposure and ototoxicity. UK pathways take priority. US material provides background. New fictional cases are educational and await independent clinical sign-off.
