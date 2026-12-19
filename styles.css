@@ -112,13 +112,13 @@ header {
   font-weight: 750;
   text-decoration: none;
   line-height: 1.1;
-  font-size: 17px;
+  font-size: 1.1333rem;
   letter-spacing: -0.55px;
 }
 .brand small {
   display: block;
   color: var(--teal);
-  font-size: 10px;
+  font-size: 0.6667rem;
   letter-spacing: 3px;
   margin-top: 5px;
 }
@@ -143,7 +143,7 @@ header {
   min-width: 0;
   width: 100%;
   color: inherit;
-  font-size: 14px;
+  font-size: 0.9333rem;
 }
 input::placeholder {
   color: var(--muted);
@@ -157,7 +157,7 @@ kbd {
 .country {
   margin-left: auto;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.8667rem;
 }
 #theme,
 #menu {
@@ -184,7 +184,7 @@ nav a {
   gap: 11px;
   text-decoration: none;
   padding: 9px 12px;
-  font-size: 14px;
+  font-size: 0.9333rem;
   color: var(--muted);
   font-weight: 500;
   border-radius: 8px;
@@ -201,7 +201,7 @@ nav a.active {
 }
 nav h2,
 .tag {
-  font-size: 11px;
+  font-size: 0.7333rem;
   text-transform: uppercase;
   letter-spacing: 1.5px;
   font-weight: 700;
@@ -210,7 +210,7 @@ nav h2,
 nav h2 {
   margin: 22px 12px 7px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.6667rem;
 }
 svg.icon {
   height: 19px;
@@ -245,7 +245,7 @@ main {
 .hero p {
   color: #d1e6ec;
   max-width: 54%;
-  font-size: 16px;
+  font-size: 1.0667rem;
   margin: 10px 0 23px;
 }
 .hero h1 {
@@ -284,10 +284,10 @@ h1 {
   margin: 12px 0;
 }
 h2 {
-  font-size: 22px;
+  font-size: 1.4667rem;
 }
 h3 {
-  font-size: 17px;
+  font-size: 1.1333rem;
 }
 p {
   margin: 8px 0 15px;
@@ -295,7 +295,7 @@ p {
 }
 .lead {
   max-width: 75ch;
-  font-size: 16px;
+  font-size: 1.0667rem;
   margin-bottom: 24px;
 }
 .flex,
@@ -313,7 +313,7 @@ p {
 }
 .heading a,
 .link {
-  font-size: 14px;
+  font-size: 0.9333rem;
   font-weight: 600;
   text-decoration: none;
 }
@@ -346,7 +346,7 @@ details {
 .tile p,
 .item p {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.9333rem;
 }
 .tile h3 {
   margin-bottom: 5px;
@@ -374,7 +374,7 @@ details {
 }
 .quiet,
 small {
-  font-size: 13px;
+  font-size: 0.8667rem;
   color: var(--muted);
 }
 .progress {
@@ -383,7 +383,7 @@ small {
   display: flex;
   align-items: center;
   gap: 20px;
-  font-size: 14px;
+  font-size: 0.9333rem;
 }
 .track {
   flex: 1;
@@ -412,7 +412,7 @@ small {
 }
 .item .badge {
   font-weight: 650;
-  font-size: 14px;
+  font-size: 0.9333rem;
 }
 .panel {
   margin: 15px 0;
@@ -425,7 +425,7 @@ small {
   max-width: 880px;
 }
 .reader p {
-  font-size: 16px;
+  font-size: 1.0667rem;
   line-height: 1.72;
 }
 .reader .panel {
@@ -437,7 +437,7 @@ small {
   background: var(--wash);
   border-radius: 7px;
   margin: 19px 0;
-  font-size: 14px;
+  font-size: 0.9333rem;
 }
 .primary {
   background: var(--teal);
@@ -494,7 +494,7 @@ form textarea {
   min-height: 260px;
   flex-direction: column;
   padding: 32px;
-  font-size: 21px;
+  font-size: 1.4rem;
   line-height: 1.5;
   gap: 20px;
 }
@@ -508,7 +508,7 @@ form textarea {
   background: linear-gradient(120deg, #102c47, #103e50);
   color: #d2e6eb;
   padding: 34px clamp(18px, 5vw, 80px);
-  font-size: 14px;
+  font-size: 0.9333rem;
   overflow-wrap: anywhere;
 }
 .dark .site-end {
@@ -585,7 +585,7 @@ form textarea {
 }
 .end-columns details summary,
 .end-row strong {
-  font-size: 15px;
+  font-size: 1rem;
   color: #94e9dc;
   font-weight: 700;
 }
@@ -623,7 +623,7 @@ form textarea {
   color: inherit;
 }
 .site-end small {
-  font-size: 13px;
+  font-size: 0.8667rem;
 }
 @media (max-width: 760px) {
   .end-columns {
@@ -704,7 +704,7 @@ form textarea {
   }
   .brand {
     width: auto;
-    font-size: 15px;
+    font-size: 1rem;
   }
   .brand svg {
     width: 34px;
@@ -758,7 +758,7 @@ form textarea {
     width: 100%;
   }
   .hero p {
-    font-size: 14px;
+    font-size: 0.9333rem;
   }
   .hero {
     padding: 22px;
@@ -798,17 +798,17 @@ form textarea {
     margin-top: 22px;
   }
   .brand {
-    font-size: 14px;
+    font-size: 0.9333rem;
   }
   h2 {
-    font-size: 20px;
+    font-size: 1.3333rem;
   }
   main {
     padding: 14px;
   }
   .card {
     padding: 18px;
-    font-size: 18px;
+    font-size: 1.2rem;
   }
 }
 @media print {
@@ -1000,7 +1000,7 @@ form textarea {
     padding: 4px;
   }
   #primary a {
-    font-size: 13px;
+    font-size: 0.8667rem;
     line-height: 1.25;
     padding: 4px;
   }
@@ -1012,7 +1012,7 @@ form textarea {
   }
   #enquiry .field,
   #enquiry textarea {
-    font-size: 16px;
+    font-size: 1.0667rem;
   }
 }
 @media print {
@@ -1077,7 +1077,7 @@ html {
   input,
   select,
   textarea {
-    font-size: 16px;
+    font-size: 1.0667rem;
   }
 }
 @media print {
@@ -1132,4 +1132,239 @@ html {
 #watch button:disabled {
   opacity: 0.7;
   cursor: default;
+}
+:root {
+  --plot0: #006864;
+  --plot1: #9a4219;
+  scroll-padding-top: 86px;
+}
+:root.dark {
+  --plot0: #80f4de;
+  --plot1: #ffba91;
+}
+#reading9 {
+  font-weight: 750;
+  min-width: 40px;
+  min-height: 40px;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+}
+#nav details {
+  background: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  margin: 6px 0;
+}
+#nav summary {
+  padding: 11px 8px;
+  font-size: 0.89rem;
+  color: var(--teal);
+  font-weight: 700;
+}
+#nav details[open] summary {
+  margin-bottom: 0;
+}
+#nav a {
+  overflow-wrap: anywhere;
+}
+#nav a svg {
+  flex-shrink: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--plot1);
+  outline-offset: 3px;
+}
+.figure9 {
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.plot9,
+.simple9 {
+  display: block;
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  height: auto;
+}
+.plot9 text {
+  fill: currentColor;
+  font:
+    600 19px Arial,
+    sans-serif;
+}
+.plot9 {
+  color: var(--ink);
+}
+.figure9 figcaption {
+  margin: 16px 0;
+}
+.values9 {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.values9 th,
+.values9 td {
+  padding: 7px 2px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.values9 caption {
+  font-weight: bold;
+  margin: 10px 0;
+}
+.legend9 {
+  text-align: center;
+  font-weight: 650;
+}
+.compare9 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+.compare9 a {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-weight: 600;
+}
+.compare9 .legend9 {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+:root[data-size="115"] {
+  font-size: 17.25px;
+}
+:root[data-size="130"] {
+  font-size: 19.5px;
+}
+:root[data-size="150"] {
+  font-size: 22.5px;
+}
+.read-spacing :is(main, footer, nav, .field, button, select, textarea) {
+  line-height: 1.85;
+  letter-spacing: 0.06em;
+  word-spacing: 0.14em;
+}
+:root.read-contrast {
+  --bg: #fff;
+  --panel: #fff;
+  --ink: #000;
+  --muted: #000;
+  --teal: #003670;
+  --line: #111;
+  --wash: #def0ff;
+  --plot0: #001654;
+  --plot1: #871000;
+}
+:root.read-contrast.dark {
+  --bg: #000;
+  --panel: #000;
+  --ink: #fff;
+  --muted: #fff;
+  --teal: #ffed72;
+  --line: #fff;
+  --wash: #142e41;
+  --plot0: #fff;
+  --plot1: #ffed72;
+}
+.read-contrast .hero {
+  background: #00142b;
+  color: #fff;
+}
+.read-contrast .hero :is(p, .tag) {
+  color: #fff;
+}
+.read-contrast .hero .btn {
+  background: white;
+  color: black;
+}
+.read-contrast a {
+  text-decoration: underline;
+}
+.read-motion *,
+.read-motion {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  html {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+main,
+nav,
+footer {
+  overflow-wrap: anywhere;
+}
+main :is(input, select, textarea, button, .btn, .flex > *, .row > *) {
+  min-width: 0;
+  max-width: 100%;
+}
+:root:not([data-size="100"]) main .grid,
+.read-spacing main .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+@media (max-width: 620px) {
+  :root {
+    scroll-padding-top: 126px;
+  }
+  #theme,
+  #menu {
+    padding: 7px;
+  }
+  header .brand {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+  }
+  header .brand svg {
+    display: none;
+  }
+  header .brand small {
+    font-size: 10px;
+  }
+  header #theme,
+  header #menu {
+    font-size: 15px;
+  }
+  #reading9 {
+    min-width: 36px;
+    min-height: 36px;
+    font-size: 15px;
+  }
+  #nav summary {
+    padding: 12px 6px;
+  }
+  :root:not([data-size="100"]) .tile,
+  .read-spacing .tile {
+    flex-wrap: wrap;
+  }
+}
+@media print {
+  #reading9 {
+    display: none;
+  }
+  .figure9,
+  .plot9 {
+    break-inside: avoid;
+  }
+}
+
+:root.dark .plot9 path[stroke="currentColor"] {
+  stroke: #ab7b4f;
 }

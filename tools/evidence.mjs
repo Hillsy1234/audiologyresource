@@ -2,6 +2,7 @@
 export function catalogue(
   registry,
   {
+    visualCases,
     sources,
     sourceKeys,
     topics,
@@ -33,6 +34,15 @@ export function catalogue(
   };
   const cite = (keys, route, title) =>
     keys.split(" ").forEach((k) => add(sources[k][2], route, title));
+  cite(
+    "culture9 bsl9 interpreters9 access bda",
+    "deaf",
+    "BSL and Deaf culture",
+  );
+  visualCases.forEach(([title, , , , , , , , , keys, p], i) => {
+    cite(keys, "visual-" + (i + 1), title);
+    if (p !== null) add(procedures[p][2], "visual-" + (i + 1), title);
+  });
   cite("practiceIndex", "practice", "BSA Practice Guidance");
   topics.forEach(([title], i) =>
     cite(

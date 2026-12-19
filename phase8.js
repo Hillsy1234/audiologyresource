@@ -2,11 +2,18 @@ function updatesPage() {
   return (
     title(
       "What’s changed",
-      "19 December 2026 · Version 0.8.0 · Independent clinical review pending.",
+      "19 December 2026 · Version 0.9.0 · Independent clinical review pending.",
+    ) +
+    panel(
+      "Visual learning and access",
+      "<p>14 fictional examples now pair charts and diagrams with clinical reasoning, sample notes and plain language. New reading preferences, illustrated summaries and BSL resources are available from the menu.</p>" +
+        btn("visual", "Explore the cases") +
+        " " +
+        btn("access", "Reading settings"),
     ) +
     panel(
       "Source review",
-      "<p>All 122 links matched the release baselines on the final scan. We checked three outstanding questions against the publishers again. The two BSA documents are still listed as current. Their dates remain inconsistent. The ICO still marks its data minimisation guidance as under review.</p>" +
+      "<p>All 125 links matched the release baselines on the final scan. We checked three outstanding questions against the publishers again. The two BSA documents are still listed as current. Their dates remain inconsistent. The ICO still marks its data minimisation guidance as under review.</p>" +
         btn("watch-open", "See the three open checks") +
         " " +
         btn("checks", "Read the December review"),

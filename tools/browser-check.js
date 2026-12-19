@@ -100,7 +100,7 @@ async (page) => {
       const group = groups.nth(i);
       if (width === 320) await group.locator("summary").click();
       assert(
-        (await group.locator("a").count()) === (i === 2 ? 8 : 6) &&
+        (await group.locator("a").count()) === (i === 2 ? 9 : 6) &&
           (await group.locator("a").last().isVisible()),
         "footer group " + i,
       );
@@ -131,6 +131,7 @@ async (page) => {
     ...sections,
     "watch-open",
     ...[
+      ["visual", 14],
       ["osce", 25],
       ["placement", 5],
       ["practice", 21],
@@ -265,7 +266,7 @@ async (page) => {
   await go("watch");
   await page.locator("#refreshStatus:enabled").waitFor();
   assert(
-    (await page.locator("#sourceResults details").count()) === 122,
+    (await page.locator("#sourceResults details").count()) === 125,
     "all monitored links",
   );
   assert(

@@ -19,8 +19,10 @@ const data = [
   "content/specialist.js",
   "content/december.js",
   "content/phase6.js",
+  "content/visual.js",
 ];
 const {
+  visualCases,
   chapters,
   principles,
   procedureStudy,
@@ -50,7 +52,7 @@ const {
   deepDive,
 } = vm.runInNewContext(
   data.map((p) => readFileSync(p, "utf8")).join("\n") +
-    ";({chapters,principles,procedureStudy,bodies,decemberChecks,lessons,checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
+    ";({visualCases,chapters,principles,procedureStudy,bodies,decemberChecks,lessons,checkedSources,additions,practiceDocs,readingTasks,fieldGuides,topics,sources,procedureNotes,procedures,terms,deck,cases,companions,guidance,sourceKeys,review,professional,law,anatomy,stations,deepDive})",
 );
 assert.equal(topics.length, 20);
 assert.equal(procedures.length, 18);
@@ -114,7 +116,7 @@ for (const [id, task] of readingTasks) assert(topics[id - 1] && task);
 for (const [name, year, url] of practiceDocs)
   assert(name && year && new URL(url).protocol === "https:");
 assert.equal(readingTasks.length, practiceDocs.length);
-assert.equal(new Set([...urls, ...practiceDocs.map((r) => r[2])]).size, 122);
+assert.equal(new Set([...urls, ...practiceDocs.map((r) => r[2])]).size, 125);
 assert.equal(new Set(additions.flat().map((r) => r[2])).size, 200);
 assert.equal(new Set(terms.map(([t]) => t.toLowerCase())).size, 500);
 for (const [i, group] of additions.entries()) {
@@ -138,6 +140,8 @@ for (const path of [
   "phase6.js",
   "phase7.js",
   "phase8.js",
+  "reading.js",
+  "phase9.js",
   ...anatomy.map(([name]) => "assets/" + name + ".svg"),
 ]) {
   const content = readFileSync(path, "utf8");
@@ -203,7 +207,36 @@ for (const [, url, note, pending, pdf] of decemberChecks)
       (!pdf || urls.includes(pdf)),
   );
 assert.equal(registry.filter((r) => r.review).length, 3);
+const chartSpec = vm.runInNewContext(
+  readFileSync("phase9.js", "utf8").split("function clinicalGraphic")[0] +
+    ";chartSpec",
+);
+assert.equal(visualCases.length, 14);
+for (const row of visualCases) {
+  const [t, , m, , , , , , , keys, p, [kind, ...series]] = row;
+  assert(
+    t &&
+      topics[m - 1] &&
+      row.slice(0, 9).every(Boolean) &&
+      keys.split(" ").every((k) => sources[k]) &&
+      (p === null || procedures[p]),
+  );
+  if (!["ear", "aid"].includes(kind)) {
+    const [, x, , ticks] = chartSpec[kind];
+    for (const a of series)
+      assert(
+        a.length === x.length &&
+          a.every(
+            (v) =>
+              Number.isFinite(v) &&
+              v >= Math.min(...ticks) &&
+              v <= Math.max(...ticks),
+          ),
+      );
+  }
+}
 const evidence = catalogue(registry, {
+  visualCases,
   sources,
   sourceKeys,
   topics,
@@ -222,7 +255,7 @@ const evidence = catalogue(registry, {
   guidance,
   professional,
 });
-assert.equal(evidence.length, 122);
+assert.equal(evidence.length, 125);
 assert.equal(evidence.filter((r) => r.relatedFlag).length, 2);
 assert(
   evidence.every(

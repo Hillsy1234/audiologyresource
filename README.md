@@ -2,6 +2,12 @@
 
 [Live site](https://ultimate-audiology-resource.netlify.app/) · [Learning index](https://ultimate-audiology-resource.netlify.app/learning/)
 
+## Phase 9 · 19 December 2026
+
+[Clinical interpretation](https://ultimate-audiology-resource.netlify.app/#visual) contains 14 fictional worked examples. The values in content/visual.js generate both the graphs and the tables. The simplified illustrations do not represent individual patients. Changes to the source records require clinical review. The current release remains independent learning material awaiting sign-off.
+
+[Reading settings](https://ultimate-audiology-resource.netlify.app/#access) use separate browser storage shared by the app and the learning index. The mobile menu opens at the first group and Escape returns to the menu button. Run tools/reading-check.js through Playwright CLI in a disposable profile. Review Easy Read drafts with readers before claiming suitability.
+
 ## Phase 8 · 19 December 2026
 
 Open [the evidence register](https://ultimate-audiology-resource.netlify.app/#watch) or [the open checks](https://ultimate-audiology-resource.netlify.app/#watch-open). Search by source, document or related lesson. CSV downloads contain the current selection and public evidence only. The register uses a generated catalogue from tools/evidence.mjs and overlays scheduled results. It remains searchable if the scheduled service fails. tools/register-check.js exercises simulated outages and recovery in an isolated Playwright session.

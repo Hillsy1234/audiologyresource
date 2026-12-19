@@ -11,7 +11,7 @@ export function fingerprint(body, pdf, url) {
         .trim();
   // RNID rotates a hidden feedback field label on each response.
   const text =
-    url === "https://rnid.org.uk/information-and-support/" && !pdf
+    url?.startsWith("https://rnid.org.uk/") && !pdf
       ? value.replace(
           /Back to top [^<>]{1,32} This field is for validation purposes and should be left unchanged\./,
           "Back to top [feedback validation]",
@@ -25,7 +25,7 @@ export async function inspect(row, timeout = 11000) {
   try {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(timeout),
-      headers: { "user-agent": "AudiologyResource/0.8 editorial link check" },
+      headers: { "user-agent": "AudiologyResource/0.9 editorial link check" },
     });
     if (res.status !== 200) throw Error("HTTP " + res.status);
     const pdf = /\.pdf$/i.test(url),

@@ -1,3 +1,11 @@
+# Phase 9 review • 19 December 2026
+
+Checked the worked examples against the linked sources including the BSA pure tone procedure section 8.6, adult 226 Hz tympanometry, verification, speech in noise and ear examination. The cases and graphics are original educational examples. They do not specify patient management. Independent clinical review is outstanding.
+
+The scan covered 125 URLs, including three new BSL and Deaf culture links. RNID feedback label variation was isolated using repeated responses. Content changes still alter the comparison. Both BSA dates and the ICO review notice remain flagged. The manual section 20 comparison matched, and scheduled observations remain separate.
+
+The local route test passed 261 routes at mobile and desktop widths. Keyboard checks included skip, mobile menu, Escape and reading settings. Selected 320 pixel layouts passed with 150 percent text, increased spacing, high contrast and reduced motion. Guidepup virtual screen reader output was inspected on selected pages, including graph descriptions, tables and checkboxes. Native assistive technology and reader validation are still needed. No claim of full WCAG compliance is made.
+
 # Phase 8 review • 19 December 2026
 
 The manual scan matched all 122 baselines. The earlier scheduled difference on [Equality Act section 20](https://www.legislation.gov.uk/ukpga/2010/15/section/20) remains visible until a later scheduled observation. Subsections 5 and 6 still support the teaching point on auxiliary aids and accessible information. The cause of the earlier difference is unknown.

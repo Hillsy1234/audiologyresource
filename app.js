@@ -33,6 +33,7 @@ const esc = (s) =>
 const groups = {
   Workspace: [
     ["home", "Start here", "home"],
+    ["access", "Reading settings", "book"],
     ["dashboard", "My learning", "star"],
     ["review", "Revision plan", "check"],
     ["routes", "Clinical Route Finder", "path"],
@@ -41,9 +42,14 @@ const groups = {
     ["saved", "Bookmarks", "star"],
   ],
   "Clinical learning": [
+    ["visual", "Clinical interpretation", "wave"],
     ["modules", "Core modules", "book"],
     ["specialist", "Specialist modules", "book"],
     ["theory", "Theory into practice", "path"],
+    ["easy", "Easy Read", "book"],
+    ["deaf", "BSL and Deaf culture", "case"],
+  ],
+  "Guidance and standards": [
     ["bodies", "Professional bodies", "case"],
     ["anatomy", "Anatomy atlas", "wave"],
     ["law", "Legislation", "book"],
@@ -120,7 +126,12 @@ $("#magnify").innerHTML = icon("search");
 function menu(show) {
   $("aside").classList.toggle("open", show);
   $("#menu").setAttribute("aria-expanded", String(show));
+  if (show) $("#nav summary").focus();
 }
+document.addEventListener("focusin", (e) => {
+  if ($("aside").classList.contains("open") && !e.target.closest("aside,#menu"))
+    menu(false);
+});
 $("#menu").onclick = () => menu(!$("aside").classList.contains("open"));
 const num = (n) => String(n).padStart(2, "0");
 const tag = (t) => '<span class="tag">' + t + "</span>";
@@ -376,6 +387,25 @@ function home() {
     '<a class="btn" href="/learning/">Learning index</a>' +
     btn("downloads", "Downloads") +
     "</div>" +
+    heading("Visual learning") +
+    item(
+      "visual",
+      "Clinical interpretation",
+      "14 illustrated cases · Charts, measurements and worked explanations",
+      icon("wave"),
+    ) +
+    item(
+      "easy",
+      "Easy Read summaries",
+      "Hearing checks in everyday words",
+      icon("book"),
+    ) +
+    item(
+      "deaf",
+      "BSL and Deaf culture",
+      "Language, identity and communication support",
+      icon("case"),
+    ) +
     heading("Study and assessment") +
     '<div class="grid">' +
     tile(
@@ -505,7 +535,7 @@ function home() {
     item(
       "watch",
       "Evidence register",
-      "Search 122 sources, find related lessons or download a report",
+      "Search 125 sources, find related lessons or download a report",
       icon("search"),
     ) +
     item(
@@ -546,6 +576,7 @@ function moduleView(n) {
     panel("Key ideas", "<p>" + lesson + "</p>") +
     panel(aim, "<p>" + explanation + "</p>") +
     clinical(n) +
+    visualCases.map((r, i) => (r[2] === n ? visualLink(i) : "")).join("") +
     chapters.map((r, i) => (r[1] === n ? chapterLink(i) : "")).join("") +
     '<div class="notice"><strong>Recording exercise</strong><br>' +
     exercise +
@@ -689,7 +720,15 @@ function finder(q = "") {
           .join("")
       : "") +
       (text
-        ? phaseMatches(match) + learningMatches(match) + termMatches(text, 8)
+        ? visualCases
+            .map((r, i) => (match(r.flat(2).join(" ")) ? visualLink(i) : ""))
+            .join("") +
+          (match("BSL Deaf culture language interpreters")
+            ? item("deaf", "BSL and Deaf culture")
+            : "") +
+          phaseMatches(match) +
+          learningMatches(match) +
+          termMatches(text, 8)
         : "") +
       (text
         ? cases
@@ -964,6 +1003,10 @@ function view(id) {
     n = +v;
   if (["specialist", "theory", "bodies", "checks"].includes(mode))
     return phaseView(mode, n);
+  if (mode === "visual") return visuals(n);
+  if (id === "easy") return easyPage();
+  if (id === "deaf") return deafPage();
+  if (id === "access") return accessPage();
   if (id === "updates") return updatesPage();
   if (id === "watch-open") return sourceWatch();
   if (mode === "placement") return placementPage(n);
@@ -1057,11 +1100,11 @@ function view(id) {
         btn("watch", "Search the evidence register") +
         title(
           "Source library",
-          "85 professional and background links plus 18 BSA procedures and 21 practice guidance entries. Two documents appear in both collections. Follow the original links for current versions.",
+          "88 professional and background links plus 18 BSA procedures and 21 practice guidance entries. Two documents appear in both collections. Follow the original links for current versions.",
         ) +
         panel(
           "19 December 2026 · Link check",
-          "<p>122 distinct links reached. The December log covers 47 flagged pages. Earlier notes below cover the 21 original flags and three further pages. Link checks alone cannot establish clinical accuracy.</p>",
+          "<p>125 distinct links reached. The December log covers 47 flagged pages. Earlier notes below cover the 21 original flags and three further pages. Link checks alone cannot establish clinical accuracy.</p>",
         ) +
         btn("practice", "Practice Guidance library") +
         reviewNotes() +
@@ -1154,7 +1197,7 @@ function view(id) {
         ) +
         panel(
           "Learning records on this device",
-          '<p>Your browser stores progress, the last module, bookmarks, theme, confidence ratings, saved card references, goals, OSCE checklist counts, up to 50 completed quiz scores and CPD reflections locally. Downloaded backups include these records in plain text. Keep them private. The learning tools do not send these records to us or to a regulator. Individual quiz answers last until you reset the paper or reload the page.</p><p>Anyone using this browser profile may see your notes. Keep patient information out of them. Clearing site data, closing a private session or resetting a device may erase your work. Export your reflections first and keep the file secure.</p><p>Clearing local data leaves downloaded files and submitted enquiries intact.</p><div class="flex">' +
+          '<p>Your browser stores progress, the last module, bookmarks, theme, reading settings, confidence ratings, saved card references, goals, OSCE checklist counts, up to 50 completed quiz scores and CPD reflections locally. Reading settings stay on this device. Downloaded backups contain your learning records in plain text. Keep them private. The learning tools do not send these records to us or to a regulator. Individual quiz answers last until you reset the paper or reload the page.</p><p>Anyone using this browser profile may see your notes. Keep patient information out of them. Clearing site data, closing a private session or resetting a device may erase your work. Export your reflections first and keep the file secure.</p><p>Clearing local data leaves downloaded files and submitted enquiries intact.</p><div class="flex">' +
             btn("cpd", "Open CPD Log") +
             '<button id="reset">Clear local learning data</button></div>',
         ) +
@@ -1283,12 +1326,25 @@ function render(move = false) {
       link.setAttribute("aria-current", id === section ? "page" : "location");
     else link.removeAttribute("aria-current");
   }
+  const expanded = new Set(
+    [...document.querySelectorAll("#nav details[open]")].map(
+      (el) => el.dataset.name,
+    ),
+  );
   $("#nav").innerHTML = Object.entries(groups)
     .map(
       ([name, links]) =>
-        "<h2>" +
+        '<details data-name="' +
         name +
-        "</h2>" +
+        '" ' +
+        (links.some(([k]) => k === active) ||
+        expanded.has(name) ||
+        (!expanded.size && name === "Workspace")
+          ? "open"
+          : "") +
+        "><summary>" +
+        name +
+        "</summary>" +
         links
           .map(
             ([key, t, k]) =>
@@ -1301,7 +1357,8 @@ function render(move = false) {
               t +
               "</a>",
           )
-          .join(""),
+          .join("") +
+        "</details>",
     )
     .join("");
   main.dataset.route = id;
@@ -1338,6 +1395,7 @@ window.addEventListener("hashchange", () => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
+    if ($("aside").classList.contains("open")) $("#menu").focus();
     menu(false);
     $("#search").blur();
   }
@@ -1435,6 +1493,7 @@ document.addEventListener("click", (e) => {
       )
     ) {
       localStorage.removeItem(key);
+      localStorage.removeItem("audiology-reading");
       location.reload();
     }
     return;

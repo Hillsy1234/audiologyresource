@@ -328,7 +328,11 @@ Object.assign(sources, {
     "IQIPS accreditation overview (PDF)",
     "https://www.ukas.com/wp-content/uploads/2022/12/UKAS-IQIPS-accreditation.pdf",
   ],
-  rnid: ["RNID", "Hearing loss and deafness support", "https://rnid.org.uk/information-and-support/"],
+  rnid: [
+    "RNID",
+    "Hearing loss and deafness support",
+    "https://rnid.org.uk/information-and-support/",
+  ],
   ndcs: [
     "National Deaf Children’s Society",
     "Support for deaf children and families",
@@ -493,5 +497,22 @@ Object.assign(sources, {
     "BSA",
     "Visual Reinforcement Audiometry · linked PDF",
     "https://www.thebsa.org.uk/wp-content/uploads/2025/09/OD104-37-BSA-RP-Visual-Reinforcement-Audiometry-v1.2-June-2025-.pdf",
+  ],
+});
+Object.assign(sources, {
+  culture9: [
+    "British Deaf Association",
+    "BSL and Deaf culture",
+    "https://bda.org.uk/about-bsl-and-deaf-culture/",
+  ],
+  bsl9: [
+    "RNID",
+    "British Sign Language learning resources",
+    "https://rnid.org.uk/information-and-support/deaf-awareness/british-sign-language/",
+  ],
+  interpreters9: [
+    "RNID",
+    "British Sign Language interpreters",
+    "https://rnid.org.uk/employers-and-professionals/providing-communication-support/british-sign-language-interpreters/",
   ],
 });
