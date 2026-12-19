@@ -20,8 +20,81 @@ async (page) => {
         .evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
   };
   await go("home");
+  const primary = page.locator("#primary a");
+  assert(
+    (await primary.allTextContents()).join("|") ===
+      "Learning Resource|Flashcards|Glossary|CPD Log|About Us|Contact Us",
+    "six headings",
+  );
+  for (const width of [320, 801, 1360]) {
+    await page.setViewportSize({ width, height: 840 });
+    for (const id of ["home", "cards", "glossary", "cpd", "about", "contact"]) {
+      await page.locator('#primary a[href="#' + id + '"]').click();
+      await page.locator('main[data-route="' + id + '"]').waitFor();
+      assert(
+        (await page
+          .locator('#primary a.active[href="#' + id + '"]')
+          .count()) === 1,
+        id + " navigation",
+      );
+      assert(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        id + " overflow " + width,
+      );
+    }
+  }
+  const form = page.locator("#enquiry");
+  const send = form.locator("button");
+  let posts = [];
+  const mock = async (route) => {
+    const req = route.request();
+    if (req.method() !== "POST") return route.continue();
+    posts.push(Object.fromEntries(new URLSearchParams(req.postData())));
+    await route.fulfill({
+      status: posts.length === 1 ? 503 : 200,
+      body: "test",
+    });
+  };
+  await page.route(base, mock);
+  await send.click();
+  assert(
+    !posts.length && (await form.evaluate((f) => !f.checkValidity())),
+    "empty submission blocked",
+  );
+  await form.locator("[name=name]").fill("Website QA");
+  await form.locator("[name=email]").fill("qa@example.com");
+  await form.locator("select").selectOption({ index: 1 });
+  await form.locator("textarea").fill("Test & retry");
+  await form.locator("[type=checkbox]").check();
+  await send.click();
+  await form.getByText(/confirm delivery/).waitFor();
+  assert(
+    (await form.locator("textarea").inputValue()) === "Test & retry",
+    "retry retains message",
+  );
+  await send.click();
+  await form.getByText(/Thank you/).waitFor();
+  await page.unroute(base, mock);
+  assert(
+    posts.length === 2 &&
+      posts[1]["form-name"] === "audiology-contact" &&
+      posts[1]["bot-field"] === "" &&
+      posts[1].message === "Test & retry" &&
+      posts[1].contact_consent === "yes",
+    "contact payload",
+  );
+  assert(
+    await page.evaluate(
+      () =>
+        state.log.length === 0 &&
+        !document.querySelector("#enquiry textarea").value,
+    ),
+    "CPD separation",
+  );
   const sections = await page
-    .locator("nav a")
+    .locator("#nav a")
     .evaluateAll((links) => links.map((a) => a.hash.slice(1)));
   const routes = [
     ...sections,

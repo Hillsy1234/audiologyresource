@@ -1,5 +1,7 @@
 const $ = (s) => document.querySelector(s);
 const main = $("main");
+const enquiry = $("#enquiry");
+enquiry.remove();
 const shapes = {
   home: "M3 10 12 3l9 7v11h-6v-7H9v7H3Z",
   book: "M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15",
@@ -58,6 +60,7 @@ const groups = {
   Library: [
     ["sources", "Source library", "folder"],
     ["about", "About Us", "info"],
+    ["contact", "Contact Us", "info"],
     ["privacy", "Privacy & data", "folder"],
   ],
 };
@@ -1058,6 +1061,17 @@ function view(id) {
       );
     case "about":
       return aboutUs();
+    case "contact":
+      return (
+        '<div class="reader">' +
+        title(
+          "Contact Us",
+          "Get in touch with Daily Mindset Moments CIC about the Ultimate Audiology Resource, training, partnerships or digital projects.",
+        ) +
+        "<p>Spotted a mistake or have an idea for a lesson? Include the page title and, for a correction, a link to the relevant source if you have one.</p>" +
+        '<div class="notice" id="contact-warning"><strong>Before you send</strong><br>Leave out patient names, NHS numbers, test results and identifiable case details. For personal clinical advice or urgent help, contact the appropriate healthcare service.</div>' +
+        '<div id="contact-slot"></div></div>'
+      );
     case "privacy":
       return (
         title(
@@ -1067,6 +1081,11 @@ function view(id) {
         panel(
           "Your information",
           '<p>Progress, bookmarks, theme and reflections stay in this browser profile. They are not synced. Export reflections before clearing browser data. External resources open on their publishers’ sites. Do not enter patient information.</p><button id="reset">Clear local learning data</button>',
+        ) +
+        panel(
+          "Contact enquiries",
+          "<p>When you send an enquiry, Netlify Forms stores the contact details, topic and message you provide for Daily Mindset Moments CIC to review and respond to. Your CPD entries stay separate. Clearing local learning data will not delete a submitted enquiry.</p>" +
+            btn("contact", "Contact Us"),
         ) +
         item("sources", "Sources and review status")
       );
@@ -1101,6 +1120,20 @@ function render(move = false) {
         : id.startsWith("sheet-")
           ? "templates"
           : id.split("-")[0];
+  const section = ["cards", "glossary", "cpd", "about", "contact"].includes(
+    active,
+  )
+    ? active
+    : active === "privacy"
+      ? ""
+      : "home";
+  for (const link of document.querySelectorAll("#primary a")) {
+    const current = link.hash === "#" + section;
+    link.classList.toggle("active", current);
+    if (current)
+      link.setAttribute("aria-current", id === section ? "page" : "location");
+    else link.removeAttribute("aria-current");
+  }
   $("#nav").innerHTML = Object.entries(groups)
     .map(
       ([name, links]) =>
@@ -1128,8 +1161,13 @@ function render(move = false) {
     "<footer>Independent learning resource · Clinical review pending · " +
     btn("about", "About Us") +
     " " +
+    btn("contact", "Contact Us") +
+    " " +
+    btn("sources", "Source library") +
+    " " +
     btn("privacy", "Privacy & data") +
     "</footer>";
+  if (id === "contact") $("#contact-slot").append(enquiry);
   document.title =
     main.querySelector("h1").innerText.replaceAll("\n", " ") + " | Audiology";
   if (move) {
@@ -1262,7 +1300,40 @@ main.onchange = (e) => {
   if (e.target.id === "filter")
     location.hash = route().split("-")[0] + "-" + e.target.value;
 };
+enquiry.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const button = enquiry.querySelector("button");
+  if (button.disabled) return;
+  const status = enquiry.querySelector("[role=status]");
+  const message = enquiry.elements.namedItem("message");
+  if (!message.value.trim()) {
+    status.textContent = "Please enter a message.";
+    message.focus();
+    return;
+  }
+  const body = new URLSearchParams(new FormData(enquiry));
+  button.disabled = true;
+  status.textContent = "Sending…";
+  try {
+    const response = await fetch("/", {
+      method: "POST",
+      body,
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!response.ok) throw Error("Submission failed");
+    enquiry.reset();
+    status.textContent =
+      "Thank you. Your message has been submitted to Daily Mindset Moments CIC.";
+  } catch {
+    status.textContent =
+      "We couldn’t confirm delivery. Your message is still here. Check your connection and try again.";
+  } finally {
+    button.disabled = false;
+    if (enquiry.isConnected) status.focus();
+  }
+});
 main.onsubmit = (e) => {
+  if (e.target.id !== "log") return;
   e.preventDefault();
   const data = [...new FormData(e.target).values()].map((s) => s.trim());
   if (data.some((s) => !s)) {

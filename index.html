@@ -38,9 +38,106 @@
       <span class="country">UK guidance · England pathways</span>
       <button id="theme" aria-label="Toggle dark mode"></button>
     </header>
+    <nav id="primary" aria-label="Main">
+      <a href="#home">Learning Resource</a>
+      <a href="#cards">Flashcards</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#cpd">CPD Log</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
     <div class="shell">
       <aside><nav id="nav" aria-label="Learning resources"></nav></aside>
       <main id="main" tabindex="-1"></main>
+    </div>
+    <!-- Static HTML for Netlify detection. The app moves this same form into Contact Us. -->
+    <div hidden>
+      <form
+        class="panel"
+        id="enquiry"
+        name="audiology-contact"
+        method="POST"
+        action="/"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+      >
+        <h2>Send an enquiry</h2>
+        <input type="hidden" name="form-name" value="audiology-contact" />
+        <input
+          type="hidden"
+          name="subject"
+          value="Ultimate Audiology Resource enquiry"
+        />
+        <div hidden>
+          <label
+            >Leave this blank<input
+              name="bot-field"
+              tabindex="-1"
+              autocomplete="off"
+          /></label>
+        </div>
+        <div class="contact-fields">
+          <label
+            >Your name<input
+              class="field"
+              name="name"
+              autocomplete="name"
+              maxlength="100"
+              required
+              pattern=".*\S.*"
+          /></label>
+          <label
+            >Email address<input
+              class="field"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              required
+          /></label>
+          <label
+            >Organisation (optional)<input
+              class="field"
+              name="organisation"
+              autocomplete="organization"
+              maxlength="150"
+          /></label>
+          <label
+            >Enquiry type<select class="field" name="project_type" required>
+              <option value="">Choose a topic</option>
+              <option>Resource feedback</option>
+              <option>Report a correction</option>
+              <option>Technical or accessibility issue</option>
+              <option>Training and education</option>
+              <option>Partnership or digital project</option>
+              <option>General enquiry</option>
+            </select></label
+          >
+        </div>
+        <label
+          >Message<textarea
+            name="message"
+            rows="5"
+            maxlength="4000"
+            required
+            aria-describedby="contact-warning"
+          ></textarea>
+        </label>
+        <label class="consent"
+          ><input type="checkbox" name="contact_consent" value="yes" required />
+          <span
+            >I agree that Daily Mindset Moments CIC can use my details to
+            respond to this enquiry. I have included no patient or confidential
+            case information.</span
+          ></label
+        >
+        <p class="quiet">
+          Netlify Forms receives and stores this enquiry.
+          <a href="#privacy">Privacy &amp; data</a>
+        </p>
+        <button class="primary" type="submit">Send message</button>
+        <div role="status" tabindex="-1"></div>
+      </form>
     </div>
     <script src="content/bsa.js"></script>
     <script src="content/sources.js"></script>
