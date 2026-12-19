@@ -1,8 +1,9 @@
 function updatesPage() {
   return (
-    title(
-      "What’s changed",
-      "19 December 2026 · Version 0.12.0 · Independent clinical review pending.",
+    title("What’s changed", "19 December 2026 · Version 0.12.1") +
+    panel(
+      "Clinical approval",
+      "<p>" + clinicalApproval + "</p>" + btn("about", "About the resource"),
     ) +
     panel(
       "Professional portfolio",

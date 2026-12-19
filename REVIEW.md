@@ -1,3 +1,7 @@
+# Clinical approval • 19 December 2026
+
+Ray Hill, Hearing Aid Dispenser, gave clinical approval for this learning resource on 19 December 2026. Independent peer review remains outstanding. Version 0.12.1 records the creator’s approval of the Phase 12 content. No independent assessment, individual item sign-off or endorsement by a professional body is claimed. The three publisher flags and two scheduled alerts remain separate.
+
 # Phase 12 review • 19 December 2026
 
 All 134 existing monitored links matched. Added the [HCPC profile preparation guidance](https://www.hcpc-uk.org/cpd/completing-a-cpd-profile-for-audit/putting-your-cpd-profile-together/) and repeated the scan with 135 matches. Checked the summary and statement word limits, dated activity list, explanation of gaps and selection of supporting evidence. Counts and prompts are for self-review only.

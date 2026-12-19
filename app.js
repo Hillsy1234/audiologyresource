@@ -30,6 +30,9 @@ const esc = (s) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+const clinicalApproval = esc(
+  $("#approval").textContent.trim().replace(/\s+/g, " "),
+);
 const groups = {
   Workspace: [
     ["home", "Start here", "home"],
@@ -577,11 +580,7 @@ function home() {
       "Tympanometry and acoustic reflex thresholds",
       "BSA · November 2026 amendment · guided reading",
     ) +
-    item(
-      "sources",
-      "Review the evidence",
-      "Selected clinical and source checks 19 December 2026 · Independent clinical review pending",
-    )
+    item("sources", "Review the evidence", clinicalApproval)
   );
 }
 function moduleView(n) {
@@ -995,13 +994,19 @@ function aboutUs() {
         "</div>",
     ) +
     panel(
-      "Meet Raymond Hill",
-      "<p>Raymond Hill is a social worker and the founder of Daily Mindset Moments CIC. After creating the Social Worker Resource, Raymond wanted to bring the same approach to audiology. His work combines social work values with software development, with a particular interest in making complex information easier to use under pressure.</p>",
+      "Meet Ray Hill",
+      "<p>Ray Hill is a Hearing Aid Dispenser, a social worker and the founder of Daily Mindset Moments CIC. After creating the Social Worker Resource, Ray wanted to bring the same approach to audiology. His work combines social work values with software development, with a particular interest in making complex information easier to use under pressure.</p>",
+    ) +
+    panel(
+      "Clinical approval and independent review",
+      "<p>" +
+        clinicalApproval +
+        "</p><p>This is the creator’s approval within his professional scope. It does not indicate external accreditation or endorsement.</p>",
     ) +
     panel(
       "Responsible technology",
       "<p>We use fictional cases so you can practise without sharing patient information. Keep names and identifying details out of your reflections, especially when using a shared device.</p>" +
-        "<p>This is an independent UK learning resource with some England-specific pathways. Independent clinical review is pending. For patient care, check the original guidance, local procedures and professional supervision. Links to professional bodies do not imply endorsement.</p>" +
+        "<p>This is an independent UK learning resource with some England-specific pathways. For patient care, check the original guidance, local procedures and professional supervision. Links to professional bodies do not imply endorsement.</p>" +
         '<div class="flex">' +
         btn("sources", "Sources and review status") +
         btn("privacy", "Privacy Policy") +
@@ -1133,12 +1138,14 @@ function view(id) {
         btn("watch", "Search the evidence register") +
         title(
           "Source library",
-          "97 professional and background links plus 18 BSA procedures and 21 practice guidance entries. Two documents appear in both collections. Follow the original links for current versions.",
+          Object.keys(sources).length +
+            " professional and background links plus 18 BSA procedures and 21 practice guidance entries. Two documents appear in both collections. Follow the original links for current versions.",
         ) +
         panel(
           "19 December 2026 · Link check",
           "<p>135 distinct links reached. The December log covers 47 flagged pages. Earlier notes below cover the 21 original flags and three further pages. Link checks alone cannot establish clinical accuracy.</p>",
         ) +
+        panel("Clinical approval", "<p>" + clinicalApproval + "</p>") +
         btn("practice", "Practice Guidance library") +
         reviewNotes() +
         item(
@@ -1272,7 +1279,9 @@ function view(id) {
         ) +
         panel(
           "Clinical responsibility",
-          "<p>The examples are fictional. Lessons, diagrams and quizzes cannot diagnose a condition, recommend individual treatment or confirm competence. Independent clinical review is pending. Before acting in practice, check the full current procedure, local pathway, your scope of practice and supervision arrangements. Some examples apply specifically to England.</p>",
+          "<p>The examples are fictional. Lessons, diagrams and quizzes cannot diagnose a condition, recommend individual treatment or confirm competence. " +
+            clinicalApproval +
+            " Before acting in practice, check the full current procedure, local pathway, your scope of practice and supervision arrangements. Some examples apply specifically to England.</p>",
         ) +
         panel(
           "Study and CPD",

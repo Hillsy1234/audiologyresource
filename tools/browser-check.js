@@ -20,6 +20,19 @@ async (page) => {
         .evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
   };
   await go("home");
+  for (const route of ["home", "about", "updates", "sources", "terms"]) {
+    await go(route);
+    for (const area of ["main", "#approval"]) {
+      const copy = (await page.locator(area).innerText()).replace(/\s+/g, " ");
+      assert(
+        copy.includes(
+          "Ray Hill, Hearing Aid Dispenser, gave clinical approval",
+        ) && copy.includes("Independent peer review remains outstanding."),
+        route + " approval " + area,
+      );
+    }
+  }
+  await go("home");
   const primary = page.locator("#primary a");
   assert(
     (await primary.allTextContents()).join("|") ===

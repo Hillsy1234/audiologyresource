@@ -88,7 +88,7 @@ function phaseView(mode, n) {
     return (
       title(
         "Source checks · 19 December 2026",
-        "47 flagged pages checked against selected teaching points. A changed page does not establish a change to a recommendation. Independent clinical review remains pending.",
+        "47 flagged pages checked against selected teaching points. A changed page does not establish a change to a recommendation. Independent peer review remains outstanding.",
       ) +
       btn("watch-open", "Open checks and related lessons") +
       " " +

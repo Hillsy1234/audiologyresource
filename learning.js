@@ -164,7 +164,7 @@ function study(mode, index) {
 function reviewNotes() {
   return panel(
     "Targeted source review · 17 December 2026",
-    '<p>The 21 original flags and three further pages on consumer rights, professional guidance and mediation were checked against the teaching points below. Earlier fingerprints cannot show exactly what text changed. The archived cochlear chapter has been replaced.</p><div class="notice">Independent clinical review pending. The ICO data minimisation guidance remains under review. Check the live version before changing information governance procedures.</div>' +
+    '<p>The 21 original flags and three further pages on consumer rights, professional guidance and mediation were checked against the teaching points below. Earlier fingerprints cannot show exactly what text changed. The archived cochlear chapter has been replaced.</p><div class="notice">The ICO data minimisation guidance remains under review. Check the live version before changing information governance procedures.</div>' +
       Object.entries(review)
         .map(([k, text]) =>
           fold(
