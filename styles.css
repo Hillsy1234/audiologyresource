@@ -1369,3 +1369,56 @@ main :is(input, select, textarea, button, .btn, .flex > *, .row > *) {
 :root.dark .plot9 path[stroke="currentColor"] {
   stroke: #ab7b4f;
 }
+
+.panel.podcast {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.podcast-intro {
+  flex: 1 1 390px;
+  min-width: 0;
+}
+#podcast-player {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+.podcast-intro, .podcast-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.podcast-intro svg {
+  flex: none;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--wash);
+  color: var(--teal);
+}
+.podcast .podcast-intro h2, .podcast p { margin: 0; }
+.podcast p { color: var(--muted); }
+.podcast-actions {
+  max-width: 100%;
+  flex-wrap: wrap;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.podcast-actions button {
+  background: var(--teal);
+  color: var(--panel);
+  min-height: 44px;
+}
+.podcast-actions a { color: var(--teal); }
+.podcast iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: 152px;
+  border-radius: 12px;
+}
+@media (max-width: 540px) {
+  .panel.podcast { padding: 14px; }
+  .podcast-intro { align-items: flex-start; }
+  .podcast-intro svg { display: none; }
+}

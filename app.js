@@ -375,6 +375,26 @@ function wave() {
     "</g></svg>"
   );
 }
+const firstEpisodeId = "1RnkwMC2mFtsqnHYq2LbUZ";
+const podcastId = "3FySjL64575iqIq7fMHiQn";
+function podcast() {
+  return `<section class="panel podcast" aria-labelledby="podcast-title">
+    <div class="podcast-intro">
+      <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M3 15v-3a9 9 0 0 1 18 0v3"/>
+        <rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/>
+      </svg>
+      <div><h2 id="podcast-title">Listen to the podcast</h2>
+      <p>Start with Episode 1 – What Is Audiology? New episodes every Monday.</p></div>
+    </div>
+    <div class="podcast-actions">
+      <button type="button" data-podcast aria-controls="podcast-player" aria-expanded="false">Load Spotify player</button>
+      ${ext("https://open.spotify.com/show/" + podcastId, "All episodes on Spotify")}
+    </div>
+    <div id="podcast-player" hidden></div>
+  </section>`;
+}
+
 function home() {
   return (
     '<div class="hero">' +
@@ -399,6 +419,7 @@ function home() {
     '<a class="btn" href="/learning/">Learning index</a>' +
     btn("downloads", "Downloads") +
     "</div>" +
+    podcast() +
     heading("Visual learning") +
     item(
       "visual",
@@ -1236,6 +1257,11 @@ function view(id) {
           "<p>When you choose to contact us, we ask for your name, email address, topic, message and consent to reply. Your organisation is optional. We rely on your consent to handle the enquiry. We do not use it for marketing. Please leave out confidential details, hearing results and patient identifiers.</p><p>Netlify Forms stores submissions and sends email notifications to our team. Netlify uses Akismet for spam checks. Automated filtering can misclassify messages. If you think we missed yours, email us directly.</p><p>We keep enquiries for up to 12 months after the last meaningful contact, then delete or anonymise them unless an ongoing relationship or legal obligation requires longer retention.</p>",
         ) +
         panel(
+          "Podcast player",
+          "<p>Choosing Load Spotify player connects your browser to Spotify. Spotify receives your IP address and browser information and may use cookies. You can use the rest of the resource without loading the player. See " +
+            ext("https://www.spotify.com/uk/legal/privacy-policy/", "Spotify’s privacy policy") + ".</p>",
+        ) +
+        panel(
           "Hosting and external links",
           "<p>Netlify hosts this website and may process IP addresses, device information and request logs to deliver and protect it. Netlify and its providers may process information outside the UK. See " +
             ext(
@@ -1467,6 +1493,24 @@ document.addEventListener("click", (e) => {
   if (!b || !main.contains(b)) return;
   const d = b.dataset;
   let focus;
+  if (b.hasAttribute("data-podcast")) {
+    const player = $("#podcast-player");
+    const open = player.hidden;
+    if (open) {
+      const frame = document.createElement("iframe");
+      frame.title = "Episode 1 – What Is Audiology? on Spotify";
+      frame.src = "https://open.spotify.com/embed/episode/" + firstEpisodeId;
+      frame.loading = "lazy";
+      frame.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+      player.append(frame);
+    } else {
+      player.replaceChildren();
+    }
+    player.hidden = !open;
+    b.setAttribute("aria-expanded", String(open));
+    b.textContent = open ? "Close Spotify player" : "Load Spotify player";
+    return;
+  }
   if (d.special || d.flag) {
     toggleStudy(d.special ? "special" : "flagged", +(d.special || d.flag));
     render();
