@@ -158,7 +158,6 @@ for (const path of [
   ...data,
   "app.js",
   "index.html",
-  "_headers",
   "styles.css",
   "assets/mark.svg",
   "learning.js",
